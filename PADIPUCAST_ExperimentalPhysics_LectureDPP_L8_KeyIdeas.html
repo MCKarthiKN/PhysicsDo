@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PADIPUCAST &#183; Experimental Physics &#183; Lecture DPP + Key Ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk_bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--border:#e8e6e0;--border2:#d4d1c8;
+  --text:#1a1916;--text2:#6b6760;--text3:#a09d97;--accent:#1a1916;
+  --tag-bg:#f0ede8;--correct-bg:#f0faf5;--correct:#1a7a4a;--correct-border:#b3e0c6;
+  --wrong-bg:#fff5f5;--wrong:#c0392b;--wrong-border:#f5c6c2;
+  --yt:#ff2d2d;--pill-active-bg:#1a1916;--pill-active-text:#f7f6f3;
+}
+html,body{width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;}
+#shell{max-width:760px;margin:0 auto;padding:0 24px 80px;}
+#topnav{display:flex;align-items:center;justify-content:space-between;padding:28px 0 32px;}
+.brand{font-family:'LemonMilk',sans-serif;font-size:11px;letter-spacing:0.18em;color:var(--text);text-transform:uppercase;}
+.brand span{color:var(--text3);}
+#back-btn{display:none;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.12em;color:var(--text2);text-transform:uppercase;padding:6px 0;transition:color 0.15s;}
+#back-btn:hover{color:var(--text);}
+#back-btn svg{transition:transform 0.15s;}
+#back-btn:hover svg{transform:translateX(-2px);}
+.screen{display:none;}
+.screen.active{display:block;}
+#home-heading{margin-bottom:8px;}
+#home-heading h1{font-family:'LemonMilk',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.04em;line-height:1.3;}
+#home-sub{font-size:14px;color:var(--text2);margin-bottom:20px;}
+.home-actions{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap;}
+.progress-summary{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);}
+.progress-summary span{color:var(--correct);font-weight:700;}
+#clear-all-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--wrong-border);border-radius:8px;padding:8px 16px;cursor:pointer;color:var(--wrong);transition:all 0.15s;display:flex;align-items:center;gap:6px;}
+#clear-all-btn:hover{background:var(--wrong-bg);border-color:var(--wrong);}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.topic-grid{grid-template-columns:1fr;}}
+.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;cursor:pointer;transition:border-color 0.18s,box-shadow 0.18s,transform 0.18s;text-align:left;position:relative;overflow:hidden;}
+.topic-card:hover{border-color:var(--border2);box-shadow:0 4px 20px rgba(0,0,0,0.07);transform:translateY(-2px);}
+.topic-card:active{transform:translateY(0);}
+.tc-num{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.15em;color:var(--text3);margin-bottom:8px;text-transform:uppercase;}
+.tc-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:10px;padding-right:20px;}
+.tc-bar{display:flex;align-items:center;gap:8px;}
+.tc-dots{display:flex;gap:3px;}
+.tc-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);}
+.tc-dot.done{background:var(--correct);}
+.tc-dot.wrong{background:var(--wrong);}
+.tc-count{font-size:12px;color:var(--text3);}
+.tc-arrow{position:absolute;right:18px;top:22px;color:var(--text3);transition:transform 0.18s,color 0.18s;}
+.topic-card:hover .tc-arrow{transform:translateX(3px);color:var(--text);}
+.topic-card.all-done{border-color:var(--correct-border);}
+.topic-card.all-done .tc-arrow{color:var(--correct);}
+#qscreen-header{margin-bottom:28px;}
+.qs-topic{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.18em;color:var(--text3);text-transform:uppercase;margin-bottom:10px;}
+.qs-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;}
+.q-selector{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;}
+.q-pill{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.05em;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+.q-pill:hover{border-color:var(--border2);color:var(--text);}
+.q-pill.active{background:var(--pill-active-bg);color:var(--pill-active-text);border-color:var(--pill-active-bg);}
+.q-pill.answered-c{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.q-pill.answered-w{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+#q-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;position:relative;}
+.q-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:14px;}
+.q-label .orig{color:#b45309;}
+.q-text{font-size:15.5px;line-height:1.75;color:var(--text);margin-bottom:16px;font-weight:400;}
+.q-text sup{font-size:0.75em;}
+.q-text sub{font-size:0.75em;}
+.q-diagram{margin-bottom:20px;display:flex;justify-content:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.q-diagram svg{max-width:100%;height:auto;}
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--text2);transition:all 0.15s;text-align:left;}
+.opt sup{font-size:0.75em;}.opt sub{font-size:0.75em;}
+.opt:hover:not(.locked){border-color:var(--border2);color:var(--text);background:var(--surface);}
+.opt-letter{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.05em;color:var(--text3);flex-shrink:0;transition:all 0.15s;background:var(--surface);}
+.opt:hover:not(.locked) .opt-letter{border-color:var(--text);color:var(--text);}
+.opt.is-correct{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-correct .opt-letter{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-wrong{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.is-wrong .opt-letter{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.reveal-correct{opacity:0.5;}
+.opt.locked{cursor:default;pointer-events:none;}
+#sol-wrap{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.4s ease,opacity 0.35s ease;}
+#sol-wrap.open{max-height:700px;opacity:1;}
+#sol-box{border-left:2px solid var(--text3);padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.75;color:var(--text2);}
+#sol-box strong{color:var(--text);font-weight:600;}
+#sol-box sup{font-size:0.75em;}#sol-box sub{font-size:0.75em;}
+.act-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+#show-ans-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 16px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+#show-ans-btn:hover{border-color:var(--border2);color:var(--text);}
+.nav-btns{display:flex;gap:8px;}
+#prev-btn,#next-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;border-radius:8px;padding:9px 18px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.15s;border:1px solid var(--border);}
+#prev-btn{background:none;color:var(--text2);}
+#prev-btn:hover{border-color:var(--border2);color:var(--text);}
+#next-btn{background:var(--text);color:var(--bg);border-color:var(--text);}
+#next-btn:hover{opacity:0.85;}
+#next-btn:disabled,#prev-btn:disabled{opacity:0.3;cursor:default;pointer-events:none;}
+#feedback{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;border-radius:20px;opacity:0;transform:scale(0.85);transition:all 0.25s cubic-bezier(.34,1.56,.64,1);}
+#feedback.show{opacity:1;transform:scale(1);}
+#feedback.fb-c{background:var(--correct-bg);color:var(--correct);border:1px solid var(--correct-border);}
+#feedback.fb-w{background:var(--wrong-bg);color:var(--wrong);border:1px solid var(--wrong-border);}
+#yt-corner{position:fixed;bottom:28px;right:28px;width:300px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.1);overflow:hidden;z-index:200;display:none;animation:popUp 0.28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popUp{from{opacity:0;transform:translateY(12px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#yt-corner.visible{display:block;}
+.yt-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);}
+.yt-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.yt-label svg{color:var(--yt);}
+#yt-close{background:none;border:none;cursor:pointer;color:var(--text3);line-height:1;padding:2px;transition:color 0.15s;}
+#yt-close:hover{color:var(--text);}
+.yt-body{padding:14px;}
+.yt-hint{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5;}
+.yt-input-row{display:flex;gap:6px;}
+#yt-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:12.5px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);outline:none;transition:border-color 0.15s;}
+#yt-input:focus{border-color:var(--border2);}
+#yt-go{background:var(--yt);color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;transition:opacity 0.15s;white-space:nowrap;}
+#yt-go:hover{opacity:0.85;}
+#yt-embed{margin-top:12px;border-radius:8px;overflow:hidden;display:none;}
+#yt-embed iframe{width:100%;height:158px;border:none;display:block;}
+#yt-trigger{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--yt);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(255,45,45,0.35);transition:transform 0.2s,box-shadow 0.2s;z-index:199;}
+#yt-trigger.visible{display:flex;}
+#yt-trigger:hover{transform:scale(1.08);box-shadow:0 6px 22px rgba(255,45,45,0.45);}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.screen.active{animation:fadeSlideIn 0.3s ease forwards;}
+#q-card{animation:fadeSlideIn 0.25s ease forwards;}
+.score-strip{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.score-chip{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;border:1px solid var(--border);color:var(--text2);}
+.score-chip span{color:var(--text);font-weight:700;}
+#clear-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:500;align-items:center;justify-content:center;}
+#clear-modal.show{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;max-width:360px;width:90%;animation:popUp 0.25s cubic-bezier(.34,1.56,.64,1);}
+.modal-title{font-family:'LemonMilk',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;margin-bottom:10px;}
+.modal-body{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:24px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+.modal-cancel{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 18px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+.modal-cancel:hover{border-color:var(--border2);color:var(--text);}
+.modal-confirm{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:var(--wrong);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;transition:opacity 0.15s;}
+.modal-confirm:hover{opacity:0.85;}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity 0.3s,transform 0.3s;z-index:600;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.srctag{display:inline-block;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;background:var(--tag-bg);color:var(--text2);border:1px solid var(--border2);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle;}
+.modepill{display:inline-block;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;border-radius:5px;padding:3px 8px;margin-bottom:6px;}
+.mp-class{background:#1a1916;color:#f7f6f3;}
+.mp-hw{background:#f0ede8;color:#6b6760;border:1px solid #d4d1c8;}
+.notebox{margin-top:10px;font-size:12.5px;color:var(--text2);border-left:2px solid var(--border2);padding-left:10px;}
+
+.nz{display:inline-flex;flex-direction:column;vertical-align:0.45em;line-height:1;font-size:.68em;text-align:right;margin-right:1px;}
+.nz sup,.nz sub{vertical-align:baseline;font-size:1em;line-height:1;}
+.lec-head{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--border2);}
+.lec-head h2{font-family:'LemonMilk',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);}
+.lec-head p{font-size:12.5px;color:var(--text2);margin-top:2px;}
+.key-card-btn{grid-column:1/-1;text-align:left;background:#fdf6e7;border:1px solid #f0dcae;border-radius:14px;padding:16px 18px;cursor:pointer;font-family:inherit;color:var(--text);transition:transform .15s,box-shadow .15s;}
+.key-card-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(180,83,9,.12);}
+.key-card-btn .kb-t{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b45309;}
+.key-card-btn .kb-n{font-size:15px;font-weight:600;margin-top:4px;}
+.key-card-btn .kb-s{font-size:12.5px;color:var(--text2);margin-top:2px;}
+#qs-key{margin-top:12px;font-size:13.5px;color:#7c4a03;background:#fdf6e7;border:1px solid #f0dcae;border-left:3px solid #b45309;border-radius:8px;padding:10px 14px;}
+#qs-key b{color:#b45309;}
+#qs-key a{color:#b45309;cursor:pointer;text-decoration:underline;margin-left:6px;}
+.kcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:14px;}
+.kcard .kc-n{font-family:'LemonMilk',sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);}
+.kcard h3{font-size:17px;margin:2px 0 6px;}
+.kcard .kc-idea{font-size:14.5px;margin-bottom:10px;}
+.kcard .kc-lbl{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#0f766e;margin:10px 0 4px;}
+.kcard ul{list-style:none;}
+.kcard li{font-size:14px;padding:3px 0 3px 16px;position:relative;}
+.kcard li::before{content:'';position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:#0f766e;}
+.kcard .kc-f li{font-family:'DM Sans',sans-serif;background:#f0f7f6;border-radius:6px;margin:4px 0;padding:6px 10px 6px 22px;}
+.kcard .kc-f li::before{left:9px;top:15px;}
+.kcard .kc-trap{margin-top:12px;font-size:13.5px;background:var(--wrong-bg);border:1px solid var(--wrong-border);color:#8a2a1f;border-radius:8px;padding:8px 12px;}
+.kcard .kc-go{margin-top:12px;font-size:12px;color:var(--text2);}
+.key-foot{margin-top:20px;}
+#key-go{background:var(--pill-active-bg);color:var(--pill-active-text);border:none;border-radius:8px;padding:10px 18px;font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="topnav">
+    <div class="brand">PADIPUCAST <span>&#183;</span> Experimental Physics &#183; Lecture DPP</div>
+    <button id="back-btn" onclick="goHome()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      All Sets
+    </button>
+  </div>
+
+  <div id="home-screen" class="screen active">
+    <div id="home-heading"><h1>Experimental Physics &#183; Lecture DPP</h1></div>
+    <div class="home-actions">
+      <div class="progress-summary" id="home-progress">Loading...</div>
+      <button id="clear-all-btn" onclick="confirmClear()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        Clear All Progress
+      </button>
+    </div>
+    <div class="topic-grid" id="topic-grid"></div>
+  </div>
+
+  <div id="key-screen" class="screen">
+    <div id="qscreen-header">
+      <div class="qs-topic" id="key-topic"></div>
+      <div class="qs-title" id="key-title"></div>
+    </div>
+    <div id="key-list"></div>
+    <div class="key-foot"><button id="key-go" onclick="goHome()">Back to the ladders</button></div>
+  </div>
+
+  <div id="q-screen" class="screen">
+    <div id="qscreen-header">
+      <div class="qs-topic" id="qs-topic-label"></div>
+      <div class="qs-title" id="qs-title"></div>
+      <div id="qs-key"></div>
+    </div>
+    <div class="score-strip">
+      <div class="score-chip">Score <span id="sc-score">0</span> / <span id="sc-total">5</span></div>
+      <div class="score-chip">Attempted <span id="sc-att">0</span></div>
+    </div>
+    <div class="q-selector" id="q-selector"></div>
+    <div id="q-card">
+      <div class="q-label" id="q-label">Rung 1 of 4</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-diagram" id="q-diagram" style="display:none"></div>
+      <div class="options" id="options"></div>
+      <div id="sol-wrap"><div id="sol-box"></div></div>
+      <div class="act-row">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="feedback"></div>
+          <button id="show-ans-btn" onclick="showAnswer()">Show Answer</button>
+        </div>
+        <div class="nav-btns">
+          <button id="prev-btn" onclick="moveQ(-1)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+            Prev
+          </button>
+          <button id="next-btn" onclick="moveQ(1)">
+            Next
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="yt-trigger" title="Watch solution video">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.83 4.83 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+</button>
+
+<div id="yt-corner">
+  <div class="yt-header">
+    <div class="yt-label">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.83 4.83 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+      Solution Video
+    </div>
+    <button id="yt-close" onclick="closeYT()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="yt-body">
+    <p class="yt-hint">Paste a YouTube link &#8212; timestamps supported:</p>
+    <div class="yt-input-row">
+      <input type="text" id="yt-input" placeholder="https://youtube.com/watch?v=..."/>
+      <button id="yt-go" onclick="loadYT()">Load</button>
+    </div>
+    <div id="yt-embed"></div>
+  </div>
+</div>
+
+<div id="clear-modal">
+  <div class="modal-box">
+    <div class="modal-title">Clear All Progress?</div>
+    <div class="modal-body">This will reset all your answers across every ladder. This action cannot be undone.</div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="cancelClear()">Cancel</button>
+      <button class="modal-confirm" onclick="executeClear()">Yes, Clear All</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// PADIPUCAST · Experimental Physics · Lecture DPP (Lecture 8) with key ideas
+const KEYS = {
+ "X1": {
+  "lec": 8,
+  "title": "Vernier callipers: least count",
+  "idea": "A vernier reads a fraction of a main-scale division. Least count = 1 MSD − 1 VSD.",
+  "f": [
+   "LC = 1 MSD − 1 VSD",
+   "n VSD = (n − 1) MSD → LC = MSD/n",
+   "n VSD = m MSD → LC = (n − m)/n × MSD",
+   "MSD = 1 cm ÷ (divisions per cm)"
+  ],
+  "what": [
+   "Travelling microscope uses the same vernier rule",
+   "Usual vernier: 10 VSD = 9 MSD, MSD 1 mm → LC 0.1 mm"
+  ],
+  "trap": "Change units at the end: the answer may be asked in mm, cm or × 10<sup>−6</sup> m."
+ },
+ "X2": {
+  "lec": 8,
+  "title": "Vernier: reading and zero error",
+  "idea": "Reading = MSR + (coinciding line × LC). If the scale is not at zero with the jaws closed, correct every reading.",
+  "f": [
+   "Reading = MSR + n × LC",
+   "Zero to the RIGHT: zero error = +n × LC",
+   "Zero to the LEFT: zero error = −(N − n) × LC",
+   "True value = observed − zero error (with sign)"
+  ],
+  "what": [
+   "Positive zero error → readings too big",
+   "Negative zero error → readings too small (add back)",
+   "Radius = diameter/2 — read the question!"
+  ],
+  "trap": "With the zero on the left, count back from the last vernier line: −(N − n) × LC, not −n × LC."
+ },
+ "X3": {
+  "lec": 8,
+  "title": "Screw gauge: pitch and least count",
+  "idea": "One full turn moves the screw by one pitch. One circular division moves it by pitch/N.",
+  "f": [
+   "Pitch = distance moved ÷ number of rotations",
+   "LC = pitch ÷ N (circular divisions)",
+   "LC ∝ pitch, LC ∝ 1/N"
+  ],
+  "what": [
+   "Common: pitch 0.5 mm, 50 div → LC 0.01 mm",
+   "Pitch 1 mm, 100 div → LC 0.01 mm",
+   "Pitch 0.1 mm, 100 div → LC 0.001 mm"
+  ],
+  "trap": "'Increased by 75%' means × 1.75; 'reduced by 50%' means × 0.5."
+ },
+ "X4": {
+  "lec": 8,
+  "title": "Screw gauge: reading and zero error",
+  "idea": "Reading = linear scale reading + (circular division × LC). Then remove the zero error.",
+  "f": [
+   "Reading = LSR + n × LC",
+   "Zero BELOW the reference line by n → +n × LC",
+   "Zero ABOVE the reference line by n → −n × LC",
+   "True = observed − zero error"
+  ],
+  "what": [
+   "'nth division coincides with the line when studs touch' (n small) → positive error +n × LC",
+   "Positive error → subtract; negative error → add"
+  ],
+  "trap": "Below = positive, above = negative. Mixing these up gives the wrong option every time."
+ },
+ "X5": {
+  "lec": 8,
+  "title": "Recording data: least count, significant figures",
+  "idea": "A reading is written to the instrument's least count. A calculated answer keeps the significant figures of the least precise input.",
+  "f": [
+   "Last digit of a reading = least count place",
+   "× and ÷: keep the fewest significant figures",
+   "Small angle: size D = rθ (θ in rad)",
+   "1 rad ≈ 2.06 × 10<sup>5</sup>″"
+  ],
+  "what": [
+   "3.50 cm → vernier (0.01 cm)",
+   "Readings must be whole multiples of the LC",
+   "Curved area of a wire = πdL"
+  ],
+  "trap": "Trailing zeros after a decimal point ARE significant: 3.50 has 3 significant figures."
+ },
+ "X6": {
+  "lec": 8,
+  "title": "Propagation of errors",
+  "idea": "For products, quotients and powers, fractional errors add — each multiplied by its power.",
+  "f": [
+   "Q = a<sup>p</sup>b<sup>q</sup>/c<sup>r</sup> → ΔQ/Q = pΔa/a + qΔb/b + rΔc/c",
+   "Single reading: Δx = least count",
+   "T = t/N → ΔT/T = Δt/t",
+   "g = 4π²L/T², k = 4π²m/T², Y = 4FL/(πd²Δl)"
+  ],
+  "what": [
+   "Potentiometer: ε<sub>1</sub>/ε<sub>2</sub> = l<sub>1</sub>/l<sub>2</sub> → errors add",
+   "Timing more oscillations → smaller error in g",
+   "Squared quantities (d², T²) double their share of the error"
+  ],
+  "trap": "Even for division and negative powers, errors ADD. Never subtract."
+ }
+};
+const TOPICS = [
+ {
+  "name": "Least count of a vernier",
+  "mode": "class",
+  "part": "Vernier callipers: least count",
+  "lec": 8,
+  "c": "X1",
+  "keyIdea": "A vernier reads a fraction of a main-scale division. Least count = 1 MSD − 1 VSD.",
+  "questions": [
+   {
+    "q": "Least count (vernier constant) = 1 MSD − 1 VSD. If 1 main scale division = 1 mm and 1 vernier scale division = 0.9 mm, the least count is:",
+    "diagram": null,
+    "opts": [
+     "0.1 mm",
+     "0.9 mm",
+     "1.9 mm",
+     "0.01 mm"
+    ],
+    "ans": 0,
+    "sol": "LC = 1 − 0.9 = <b>0.1 mm</b>. This is the smallest length the vernier can read.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "If 10 VSD = 9 MSD and 1 MSD = 1 mm, then 1 VSD = 0.9 mm. In general, if n VSD = (n − 1) MSD, the least count is:",
+    "diagram": null,
+    "opts": [
+     "MSD/n",
+     "MSD × n",
+     "MSD/(n − 1)",
+     "n/MSD"
+    ],
+    "ans": 0,
+    "sol": "1 VSD = (n − 1)/n MSD → LC = MSD − (n − 1)/n MSD = <b>MSD/n</b>. Here: 1 mm/10 = 0.1 mm.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Some verniers are made the other way: 20 MSD = 21 VSD. Then 1 VSD = (20/21) MSD and LC =",
+    "diagram": null,
+    "opts": [
+     "MSD/21",
+     "MSD/20",
+     "21 MSD",
+     "MSD/41"
+    ],
+    "ans": 0,
+    "sol": "LC = MSD − (20/21)MSD = <b>MSD/21</b>. Same idea: LC = 1 MSD − 1 VSD.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "One main scale division of a vernier callipers is 'a' cm, and the n<sup>th</sup> division of the vernier scale coincides with the (n − 1)<sup>th</sup> division of the main scale. The least count of the callipers in mm is:",
+    "diagram": null,
+    "opts": [
+     "10a/n",
+     "10a/(n − 1)",
+     "10na/(n − 1)",
+     "(n − 1)a/(10n)"
+    ],
+    "ans": 0,
+    "sol": "n VSD = (n − 1) MSD → LC = MSD/n = a/n cm = <b>10a/n mm</b> (1 cm = 10 mm).",
+    "tag": "PYQ Q2 (Ch-30 archive) · JEE Main 2021",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "10 divisions on the main scale of a vernier calliper coincide with 11 divisions on the vernier scale. If each division on the main scale is of 5 units, the least count of the instrument is:",
+    "diagram": null,
+    "opts": [
+     "5/11",
+     "1/2",
+     "10/11",
+     "50/11"
+    ],
+    "ans": 0,
+    "sol": "11 VSD = 10 MSD → 1 VSD = (10/11) MSD.<br>LC = 1 MSD − 1 VSD = (1/11) MSD = 5/11 units. Answer <b>5/11</b>.",
+    "tag": "JEE Main 2024 · 01 Feb Shift 1",
+    "note": "",
+    "starLbl": "JEE Main 2024 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Travelling microscope least count",
+  "mode": "hw",
+  "part": "Vernier callipers: least count",
+  "lec": 8,
+  "c": "X1",
+  "keyIdea": "A vernier reads a fraction of a main-scale division. Least count = 1 MSD − 1 VSD.",
+  "questions": [
+   {
+    "q": "A travelling microscope reads lengths with a main scale and a vernier, just like vernier callipers. Its least count is:",
+    "diagram": null,
+    "opts": [
+     "1 MSD − 1 VSD",
+     "1 MSD + 1 VSD",
+     "pitch/number of divisions",
+     "1 VSD"
+    ],
+    "ans": 0,
+    "sol": "Same rule: <b>LC = 1 MSD − 1 VSD</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The main scale has 20 divisions in 1 cm. One main scale division is:",
+    "diagram": null,
+    "opts": [
+     "0.05 cm = 0.5 mm",
+     "20 cm",
+     "0.2 cm",
+     "0.5 cm"
+    ],
+    "ans": 0,
+    "sol": "1 MSD = 1 cm/20 = <b>0.05 cm = 0.5 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "A travelling microscope has 20 divisions per cm on the main scale, and its vernier scale has 50 divisions in total; 25 vernier scale divisions are equal to 24 main scale divisions. The least count of the travelling microscope is:",
+    "diagram": null,
+    "opts": [
+     "0.002 cm",
+     "0.001 cm",
+     "0.002 mm",
+     "0.005 cm"
+    ],
+    "ans": 0,
+    "sol": "1 MSD = 0.05 cm. 25 VSD = 24 MSD → LC = MSD/25 = 0.05/25 = <b>0.002 cm</b>.",
+    "tag": "PYQ Q11 (Ch-30 archive) · JEE Main 2022",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "A travelling microscope is used to find the refractive index of a glass slab. There are 40 divisions in 1 cm on the main scale and 50 vernier scale divisions equal 49 main scale divisions. The least count of the microscope is ____ × 10<sup>−6</sup> m.",
+    "diagram": null,
+    "opts": [
+     "5",
+     "25",
+     "2.5",
+     "50"
+    ],
+    "ans": 0,
+    "sol": "1 MSD = 1/40 cm = 0.025 cm. LC = MSD/50 = 0.0005 cm = 5 × 10<sup>−6</sup> m. Answer <b>5</b>.",
+    "tag": "PYQ Q16 (Ch-30 archive) · JEE Main 2022",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "If 50 vernier divisions are equal to 49 main scale divisions of a travelling microscope and one smallest reading of the main scale is 0.5 mm, the vernier constant of the travelling microscope is:",
+    "diagram": null,
+    "opts": [
+     "0.01 mm",
+     "0.1 mm",
+     "0.1 cm",
+     "0.01 cm"
+    ],
+    "ans": 0,
+    "sol": "50 VSD = 49 MSD → VC = MSD/50 = 0.5 mm/50 = <b>0.01 mm</b>.",
+    "tag": "JEE Main 2024 · 30 Jan Shift 2",
+    "note": "",
+    "starLbl": "JEE Main 2024 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "When n VSD = m MSD",
+  "mode": "hw",
+  "part": "Vernier callipers: least count",
+  "lec": 8,
+  "c": "X1",
+  "keyIdea": "A vernier reads a fraction of a main-scale division. Least count = 1 MSD − 1 VSD.",
+  "questions": [
+   {
+    "q": "General case: n VSD = m MSD (m < n). Then 1 VSD = (m/n) MSD and the least count is:",
+    "diagram": null,
+    "opts": [
+     "(n − m)/n × MSD",
+     "(n − m)/m × MSD",
+     "m/n × MSD",
+     "n/m × MSD"
+    ],
+    "ans": 0,
+    "sol": "LC = MSD − (m/n)MSD = <b>(n − m)/n × MSD</b>. When m = n − 1 this becomes MSD/n.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "10 VSD = 8 MSD and 1 MSD = 1 mm. Least count:",
+    "diagram": null,
+    "opts": [
+     "0.2 mm",
+     "0.1 mm",
+     "0.8 mm",
+     "0.02 mm"
+    ],
+    "ans": 0,
+    "sol": "(10 − 8)/10 × 1 mm = <b>0.2 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "In a vernier callipers, each cm on the main scale is divided into 20 equal parts. If the tenth vernier scale division coincides with the ninth main scale division, the vernier constant is ____ × 10<sup>−2</sup> mm.",
+    "diagram": null,
+    "opts": [
+     "5",
+     "50",
+     "0.5",
+     "2"
+    ],
+    "ans": 0,
+    "sol": "1 MSD = 0.5 mm. 10 VSD = 9 MSD → VC = 0.5/10 = 0.05 mm = <b>5</b> × 10<sup>−2</sup> mm.",
+    "tag": "PYQ Q8 (Ch-30 archive) · JEE Main 2022",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "50 VSD = 49 MSD and 1 MSD = 0.05 mm. Least count:",
+    "diagram": null,
+    "opts": [
+     "0.001 mm",
+     "0.01 mm",
+     "0.049 mm",
+     "0.0001 mm"
+    ],
+    "ans": 0,
+    "sol": "(50 − 49)/50 × 0.05 = <b>0.001 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "In a vernier callipers, 50 vernier scale divisions are equal to 48 main scale divisions. If one main scale division = 0.05 mm, then the least count of the vernier callipers is ____ mm.",
+    "diagram": null,
+    "opts": [
+     "0.002",
+     "0.02",
+     "0.05",
+     "0.005"
+    ],
+    "ans": 0,
+    "sol": "LC = (50 − 48)/50 × 0.05 = (2/50) × 0.05 = <b>0.002 mm</b>.",
+    "tag": "JEE Main 2026 · 24 Jan Evening Shift",
+    "note": "",
+    "starLbl": "JEE Main 2026 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Vernier reading and zero error",
+  "mode": "class",
+  "part": "Vernier: reading and zero error",
+  "lec": 8,
+  "c": "X2",
+  "keyIdea": "Reading = MSR + (coinciding line × LC). If the scale is not at zero with the jaws closed, correct every reading.",
+  "questions": [
+   {
+    "q": "Reading = main scale reading (just before the vernier zero) + (coinciding vernier line × LC). In the figure (LC = 0.1 mm) the reading is:",
+    "diagram": "<svg viewBox=\"0 0 330 122\" width=\"330\" height=\"122\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20.0\" y=\"30.0\" width=\"300.0\" height=\"34.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1\"/><text x=\"24.0\" y=\"24.0\" font-size=\"11\" fill=\"#64748b\" text-anchor=\"start\" font-family=\"DM Sans,sans-serif\">Main scale (mm)</text><line x1=\"20.0\" y1=\"64.0\" x2=\"20.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"44.0\" y1=\"64.0\" x2=\"44.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"68.0\" y1=\"64.0\" x2=\"68.0\" y2=\"48.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"68.0\" y=\"44.0\" font-size=\"10.5\" fill=\"#334155\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">40</text><line x1=\"92.0\" y1=\"64.0\" x2=\"92.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"116.0\" y1=\"64.0\" x2=\"116.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"140.0\" y1=\"64.0\" x2=\"140.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"164.0\" y1=\"64.0\" x2=\"164.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"188.0\" y1=\"64.0\" x2=\"188.0\" y2=\"48.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"188.0\" y=\"44.0\" font-size=\"10.5\" fill=\"#334155\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">45</text><line x1=\"212.0\" y1=\"64.0\" x2=\"212.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"236.0\" y1=\"64.0\" x2=\"236.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"260.0\" y1=\"64.0\" x2=\"260.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"284.0\" y1=\"64.0\" x2=\"284.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"308.0\" y1=\"64.0\" x2=\"308.0\" y2=\"48.0\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"308.0\" y=\"44.0\" font-size=\"10.5\" fill=\"#334155\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">50</text><rect x=\"100.4\" y=\"64.0\" width=\"228.0\" height=\"32.0\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\"/><line x1=\"106.4\" y1=\"64.0\" x2=\"106.4\" y2=\"78.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><text x=\"106.4\" y=\"92.0\" font-size=\"10.5\" fill=\"#2563eb\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">0</text><line x1=\"128.0\" y1=\"64.0\" x2=\"128.0\" y2=\"73.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><line x1=\"149.6\" y1=\"64.0\" x2=\"149.6\" y2=\"73.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><line x1=\"171.2\" y1=\"64.0\" x2=\"171.2\" y2=\"73.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><line x1=\"192.8\" y1=\"64.0\" x2=\"192.8\" y2=\"73.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><line x1=\"214.4\" y1=\"64.0\" x2=\"214.4\" y2=\"78.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><text x=\"214.4\" y=\"92.0\" font-size=\"10.5\" fill=\"#2563eb\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">5</text><line x1=\"236.0\" y1=\"64.0\" x2=\"236.0\" y2=\"73.0\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"257.6\" y1=\"64.0\" x2=\"257.6\" y2=\"73.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><line x1=\"279.2\" y1=\"64.0\" x2=\"279.2\" y2=\"73.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><line x1=\"300.8\" y1=\"64.0\" x2=\"300.8\" y2=\"73.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><line x1=\"322.4\" y1=\"64.0\" x2=\"322.4\" y2=\"78.0\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><text x=\"322.4\" y=\"92.0\" font-size=\"10.5\" fill=\"#2563eb\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">10</text><text x=\"106.4\" y=\"112.0\" font-size=\"10.5\" fill=\"#2563eb\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">vernier zero: just past 41 mm</text><text x=\"276.0\" y=\"112.0\" font-size=\"10.5\" fill=\"#dc2626\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">6th line coincides</text></svg>",
+    "opts": [
+     "41.6 mm",
+     "47.0 mm",
+     "41.0 mm",
+     "42.6 mm"
+    ],
+    "ans": 0,
+    "sol": "Vernier zero is just past 41 mm, and the 6th vernier line coincides. Reading = 41 + 6 × 0.1 = <b>41.6 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "With the jaws closed, the vernier zero is to the <b>right</b> of the main scale zero. This is a positive zero error, and the correct reading is:",
+    "diagram": null,
+    "opts": [
+     "observed reading − zero error",
+     "observed reading + zero error",
+     "observed reading × zero error",
+     "observed reading only"
+    ],
+    "ans": 0,
+    "sol": "Positive zero error makes every reading too big. <b>Correct = observed − zero error</b> (with its sign). For a negative error this means adding.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "A vernier scale has a positive zero error of 0.2 mm. While measuring, the vernier '0' lies between 8.5 cm and 8.6 cm, and vernier coincidence is 6. The correct measurement is ____ cm. (least count = 0.01 cm)",
+    "diagram": null,
+    "opts": [
+     "8.54 cm",
+     "8.36 cm",
+     "8.56 cm",
+     "8.58 cm"
+    ],
+    "ans": 0,
+    "sol": "Observed = 8.5 + 6 × 0.01 = 8.56 cm. Zero error = +0.02 cm. Correct = 8.56 − 0.02 = <b>8.54 cm</b>.",
+    "tag": "PYQ Q3 (Ch-30 archive) · JEE Main 2021",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The vernier constant of a vernier callipers is 0.1 mm and it has a zero error of (−0.05) cm. While measuring the diameter of a sphere, the main scale reading is 1.7 cm and the coinciding vernier division is 5. The corrected diameter is ____ × 10<sup>−2</sup> cm.",
+    "diagram": null,
+    "opts": [
+     "180",
+     "170",
+     "175",
+     "185"
+    ],
+    "ans": 0,
+    "sol": "Observed = 1.7 + 5 × 0.01 = 1.75 cm. Correct = 1.75 − (−0.05) = 1.80 cm = <b>180</b> × 10<sup>−2</sup> cm.",
+    "tag": "PYQ Q9 (Ch-30 archive) · JEE Main 2022",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Assertion (A): In vernier callipers, if a positive zero error exists, then while taking measurements the reading taken will be more than the actual reading.<br>Reason (R): The zero error in vernier callipers might have happened due to manufacturing defect or due to rough handling.<br>Choose the correct answer:",
+    "diagram": null,
+    "opts": [
+     "Both (A) and (R) are correct but (R) is not the correct explanation of (A)",
+     "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
+     "(A) is true but (R) is false",
+     "(A) is false but (R) is true"
+    ],
+    "ans": 0,
+    "sol": "(A) ✔ Positive zero error: the scale already shows extra length with the jaws closed, so every reading is too big.<br>(R) ✔ Zero error does come from a defect or rough handling.<br>But (R) only says <i>why</i> a zero error exists, not why it makes readings bigger. Answer: <b>both correct, (R) not the explanation</b>.",
+    "tag": "JEE Main 2024 · 27 Jan Shift 2",
+    "note": "",
+    "starLbl": "JEE Main 2024 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Finding the zero error of a vernier",
+  "mode": "hw",
+  "part": "Vernier: reading and zero error",
+  "lec": 8,
+  "c": "X2",
+  "keyIdea": "Reading = MSR + (coinciding line × LC). If the scale is not at zero with the jaws closed, correct every reading.",
+  "questions": [
+   {
+    "q": "Jaws closed, vernier zero to the <b>right</b> of main zero, and the 4th vernier line coincides. LC = 0.1 mm. Zero error =",
+    "diagram": null,
+    "opts": [
+     "+0.4 mm",
+     "−0.4 mm",
+     "+0.6 mm",
+     "−0.6 mm"
+    ],
+    "ans": 0,
+    "sol": "Right side → positive. Zero error = +4 × LC = <b>+0.4 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Jaws closed, vernier zero to the <b>left</b> of main zero, and the 4th line (out of 10) coincides. LC = 0.1 mm. Zero error =",
+    "diagram": null,
+    "opts": [
+     "−0.6 mm",
+     "−0.4 mm",
+     "+0.4 mm",
+     "+0.6 mm"
+    ],
+    "ans": 0,
+    "sol": "Left side → negative. Count back from the 10th line: zero error = −(10 − 4) × LC = <b>−0.6 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The diameter of a spherical bob is measured using vernier callipers. 9 divisions of the main scale equal 10 divisions of the vernier scale, and 1 MSD = 1 mm. The main scale reading is 10 mm and the 8th vernier division coincides. If the callipers have a positive zero error of 0.04 cm, the radius of the bob is ____ × 10<sup>−2</sup> cm.",
+    "diagram": null,
+    "opts": [
+     "52",
+     "104",
+     "50",
+     "54"
+    ],
+    "ans": 0,
+    "sol": "LC = 0.1 mm. Observed = 10 + 0.8 = 10.8 mm. Correct diameter = 10.8 − 0.4 = 10.4 mm. Radius = 5.2 mm = 0.52 cm = <b>52</b> × 10<sup>−2</sup> cm. (Watch: radius, not diameter.)",
+    "tag": "PYQ Q7 (Ch-30 archive) · JEE Main 2021",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "A bob is held between the jaws. The vernier zero lies between 4.1 cm and 4.2 cm and the 6th vernier line coincides (LC = 0.1 mm). The observed reading is:",
+    "diagram": null,
+    "opts": [
+     "41.6 mm",
+     "41.06 mm",
+     "42.6 mm",
+     "4.16 mm"
+    ],
+    "ans": 0,
+    "sol": "4.1 cm = 41 mm. Reading = 41 + 6 × 0.1 = <b>41.6 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "One main scale division of vernier callipers reads 1 mm, and 10 divisions of the vernier scale equal 9 divisions of the main scale. When the two jaws touch, the vernier zero lies to the right of the main scale zero and its 4th division coincides with a main scale division. When a spherical bob is placed between the jaws, the vernier zero lies between 4.1 cm and 4.2 cm and the 6th vernier division coincides. The diameter of the bob is ____ × 10<sup>−2</sup> cm.",
+    "diagram": null,
+    "opts": [
+     "412",
+     "416",
+     "420",
+     "408"
+    ],
+    "ans": 0,
+    "sol": "LC = 0.1 mm. Zero error = +0.4 mm. Observed = 41.6 mm.<br>Correct = 41.6 − 0.4 = 41.2 mm = 4.12 cm = <b>412</b> × 10<sup>−2</sup> cm.",
+    "tag": "Q10 (Ch-30 archive) · JEE Main 2022",
+    "note": "",
+    "starLbl": "JEE Main 2022 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Pitch and least count of a screw gauge",
+  "mode": "class",
+  "part": "Screw gauge: pitch and least count",
+  "lec": 8,
+  "c": "X3",
+  "keyIdea": "One full turn moves the screw by one pitch. One circular division moves it by pitch/N.",
+  "questions": [
+   {
+    "q": "The pitch of a screw gauge is the distance the screw moves in one full turn. Its least count is:",
+    "diagram": null,
+    "opts": [
+     "pitch ÷ number of circular scale divisions",
+     "pitch × number of divisions",
+     "number of divisions ÷ pitch",
+     "pitch − 1 division"
+    ],
+    "ans": 0,
+    "sol": "<b>LC = pitch/N</b>. One circular division turns the screw by 1/N of a turn.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The screw moves 3 mm on the main scale in 6 full rotations, and there are 50 circular divisions. The least count is:",
+    "diagram": null,
+    "opts": [
+     "0.01 mm",
+     "0.06 mm",
+     "0.5 mm",
+     "0.02 mm"
+    ],
+    "ans": 0,
+    "sol": "Pitch = 3/6 = 0.5 mm. LC = 0.5/50 = <b>0.01 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "If the pitch is doubled and the number of circular divisions is halved, the least count becomes:",
+    "diagram": null,
+    "opts": [
+     "4 times",
+     "2 times",
+     "same",
+     "half"
+    ],
+    "ans": 0,
+    "sol": "LC ∝ pitch and LC ∝ 1/N → 2 × 2 = <b>4 times</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Pitch is increased by 50% and the number of divisions is reduced by 25%. The new least count is:",
+    "diagram": null,
+    "opts": [
+     "2 × old LC",
+     "1.25 × old LC",
+     "1.5 × old LC",
+     "0.5 × old LC"
+    ],
+    "ans": 0,
+    "sol": "New pitch = 1.5p, new N = 0.75N. LC<sub>new</sub> = 1.5/0.75 × LC = <b>2 × LC</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The least count of a screw gauge is 0.01 mm. If the pitch is increased by 75% and the number of divisions on the circular scale is reduced by 50%, the new least count will be ____ × 10<sup>−3</sup> mm.",
+    "diagram": null,
+    "opts": [
+     "35",
+     "25",
+     "50",
+     "5"
+    ],
+    "ans": 0,
+    "sol": "New pitch = 1.75p, new N = 0.5N. LC<sub>new</sub> = (1.75/0.5) × 0.01 = 3.5 × 0.01 = 0.035 mm = <b>35</b> × 10<sup>−3</sup> mm.",
+    "tag": "JEE Main 2025 · 24 Jan Morning Shift",
+    "note": "Question wording rebuilt from the paper; the numbers and the key (35) are as in the paper.",
+    "starLbl": "JEE Main 2025 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Screw gauge with positive zero error",
+  "mode": "class",
+  "part": "Screw gauge: reading and zero error",
+  "lec": 8,
+  "c": "X4",
+  "keyIdea": "Reading = linear scale reading + (circular division × LC). Then remove the zero error.",
+  "questions": [
+   {
+    "q": "Screw gauge reading = linear (main) scale reading + (circular division on the reference line × LC). With LC = 0.01 mm, linear scale 2 mm and circular reading 35:",
+    "diagram": null,
+    "opts": [
+     "2.35 mm",
+     "2.035 mm",
+     "5.5 mm",
+     "3.5 mm"
+    ],
+    "ans": 0,
+    "sol": "2 + 35 × 0.01 = <b>2.35 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Studs touching. Look at the figure. If the circular-scale zero is <b>below</b> the reference line by n divisions, the zero error is:",
+    "diagram": "<svg viewBox=\"0 0 340 168\" width=\"340\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10.0\" y=\"40.0\" width=\"60.0\" height=\"70.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1\"/><line x1=\"10.0\" y1=\"75.0\" x2=\"70.0\" y2=\"75.0\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"38.0\" y=\"34.0\" font-size=\"10\" fill=\"#64748b\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">reference line</text><rect x=\"70.0\" y=\"25.0\" width=\"40.0\" height=\"100.0\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\"/><line x1=\"70.0\" y1=\"30.0\" x2=\"78.0\" y2=\"30.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"37.5\" x2=\"84.0\" y2=\"37.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"45.0\" x2=\"78.0\" y2=\"45.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"52.5\" x2=\"78.0\" y2=\"52.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"60.0\" x2=\"78.0\" y2=\"60.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"67.5\" x2=\"78.0\" y2=\"67.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"75.0\" x2=\"84.0\" y2=\"75.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"82.5\" x2=\"78.0\" y2=\"82.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"90.0\" x2=\"78.0\" y2=\"90.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"97.5\" x2=\"78.0\" y2=\"97.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"105.0\" x2=\"78.0\" y2=\"105.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"112.5\" x2=\"84.0\" y2=\"112.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"120.0\" x2=\"78.0\" y2=\"120.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"70.0\" y1=\"52.5\" x2=\"88.0\" y2=\"52.5\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"92.0\" y=\"56.5\" font-size=\"11\" fill=\"#dc2626\" text-anchor=\"start\" font-family=\"DM Sans,sans-serif\">0</text><text x=\"60.0\" y=\"145.0\" font-size=\"11.5\" fill=\"#7c3aed\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">zero 3 div ABOVE line</text><text x=\"60.0\" y=\"160.0\" font-size=\"10.5\" fill=\"#64748b\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">negative zero error</text><rect x=\"180.0\" y=\"40.0\" width=\"60.0\" height=\"70.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1\"/><line x1=\"180.0\" y1=\"75.0\" x2=\"240.0\" y2=\"75.0\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"208.0\" y=\"34.0\" font-size=\"10\" fill=\"#64748b\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">reference line</text><rect x=\"240.0\" y=\"25.0\" width=\"40.0\" height=\"100.0\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\"/><line x1=\"240.0\" y1=\"30.0\" x2=\"248.0\" y2=\"30.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"37.5\" x2=\"254.0\" y2=\"37.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"45.0\" x2=\"248.0\" y2=\"45.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"52.5\" x2=\"248.0\" y2=\"52.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"60.0\" x2=\"248.0\" y2=\"60.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"67.5\" x2=\"248.0\" y2=\"67.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"75.0\" x2=\"254.0\" y2=\"75.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"82.5\" x2=\"248.0\" y2=\"82.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"90.0\" x2=\"248.0\" y2=\"90.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"97.5\" x2=\"248.0\" y2=\"97.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"105.0\" x2=\"248.0\" y2=\"105.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"112.5\" x2=\"254.0\" y2=\"112.5\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"120.0\" x2=\"248.0\" y2=\"120.0\" stroke=\"#2563eb\" stroke-width=\"1.1\"/><line x1=\"240.0\" y1=\"112.5\" x2=\"258.0\" y2=\"112.5\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"262.0\" y=\"116.5\" font-size=\"11\" fill=\"#dc2626\" text-anchor=\"start\" font-family=\"DM Sans,sans-serif\">0</text><text x=\"230.0\" y=\"145.0\" font-size=\"11.5\" fill=\"#16a34a\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">zero 5 div BELOW line</text><text x=\"230.0\" y=\"160.0\" font-size=\"10.5\" fill=\"#64748b\" text-anchor=\"middle\" font-family=\"DM Sans,sans-serif\">positive zero error</text></svg>",
+    "opts": [
+     "+n × LC (positive)",
+     "−n × LC (negative)",
+     "zero",
+     "(N − n) × LC"
+    ],
+    "ans": 0,
+    "sol": "Below the line → the screw has already gone past zero → reading is too big → <b>positive zero error = +n × LC</b>. Above the line → negative.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The pitch of a screw gauge is 1 mm and there are 100 divisions on the circular scale. With nothing between the jaws, the zero of the circular scale lies 8 divisions below the reference line. With a wire between the jaws, the first linear scale division is clearly visible and the 72nd circular division coincides with the reference line. The radius of the wire is:",
+    "diagram": null,
+    "opts": [
+     "0.82 mm",
+     "1.64 mm",
+     "1.80 mm",
+     "0.90 mm"
+    ],
+    "ans": 0,
+    "sol": "LC = 0.01 mm. Zero error = +0.08 mm. Observed = 1 + 0.72 = 1.72 mm. Diameter = 1.72 − 0.08 = 1.64 mm. Radius = <b>0.82 mm</b>.",
+    "tag": "PYQ Q1 (Ch-30 archive) · JEE Main 2021",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "In a screw gauge, the fifth division of the circular scale coincides with the reference line when the ratchet is closed. There are 50 divisions on the circular scale and the main scale moves by 0.5 mm in one complete rotation. In an observation the main scale reading is 5 mm and the 20th circular division coincides with the reference line. The true reading is:",
+    "diagram": null,
+    "opts": [
+     "5.15 mm",
+     "5.20 mm",
+     "5.00 mm",
+     "5.25 mm"
+    ],
+    "ans": 0,
+    "sol": "LC = 0.5/50 = 0.01 mm. Zero error = +5 × 0.01 = +0.05 mm. Observed = 5 + 0.20 = 5.20 mm. True = 5.20 − 0.05 = <b>5.15 mm</b>.",
+    "tag": "PYQ Q6 (Ch-30 archive) · JEE Main 2021",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "There are 100 divisions on the circular scale of a screw gauge of pitch 1 mm. With no measuring quantity in between the jaws, the zero of the circular scale lies 5 divisions below the reference line. The diameter of a wire is then measured using this screw gauge. It is seen that 4 linear scale divisions are clearly visible while 60 divisions on the circular scale coincide with the reference line. The diameter of the wire is:",
+    "diagram": null,
+    "opts": [
+     "4.55 mm",
+     "4.65 mm",
+     "4.60 mm",
+     "3.35 mm"
+    ],
+    "ans": 0,
+    "sol": "LC = 1/100 = 0.01 mm. Zero error = +5 × 0.01 = +0.05 mm.<br>Observed = 4 + 60 × 0.01 = 4.60 mm. Diameter = 4.60 − 0.05 = <b>4.55 mm</b>.",
+    "tag": "JEE Main 2024 · 08 Apr Evening Shift",
+    "note": "",
+    "starLbl": "JEE Main 2024 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Screw gauge with negative zero error",
+  "mode": "class",
+  "part": "Screw gauge: reading and zero error",
+  "lec": 8,
+  "c": "X4",
+  "keyIdea": "Reading = linear scale reading + (circular division × LC). Then remove the zero error.",
+  "questions": [
+   {
+    "q": "Studs touching, circular-scale zero is n divisions <b>above</b> the reference line. Zero error and the correction are:",
+    "diagram": null,
+    "opts": [
+     "zero error = −n × LC, so add n × LC to the reading",
+     "zero error = +n × LC, so subtract n × LC",
+     "zero error = 0",
+     "zero error = −n × LC, so subtract n × LC"
+    ],
+    "ans": 0,
+    "sol": "Above the line → the screw stops short of zero → negative error. Correct = observed − (−n LC) = <b>observed + n × LC</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "LC = 0.01 mm, zero is 4 divisions above the line, observed reading 2.30 mm. Correct reading:",
+    "diagram": null,
+    "opts": [
+     "2.34 mm",
+     "2.26 mm",
+     "2.30 mm",
+     "2.70 mm"
+    ],
+    "ans": 0,
+    "sol": "Zero error = −0.04 mm. Correct = 2.30 + 0.04 = <b>2.34 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "To find the diameter of a wire with a screw gauge: the screw moves 0.5 mm on the main scale in one complete rotation, the circular scale has 50 divisions, the main scale reading is 2.5 mm, the 45th circular division is on the pitch line, and the instrument has a 0.03 mm negative error. The diameter of the wire is:",
+    "diagram": null,
+    "opts": [
+     "2.98 mm",
+     "2.92 mm",
+     "2.54 mm",
+     "3.45 mm"
+    ],
+    "ans": 0,
+    "sol": "LC = 0.01 mm. Observed = 2.5 + 0.45 = 2.95 mm. Correct = 2.95 − (−0.03) = <b>2.98 mm</b>.",
+    "tag": "PYQ Q12 (Ch-30 archive) · JEE Main 2022",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Which is the correct general rule for any instrument?",
+    "diagram": null,
+    "opts": [
+     "True value = observed reading − (zero error with its sign)",
+     "True value = observed reading + (zero error with its sign)",
+     "True value = observed reading always",
+     "True value = zero error − observed reading"
+    ],
+    "ans": 0,
+    "sol": "<b>True = observed − zero error</b>. Positive error → subtract. Negative error → the minus signs make it add.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "In a screw gauge, the zero of the circular scale lies 3 divisions above the horizontal pitch line when the metallic studs are brought in contact. It is used to measure the thickness of a sheet. If the pitch scale reading is 1 mm and the circular scale reading is 51, the correct thickness of the sheet is ____ mm. [Assume least count is 0.01 mm]",
+    "diagram": null,
+    "opts": [
+     "1.54",
+     "1.50",
+     "1.51",
+     "1.48"
+    ],
+    "ans": 0,
+    "sol": "Above the line → zero error = −3 × 0.01 = −0.03 mm.<br>Observed = 1 + 51 × 0.01 = 1.51 mm. Correct = 1.51 + 0.03 = <b>1.54 mm</b>.",
+    "tag": "JEE Main 2026 · 23 Jan Morning Shift",
+    "note": "",
+    "starLbl": "JEE Main 2026 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Fine screw gauge (LC 0.001 mm)",
+  "mode": "hw",
+  "part": "Screw gauge: reading and zero error",
+  "lec": 8,
+  "c": "X4",
+  "keyIdea": "Reading = linear scale reading + (circular division × LC). Then remove the zero error.",
+  "questions": [
+   {
+    "q": "A screw gauge has pitch 0.1 mm and 100 circular divisions. Its least count is:",
+    "diagram": null,
+    "opts": [
+     "0.001 mm",
+     "0.01 mm",
+     "0.1 mm",
+     "0.0001 mm"
+    ],
+    "ans": 0,
+    "sol": "0.1/100 = <b>0.001 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Studs in contact: the reference line of the main scale meets the 5th circular division. With LC = 0.001 mm, the zero error is:",
+    "diagram": null,
+    "opts": [
+     "+0.005 mm",
+     "−0.005 mm",
+     "+0.05 mm",
+     "−0.095 mm"
+    ],
+    "ans": 0,
+    "sol": "The 5th division (not 95th) is on the line → the screw has passed zero by 5 divisions → <b>+0.005 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Main scale reading 5 mm and the 50th circular division on the reference line (LC = 0.001 mm). Observed reading:",
+    "diagram": null,
+    "opts": [
+     "5.050 mm",
+     "5.50 mm",
+     "5.005 mm",
+     "55 mm"
+    ],
+    "ans": 0,
+    "sol": "5 + 50 × 0.001 = <b>5.050 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Observed 5.050 mm and zero error +0.005 mm. True reading:",
+    "diagram": null,
+    "opts": [
+     "5.045 mm",
+     "5.055 mm",
+     "5.050 mm",
+     "5.000 mm"
+    ],
+    "ans": 0,
+    "sol": "5.050 − 0.005 = <b>5.045 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "In a screw gauge, the zero of the main scale (reference line) coincides with the fifth division of the circular scale when the two studs are in contact. The circular scale has 100 divisions and the pitch is 0.1 mm. While measuring the diameter of a sphere, the main scale reading is 5 mm and the 50th circular division coincides with the reference line. The diameter of the sphere is ____ mm.",
+    "diagram": null,
+    "opts": [
+     "5.045",
+     "5.055",
+     "5.450",
+     "5.550"
+    ],
+    "ans": 0,
+    "sol": "LC = 0.001 mm; zero error = +0.005 mm.<br>Observed = 5 + 0.050 = 5.050 mm. Diameter = 5.050 − 0.005 = <b>5.045 mm</b>.",
+    "tag": "JEE Main 2026 · 02 Apr Evening Shift",
+    "note": "Question wording rebuilt from the paper; the numbers and the key are as in the paper.",
+    "starLbl": "JEE Main 2026 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Least count from recorded readings",
+  "mode": "class",
+  "part": "Recording data: least count, significant figures",
+  "lec": 8,
+  "c": "X5",
+  "keyIdea": "A reading is written to the instrument's least count. A calculated answer keeps the significant figures of the least precise input.",
+  "questions": [
+   {
+    "q": "A reading is written up to the last digit the instrument can show. A student writes a length as 3.50 cm. Which instrument did he most likely use?",
+    "diagram": null,
+    "opts": [
+     "Vernier callipers (LC 0.01 cm)",
+     "Metre scale (LC 0.1 cm)",
+     "Screw gauge (LC 0.001 cm)",
+     "Measuring tape (LC 1 cm)"
+    ],
+    "ans": 0,
+    "sol": "3.50 cm has its last digit in the 0.01 cm place → LC = 0.01 cm → <b>vernier callipers</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Readings 2.3 cm, 2.5 cm, 2.4 cm. The least count of the instrument is most likely:",
+    "diagram": null,
+    "opts": [
+     "0.1 cm",
+     "0.01 cm",
+     "1 cm",
+     "0.05 cm"
+    ],
+    "ans": 0,
+    "sol": "Last digit is in the 0.1 cm place and readings change in steps of 0.1 → <b>0.1 cm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "An instrument with least count 0.05 mm can show 1.20 mm and 1.25 mm. Can it show 1.23 mm?",
+    "diagram": null,
+    "opts": [
+     "No — readings must be multiples of 0.05 mm",
+     "Yes",
+     "Only with zero error",
+     "Only for small objects"
+    ],
+    "ans": 0,
+    "sol": "Every reading is a whole number of least counts. 1.23 is not a multiple of 0.05 → <b>not possible</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Readings 4.012 mm, 4.015 mm, 4.011 mm. Least count:",
+    "diagram": null,
+    "opts": [
+     "0.001 mm",
+     "0.01 mm",
+     "0.005 mm",
+     "0.1 mm"
+    ],
+    "ans": 0,
+    "sol": "Three decimal places, steps of 0.001 mm → <b>0.001 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "In an experiment, a set of readings is obtained: 1.24 mm, 1.25 mm, 1.23 mm, 1.21 mm. The expected least count of the instrument used in recording these readings is ____ mm.",
+    "diagram": null,
+    "opts": [
+     "0.01",
+     "0.05",
+     "0.001",
+     "0.1"
+    ],
+    "ans": 0,
+    "sol": "All readings have two decimal places and differ in steps of 0.01 mm (1.21, 1.23, 1.24, 1.25).<br>0.1 would give one decimal place; 0.001 would give three; 0.05 cannot give 1.24, 1.23, 1.21. Answer <b>0.01 mm</b>.",
+    "tag": "JEE Main 2026 · 28 Jan Evening Shift",
+    "note": "",
+    "starLbl": "JEE Main 2026 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Significant figures in a calculated result",
+  "mode": "hw",
+  "part": "Recording data: least count, significant figures",
+  "lec": 8,
+  "c": "X5",
+  "keyIdea": "A reading is written to the instrument's least count. A calculated answer keeps the significant figures of the least precise input.",
+  "questions": [
+   {
+    "q": "Screw gauge: pitch 0.5 mm, 50 circular divisions. Main scale reading 1.5 mm and circular reading 7. The diameter is:",
+    "diagram": null,
+    "opts": [
+     "1.57 mm",
+     "1.507 mm",
+     "1.85 mm",
+     "8.5 mm"
+    ],
+    "ans": 0,
+    "sol": "LC = 0.01 mm. d = 1.5 + 7 × 0.01 = <b>1.57 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Curved surface area of a wire (a long thin cylinder) of diameter d and length L is:",
+    "diagram": null,
+    "opts": [
+     "πdL",
+     "πd²L/4",
+     "2πdL",
+     "πd²"
+    ],
+    "ans": 0,
+    "sol": "Circumference × length = <b>πdL</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "In multiplying or dividing, the answer keeps as many significant figures as the value with the fewest. 0.157 cm × 6.8 cm: how many significant figures in the answer?",
+    "diagram": null,
+    "opts": [
+     "2",
+     "3",
+     "4",
+     "1"
+    ],
+    "ans": 0,
+    "sol": "0.157 has 3, 6.8 has 2 → answer to <b>2</b> significant figures.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "3.354 cm² rounded to 2 significant figures is:",
+    "diagram": null,
+    "opts": [
+     "3.4 cm²",
+     "3.3 cm²",
+     "3.35 cm²",
+     "3 cm²"
+    ],
+    "ans": 0,
+    "sol": "Third digit 5 → round up: <b>3.4 cm²</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "A screw gauge of pitch 0.5 mm is used to measure the diameter of a uniform wire of length 6.8 cm. The main scale reading is 1.5 mm and the circular scale reading is 7. The screw gauge has 50 divisions on its circular scale. The calculated curved surface area of the wire to appropriate significant figures is:",
+    "diagram": null,
+    "opts": [
+     "3.4 cm²",
+     "6.8 cm²",
+     "3.9 cm²",
+     "2.4 cm²"
+    ],
+    "ans": 0,
+    "sol": "d = 1.57 mm = 0.157 cm. S = πdL = 3.1416 × 0.157 × 6.8 = 3.354 cm².<br>L = 6.8 cm has 2 significant figures → <b>3.4 cm²</b>.",
+    "tag": "Q17 (Ch-30 archive) · JEE Main 2022",
+    "note": "",
+    "starLbl": "JEE Main 2022 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Size from angular diameter",
+  "mode": "hw",
+  "part": "Recording data: least count, significant figures",
+  "lec": 8,
+  "c": "X5",
+  "keyIdea": "A reading is written to the instrument's least count. A calculated answer keeps the significant figures of the least precise input.",
+  "questions": [
+   {
+    "q": "For a small angle θ (in radians), an object at distance r that looks θ wide has size:",
+    "diagram": null,
+    "opts": [
+     "D = rθ",
+     "D = r/θ",
+     "D = θ/r",
+     "D = r sin²θ"
+    ],
+    "ans": 0,
+    "sol": "Arc length = radius × angle → <b>D = rθ</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "1 degree = 3600 seconds of arc (3600″). 1 radian is about:",
+    "diagram": null,
+    "opts": [
+     "2.06 × 10<sup>5</sup>″",
+     "3600″",
+     "57.3″",
+     "6.28 × 10<sup>5</sup>″"
+    ],
+    "ans": 0,
+    "sol": "1 rad = 57.3° = 57.3 × 3600 ≈ <b>2.06 × 10<sup>5</sup>″</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "2000″ in radians is about:",
+    "diagram": null,
+    "opts": [
+     "9.7 × 10<sup>−3</sup> rad",
+     "0.56 rad",
+     "2000 rad",
+     "1.1 × 10<sup>−4</sup> rad"
+    ],
+    "ans": 0,
+    "sol": "2000/206265 = <b>9.7 × 10<sup>−3</sup> rad</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The Moon is 3.8 × 10<sup>8</sup> m away and looks 9 × 10<sup>−3</sup> rad wide. Its diameter is about:",
+    "diagram": null,
+    "opts": [
+     "3.4 × 10<sup>6</sup> m",
+     "4.2 × 10<sup>10</sup> m",
+     "3.4 × 10<sup>8</sup> m",
+     "4.2 × 10<sup>4</sup> m"
+    ],
+    "ans": 0,
+    "sol": "D = rθ = 3.8 × 10<sup>8</sup> × 9 × 10<sup>−3</sup> ≈ <b>3.4 × 10<sup>6</sup> m</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The distance of the Sun from the Earth is 1.5 × 10<sup>11</sup> m and its angular diameter is 2000″ (seconds of arc) when observed from the Earth. The diameter of the Sun will be:",
+    "diagram": null,
+    "opts": [
+     "1.45 × 10<sup>9</sup> m",
+     "2.45 × 10<sup>10</sup> m",
+     "1.45 × 10<sup>10</sup> m",
+     "0.14 × 10<sup>9</sup> m"
+    ],
+    "ans": 0,
+    "sol": "θ = 2000″ = 9.7 × 10<sup>−3</sup> rad. D = rθ = 1.5 × 10<sup>11</sup> × 9.7 × 10<sup>−3</sup> = <b>1.45 × 10<sup>9</sup> m</b>.",
+    "tag": "Q13 (Ch-30 archive) · JEE Main 2022",
+    "note": "",
+    "starLbl": "JEE Main 2022 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Error in an area",
+  "mode": "class",
+  "part": "Propagation of errors",
+  "lec": 8,
+  "c": "X6",
+  "keyIdea": "For products, quotients and powers, fractional errors add — each multiplied by its power.",
+  "questions": [
+   {
+    "q": "When a single reading is taken with an instrument, the maximum error in it is taken as:",
+    "diagram": null,
+    "opts": [
+     "one least count",
+     "half the reading",
+     "zero",
+     "ten least counts"
+    ],
+    "ans": 0,
+    "sol": "Unless told otherwise, <b>Δx = least count</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "For a product A = L × B, the maximum fractional error is:",
+    "diagram": null,
+    "opts": [
+     "ΔA/A = ΔL/L + ΔB/B",
+     "ΔA/A = ΔL/L − ΔB/B",
+     "ΔA/A = ΔL/L × ΔB/B",
+     "ΔA = ΔL + ΔB"
+    ],
+    "ans": 0,
+    "sol": "For products and quotients, <b>fractional errors add</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "A screw gauge has pitch 0.75 mm and 15 circular divisions. Its least count is:",
+    "diagram": null,
+    "opts": [
+     "0.05 mm",
+     "0.5 mm",
+     "0.0075 mm",
+     "11.25 mm"
+    ],
+    "ans": 0,
+    "sol": "0.75/15 = <b>0.05 mm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "L = 10 mm and B = 5 mm, each measured with LC 0.05 mm. Maximum percentage error in L × B:",
+    "diagram": null,
+    "opts": [
+     "1.5%",
+     "1%",
+     "0.5%",
+     "3%"
+    ],
+    "ans": 0,
+    "sol": "0.05/10 + 0.05/5 = 0.005 + 0.01 = 0.015 = <b>1.5%</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "A tiny metallic rectangular sheet has length and breadth of 5 mm and 2.5 mm respectively. Using a specially designed screw gauge which has pitch of 0.75 mm and 15 divisions in the circular scale, you are asked to find the area of the sheet. In this measurement, the maximum percentage error in the area will be ____ %.",
+    "diagram": null,
+    "opts": [
+     "3",
+     "1.5",
+     "2",
+     "4.5"
+    ],
+    "ans": 0,
+    "sol": "LC = 0.75/15 = 0.05 mm.<br>ΔA/A = 0.05/5 + 0.05/2.5 = 0.01 + 0.02 = 0.03 → <b>3%</b>.",
+    "tag": "JEE Main 2025 · 28 Jan Morning Shift",
+    "note": "The paper asks for the maximum fractional error in a set form; the key value is 3 (i.e. 3%).",
+    "starLbl": "JEE Main 2025 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Error with powers: pendulum and spring",
+  "mode": "class",
+  "part": "Propagation of errors",
+  "lec": 8,
+  "c": "X6",
+  "keyIdea": "For products, quotients and powers, fractional errors add — each multiplied by its power.",
+  "questions": [
+   {
+    "q": "If Q = x<sup>n</sup>, the fractional error in Q is:",
+    "diagram": null,
+    "opts": [
+     "n × Δx/x",
+     "Δx/x",
+     "(Δx/x)<sup>n</sup>",
+     "Δx/(nx)"
+    ],
+    "ans": 0,
+    "sol": "<b>ΔQ/Q = n Δx/x</b>. A squared quantity doubles the fractional error.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Time for N oscillations is t, so T = t/N. If the watch has resolution Δt, then ΔT/T =",
+    "diagram": null,
+    "opts": [
+     "Δt/t",
+     "NΔt/t",
+     "Δt/(Nt)",
+     "Δt/T"
+    ],
+    "ans": 0,
+    "sol": "N is exact, so ΔT/T = <b>Δt/t</b>. Timing more oscillations reduces the fractional error.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Three students find g with a simple pendulum, g = 4π²L/T². Student 1: L = 64.0 cm, 8 oscillations in 128.0 s. Student 2: L = 64.0 cm, 4 oscillations in 64.0 s. Student 3: L = 20.0 cm, 4 oscillations in 36.0 s. Least count of length = 0.1 cm, of time = 0.1 s. Minimum percentage error in g is obtained by student no.:",
+    "diagram": null,
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "all equal"
+    ],
+    "ans": 0,
+    "sol": "Δg/g = ΔL/L + 2Δt/t.<br>1: 0.1/64 + 2(0.1/128) = 0.31%. 2: 0.1/64 + 2(0.1/64) = 0.47%. 3: 0.1/20 + 2(0.1/36) = 1.06%. Minimum: <b>student 1</b>.",
+    "tag": "PYQ Q4 (Ch-30 archive) · JEE Main 2021",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "For a spring–mass system, T = 2π√(m/k), so k = 4π²m/T². The fractional error in k is:",
+    "diagram": null,
+    "opts": [
+     "Δm/m + 2ΔT/T",
+     "Δm/m + ΔT/T",
+     "Δm/m − 2ΔT/T",
+     "2Δm/m + ΔT/T"
+    ],
+    "ans": 0,
+    "sol": "k ∝ m T<sup>−2</sup> → <b>Δk/k = Δm/m + 2ΔT/T</b> (errors add even with a negative power).",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "The time period of a simple harmonic oscillator is T = 2π√(m/k). The measured mass is 10 g with an accuracy of 10 mg. The time for 50 oscillations is 60 s, measured with a watch of 2 s resolution. The percentage error in the spring constant k is ____ %.",
+    "diagram": null,
+    "opts": [
+     "6.76",
+     "3.43",
+     "7.60",
+     "3.35"
+    ],
+    "ans": 0,
+    "sol": "Δm/m = 0.01/10 = 0.1%. ΔT/T = Δt/t = 2/60 = 3.33%.<br>Δk/k = 0.1% + 2 × 3.33% ≈ <b>6.76%</b>.",
+    "tag": "JEE Main 2026 · 28 Jan Evening Shift",
+    "note": "",
+    "starLbl": "JEE Main 2026 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Error in a ratio: potentiometer",
+  "mode": "hw",
+  "part": "Propagation of errors",
+  "lec": 8,
+  "c": "X6",
+  "keyIdea": "For products, quotients and powers, fractional errors add — each multiplied by its power.",
+  "questions": [
+   {
+    "q": "In a potentiometer, the emf of a cell is proportional to its balancing length: ε ∝ l. So ε<sub>1</sub>/ε<sub>2</sub> =",
+    "diagram": null,
+    "opts": [
+     "l<sub>1</sub>/l<sub>2</sub>",
+     "l<sub>2</sub>/l<sub>1</sub>",
+     "l<sub>1</sub>l<sub>2</sub>",
+     "(l<sub>1</sub>/l<sub>2</sub>)²"
+    ],
+    "ans": 0,
+    "sol": "Same wire, same current → <b>ε<sub>1</sub>/ε<sub>2</sub> = l<sub>1</sub>/l<sub>2</sub></b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "For a ratio R = a/b, the maximum fractional error is:",
+    "diagram": null,
+    "opts": [
+     "Δa/a + Δb/b",
+     "Δa/a − Δb/b",
+     "Δa/a × Δb/b",
+     "(Δa − Δb)/(a − b)"
+    ],
+    "ans": 0,
+    "sol": "Even for division, the errors <b>add</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Each balancing length is read on a metre scale with least count 1 cm. The error in each length is:",
+    "diagram": null,
+    "opts": [
+     "1 cm",
+     "0.5 cm",
+     "0.1 cm",
+     "2 cm"
+    ],
+    "ans": 0,
+    "sol": "Δl = LC = <b>1 cm</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Balancing lengths 100 cm and 50 cm, each read with error 0.1 cm. Percentage error in the emf ratio:",
+    "diagram": null,
+    "opts": [
+     "0.3%",
+     "0.1%",
+     "0.2%",
+     "0.15%"
+    ],
+    "ans": 0,
+    "sol": "0.1/100 + 0.1/50 = 0.001 + 0.002 = <b>0.3%</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "A potentiometer is used to compare the emfs of two cells. The balancing lengths are 200 cm and 150 cm, and the least count of the scale is 1 cm. The percentage error in the ratio of the emfs is ____ %.",
+    "diagram": null,
+    "opts": [
+     "1.17",
+     "1.75",
+     "1.55",
+     "1.65"
+    ],
+    "ans": 0,
+    "sol": "Δ(ε<sub>1</sub>/ε<sub>2</sub>)/(ε<sub>1</sub>/ε<sub>2</sub>) = 1/200 + 1/150 = 0.005 + 0.00667 = 0.01167 → <b>1.17%</b>.",
+    "tag": "JEE Main 2026 · 23 Jan Evening Shift",
+    "note": "Question wording rebuilt from the paper; the numbers are as in the paper.",
+    "starLbl": "JEE Main 2026 PYQ"
+   }
+  ]
+ },
+ {
+  "name": "Error in Young's modulus",
+  "mode": "hw",
+  "part": "Propagation of errors",
+  "lec": 8,
+  "c": "X6",
+  "keyIdea": "For products, quotients and powers, fractional errors add — each multiplied by its power.",
+  "questions": [
+   {
+    "q": "Young's modulus from Searle's experiment: Y = FL/(AΔl) with A = πd²/4. So Y =",
+    "diagram": null,
+    "opts": [
+     "4FL/(πd²Δl)",
+     "FL/(πd²Δl)",
+     "4FΔl/(πd²L)",
+     "πd²FL/(4Δl)"
+    ],
+    "ans": 0,
+    "sol": "Put A = πd²/4: <b>Y = 4FL/(πd²Δl)</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "If F and L are exact, the fractional error in Y is:",
+    "diagram": null,
+    "opts": [
+     "Δ(Δl)/Δl + 2Δd/d",
+     "Δ(Δl)/Δl + Δd/d",
+     "2Δ(Δl)/Δl + Δd/d",
+     "Δd/d"
+    ],
+    "ans": 0,
+    "sol": "Y ∝ d<sup>−2</sup>(Δl)<sup>−1</sup> → <b>ΔY/Y = Δ(Δl)/Δl + 2Δd/d</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "F = 10 N (1 kg, g = 10), L = 1 m, d = 0.4 mm, extension 0.4 mm. Y is about:",
+    "diagram": null,
+    "opts": [
+     "2 × 10<sup>11</sup> N m<sup>−2</sup>",
+     "2 × 10<sup>10</sup> N m<sup>−2</sup>",
+     "8 × 10<sup>11</sup> N m<sup>−2</sup>",
+     "5 × 10<sup>9</sup> N m<sup>−2</sup>"
+    ],
+    "ans": 0,
+    "sol": "Y = 4 × 10 × 1/(π × (0.4 × 10<sup>−3</sup>)² × 0.4 × 10<sup>−3</sup>) = 40/(2.0 × 10<sup>−10</sup>) ≈ <b>2 × 10<sup>11</sup> N m<sup>−2</sup></b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "Extension 0.4 ± 0.02 mm and diameter 0.4 ± 0.01 mm. ΔY/Y =",
+    "diagram": null,
+    "opts": [
+     "0.1",
+     "0.075",
+     "0.05",
+     "0.025"
+    ],
+    "ans": 0,
+    "sol": "0.02/0.4 + 2 × 0.01/0.4 = 0.05 + 0.05 = <b>0.1</b>.",
+    "tag": "",
+    "note": "",
+    "starLbl": ""
+   },
+   {
+    "q": "In an experiment to determine the Young's modulus of a wire of length exactly 1 m, the extension is measured as 0.4 mm with an uncertainty of ± 0.02 mm when a load of 1 kg is applied. The diameter of the wire is measured as 0.4 mm with an uncertainty of ± 0.01 mm. The error in the measurement of Young's modulus (ΔY) is found to be x × 10<sup>10</sup> N m<sup>−2</sup>. The value of x is: (take g = 10 m s<sup>−2</sup>)",
+    "diagram": null,
+    "opts": [
+     "2",
+     "1",
+     "4",
+     "20"
+    ],
+    "ans": 0,
+    "sol": "Y ≈ 2 × 10<sup>11</sup> N m<sup>−2</sup> and ΔY/Y = 0.1.<br>ΔY = 0.1 × 2 × 10<sup>11</sup> = 2 × 10<sup>10</sup> N m<sup>−2</sup> → <b>x = 2</b>.",
+    "tag": "Q15 (Ch-30 archive) · JEE Main 2022",
+    "note": "The archive PDF prints one sentence twice by mistake; the question here is cleaned up. Y = 1.99 × 10<sup>11</sup>, so ΔY ≈ 1.99 × 10<sup>10</sup> → 2.",
+    "starLbl": "JEE Main 2022 PYQ"
+   }
+  ]
+ }
+];
+
+const STORAGE_KEY = 'padipucast_expphysics_lecture_dpp_l8_v1';
+
+function loadAnswers(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed) && parsed.length === TOPICS.length) return parsed;
+    }
+  }catch(e){}
+  return TOPICS.map(t=>Array(t.questions.length).fill(null));
+}
+function saveAnswers(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); }catch(e){} }
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+const TOPICS_SHUFFLED = TOPICS.map((t,ti)=>({
+  ...t, topicIdx:ti,
+  questions:t.questions.map((raw)=>{
+    const indexed = raw.opts.map((o,i)=>({text:o, isCorrect:i===raw.ans}));
+    shuffle(indexed);
+    return{q:raw.q, diagram:raw.diagram||null, opts:indexed.map(o=>o.text), ans:indexed.findIndex(o=>o.isCorrect), sol:raw.sol, tag:raw.tag||'', note:raw.note||'', yt:raw.yt||'', starLbl:raw.starLbl||''};
+  })
+}));
+
+let answers = loadAnswers();
+let curTopic = null, curQ = 0;
+
+const homeScreen=document.getElementById('home-screen');
+const qScreen=document.getElementById('q-screen');
+const backBtn=document.getElementById('back-btn');
+const topicGrid=document.getElementById('topic-grid');
+const qsTopicLbl=document.getElementById('qs-topic-label');
+const qsTitle=document.getElementById('qs-title');
+const qSelector=document.getElementById('q-selector');
+const qLabel=document.getElementById('q-label');
+const qText=document.getElementById('q-text');
+const qDiagram=document.getElementById('q-diagram');
+const optionsDiv=document.getElementById('options');
+const solWrap=document.getElementById('sol-wrap');
+const solBox=document.getElementById('sol-box');
+const feedbackEl=document.getElementById('feedback');
+const showAnsBtn=document.getElementById('show-ans-btn');
+const prevBtn=document.getElementById('prev-btn');
+const nextBtn=document.getElementById('next-btn');
+const scScore=document.getElementById('sc-score');
+const scTotal=document.getElementById('sc-total');
+const scAtt=document.getElementById('sc-att');
+const ytTrigger=document.getElementById('yt-trigger');
+const ytCorner=document.getElementById('yt-corner');
+const ytInput=document.getElementById('yt-input');
+const ytEmbed=document.getElementById('yt-embed');
+const clearModal=document.getElementById('clear-modal');
+const homeProgress=document.getElementById('home-progress');
+const toastEl=document.getElementById('toast');
+
+function totalQuestions(){ return TOPICS.reduce((s,t)=>s+t.questions.length,0); }
+
+function buildHome(){
+  topicGrid.innerHTML='';
+  let totalCorrect=0;
+  let lastLec=0;
+  TOPICS_SHUFFLED.forEach((topic,ti)=>{
+    if(topic.lec!==lastLec){
+      lastLec=topic.lec;
+      const nl=TOPICS.filter(t=>t.lec===topic.lec).length;
+      const cs=Object.keys(KEYS).filter(k=>KEYS[k].lec===topic.lec);
+      const h=document.createElement('div'); h.className='lec-head';
+      h.innerHTML=`<div><h2>Lecture 8 &#183; Experimental Physics</h2><p>${cs.length} concepts &#183; ${nl} ladders</p></div>`;
+      topicGrid.appendChild(h);
+      const kb=document.createElement('button'); kb.className='key-card-btn';
+      kb.innerHTML=`<div class="kb-t">&#9733; Start here &#183; Key ideas</div><div class="kb-n">Lecture 8 key ideas &#8212; ${cs.length} concept cards</div><div class="kb-s">${cs.map(k=>KEYS[k].title).join(' &#183; ')}</div>`;
+      kb.onclick=()=>openKeys(topic.lec);
+      topicGrid.appendChild(kb);
+    }
+    const ans=answers[ti]; const n=topic.questions.length;
+    const done=ans.filter(a=>a!==null&&a.correct).length;
+    const att=ans.filter(a=>a!==null).length;
+    totalCorrect+=done;
+    const card=document.createElement('button');
+    card.className='topic-card'+(att===n&&done===n?' all-done':'');
+    const dots=Array(n).fill(0).map((_,i)=>{
+      const d=answers[ti][i];
+      return `<span class="tc-dot${d===null?'':d.correct?' done':' wrong'}"></span>`;
+    }).join('');
+    card.innerHTML=`<div class="tc-num">Ladder ${String(ti+1).padStart(2,'0')}${topic.part?' &#183; '+topic.part:''} <span class="modepill ${topic.mode==='class'?'mp-class':'mp-hw'}">${topic.mode==='class'?'Discuss in class':'Homework'}</span></div>
+      <div class="tc-name">${topic.name}</div>
+      <div class="tc-bar"><div class="tc-dots">${dots}</div><span class="tc-count">${att}/${n} climbed</span></div>
+      <svg class="tc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+    card.onclick=()=>openTopic(ti);
+    topicGrid.appendChild(card);
+  });
+  homeProgress.innerHTML=`<span>${totalCorrect}</span> / ${totalQuestions()} correct`;
+}
+
+
+const keyScreen=document.getElementById('key-screen');
+function openKeys(lec,focus){
+  homeScreen.classList.remove('active'); qScreen.classList.remove('active'); keyScreen.classList.add('active');
+  backBtn.style.display='flex'; hideYT();
+  const cs=Object.keys(KEYS).filter(k=>KEYS[k].lec===lec);
+  document.getElementById('key-topic').innerHTML=`Lecture 8 &#183; key ideas`;
+  document.getElementById('key-title').innerHTML=`Experimental Physics &#8212; read these before the ladders`;
+  document.getElementById('key-list').innerHTML=cs.map((k,i)=>{const c=KEYS[k];
+    const lad=TOPICS.map((t,ti)=>({t,ti})).filter(x=>x.t.c===k).map(x=>'L'+String(x.ti+1).padStart(2,'0')).join(', ');
+    return `<div class="kcard" id="kc-${k}"><div class="kc-n">Concept ${i+1} of ${cs.length}</div><h3>${c.title}</h3>
+    <div class="kc-idea">${c.idea}</div>
+    <div class="kc-lbl">Formulas</div><ul class="kc-f">${c.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="kc-lbl">What is what</div><ul>${c.what.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="kc-trap"><b>Watch out:</b> ${c.trap}</div>
+    <div class="kc-go">Ladders for this concept: ${lad}</div></div>`;}).join('');
+  if(focus){const el=document.getElementById('kc-'+focus); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50);} else window.scrollTo(0,0);
+}
+
+function openTopic(ti){
+  curTopic=TOPICS_SHUFFLED[ti]; curQ=0;
+  homeScreen.classList.remove('active'); keyScreen.classList.remove('active');
+  qScreen.classList.add('active');
+  backBtn.style.display='flex';
+  const first=answers[ti].findIndex(a=>a===null);
+  if(first!==-1) curQ=first;
+  renderQScreen();
+}
+
+function goHome(){
+  qScreen.classList.remove('active'); keyScreen.classList.remove('active');
+  homeScreen.classList.add('active');
+  backBtn.style.display='none';
+  hideYT(); buildHome();
+}
+
+function renderQScreen(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const n=curTopic.questions.length;
+  qsTopicLbl.innerHTML=`Ladder ${String(ti+1).padStart(2,'0')}${curTopic.part?' &#183; '+curTopic.part:''} <span class="modepill ${curTopic.mode==='class'?'mp-class':'mp-hw'}">${curTopic.mode==='class'?'Discuss in class':'Homework'}</span>`;
+  qsTitle.innerHTML=curTopic.name;
+  document.getElementById('qs-key').innerHTML=`<b>Key idea.</b> ${curTopic.keyIdea} <a onclick="openKeys(${curTopic.lec},'${curTopic.c}')">Open key ideas</a>`;
+  const topicAns=answers[ti];
+  scScore.textContent=topicAns.filter(a=>a&&a.correct).length;
+  scTotal.textContent=n;
+  scAtt.textContent=topicAns.filter(a=>a!==null).length;
+  qSelector.innerHTML='';
+  curTopic.questions.forEach((_,i)=>{
+    const a=answers[ti][i];
+    const pill=document.createElement('button');
+    pill.className='q-pill'+(i===curQ?' active':'')+(a?a.correct?' answered-c':' answered-w':'');
+    pill.innerHTML=(i===n-1)?'&#9733;':(i+1);
+    pill.onclick=()=>{curQ=i;renderQScreen();};
+    qSelector.appendChild(pill);
+  });
+  renderQuestion();
+  updateYTVisibility();
+}
+
+function renderQuestion(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const n=curTopic.questions.length;
+  const q=curTopic.questions[curQ];
+  const a=answers[ti][curQ];
+  qLabel.innerHTML=(curQ===n-1)
+    ? `Rung ${n} of ${n} &#183; <span class="orig">&#9733; ${q.starLbl||'Original question'}</span>`+(q.tag?`<span class="srctag">${q.tag}</span>`:'')
+    : `Rung ${curQ+1} of ${n} &#183; Build-up`+(q.tag?`<span class="srctag">${q.tag}</span>`:'');
+  qText.innerHTML=q.q+(q.note?`<div class="notebox">${q.note}</div>`:'');
+  if(q.diagram){
+    qDiagram.style.display='flex';
+    qDiagram.innerHTML=q.diagram;
+  } else { qDiagram.style.display='none'; qDiagram.innerHTML=''; }
+  solWrap.classList.remove('open');
+  solBox.innerHTML='';
+  feedbackEl.className=''; feedbackEl.textContent='';
+  const card=document.getElementById('q-card');
+  card.style.animation='none'; card.offsetHeight; card.style.animation='';
+  optionsDiv.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(a?' locked':'');
+    btn.innerHTML=`<span class="opt-letter">${['A','B','C','D','E'][i]}</span><span>${opt}</span>`;
+    if(a!==null){
+      if(i===q.ans) btn.classList.add('is-correct');
+      else if(i===a.chosen&&!a.correct) btn.classList.add('is-wrong');
+      else btn.classList.add('reveal-correct');
+    } else { btn.onclick=()=>choose(i); }
+    optionsDiv.appendChild(btn);
+  });
+  if(a!==null){
+    solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+    solWrap.classList.add('open');
+    showFeedback(a.correct);
+    showAnsBtn.style.display='none';
+  } else { showAnsBtn.style.display='inline-block'; }
+  prevBtn.disabled=curQ===0;
+  nextBtn.disabled=false;
+  if(curQ===n-1){
+    nextBtn.innerHTML=`Done <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+  } else {
+    nextBtn.innerHTML=`Next <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  }
+  updateYTVisibility();
+}
+
+function choose(chosen){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const q=curTopic.questions[curQ];
+  const correct=chosen===q.ans;
+  answers[ti][curQ]={chosen,correct};
+  saveAnswers();
+  const opts=optionsDiv.querySelectorAll('.opt');
+  opts.forEach((btn,i)=>{
+    btn.classList.add('locked'); btn.onclick=null;
+    if(i===q.ans) btn.classList.add('is-correct');
+    else if(i===chosen&&!correct) btn.classList.add('is-wrong');
+    else btn.classList.add('reveal-correct');
+  });
+  solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+  solWrap.classList.add('open');
+  showFeedback(correct);
+  showAnsBtn.style.display='none';
+  const pills=qSelector.querySelectorAll('.q-pill');
+  pills[curQ].classList.remove('active');
+  pills[curQ].classList.add(correct?'answered-c':'answered-w');
+  pills[curQ].classList.add('active');
+  const topicAns=answers[ti];
+  scScore.textContent=topicAns.filter(a=>a&&a.correct).length;
+  scAtt.textContent=topicAns.filter(a=>a!==null).length;
+}
+
+function showFeedback(correct){
+  feedbackEl.className=''; feedbackEl.offsetHeight;
+  feedbackEl.textContent=correct?'Correct \u2713':'Incorrect \u2717';
+  feedbackEl.className=(correct?'fb-c':'fb-w')+' show';
+}
+
+function showAnswer(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const q=curTopic.questions[curQ];
+  answers[ti][curQ]={chosen:-1,correct:false};
+  saveAnswers();
+  const opts=optionsDiv.querySelectorAll('.opt');
+  opts.forEach((btn,i)=>{
+    btn.classList.add('locked'); btn.onclick=null;
+    if(i===q.ans) btn.classList.add('is-correct');
+    else btn.classList.add('reveal-correct');
+  });
+  solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+  solWrap.classList.add('open');
+  feedbackEl.className='fb-w show';
+  feedbackEl.textContent='Answer shown';
+  showAnsBtn.style.display='none';
+  const pills=qSelector.querySelectorAll('.q-pill');
+  pills[curQ].classList.add('answered-w');
+  scAtt.textContent=answers[ti].filter(a=>a!==null).length;
+}
+
+function moveQ(dir){
+  const n=curTopic.questions.length;
+  const newQ=curQ+dir;
+  if(newQ<0) return;
+  if(newQ>n-1){ goHome(); return; }
+  curQ=newQ; renderQScreen();
+}
+
+function confirmClear(){ clearModal.classList.add('show'); }
+function cancelClear(){ clearModal.classList.remove('show'); }
+function executeClear(){
+  answers=TOPICS.map(t=>Array(t.questions.length).fill(null));
+  saveAnswers();
+  clearModal.classList.remove('show');
+  buildHome();
+  showToast('All progress cleared');
+}
+function showToast(msg){
+  toastEl.textContent=msg; toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'), 2400);
+}
+
+function updateYTVisibility(){
+  if(qScreen.classList.contains('active')){ ytTrigger.classList.add('visible'); }
+  else { ytTrigger.classList.remove('visible'); hideYT(); }
+}
+ytTrigger.onclick=()=>{ ytCorner.classList.add('visible'); ytTrigger.classList.remove('visible'); };
+function closeYT(){
+  ytCorner.classList.remove('visible');
+  if(qScreen.classList.contains('active')) ytTrigger.classList.add('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function hideYT(){
+  ytCorner.classList.remove('visible'); ytTrigger.classList.remove('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function parseYTTime(s){
+  if(!s)return 0; if(/^\d+$/.test(s))return parseInt(s);
+  let t=0;
+  const h=s.match(/(\d+)h/);if(h)t+=parseInt(h[1])*3600;
+  const m=s.match(/(\d+)m/);if(m)t+=parseInt(m[1])*60;
+  const sc=s.match(/(\d+)s/);if(sc)t+=parseInt(sc[1]);
+  return t;
+}
+function extractYTData(url){
+  if(!url)return null;
+  let id='',start=0;
+  const idM=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+  if(idM)id=idM[1];else{const bM=url.match(/^([a-zA-Z0-9_-]{11})$/);if(bM)id=bM[1];}
+  if(!id)return null;
+  const tM=url.match(/[?&]t=([^&\s]+)/);if(tM)start=parseYTTime(tM[1]);
+  return{id,start};
+}
+function loadYT(){
+  const val=ytInput.value.trim();if(!val)return;
+  const ytd=extractYTData(val);
+  if(!ytd){ytEmbed.style.display='block';ytEmbed.innerHTML=`<p style="font-size:12px;color:var(--wrong);padding:6px 0;">Couldn't find a valid YouTube URL.</p>`;return;}
+  const embedUrl='https://www.youtube.com/embed/'+ytd.id+'?autoplay=0&rel=0'+(ytd.start?'&start='+ytd.start:'');
+  ytEmbed.style.display='block';
+  ytEmbed.innerHTML=`<iframe src="${embedUrl}" allowfullscreen></iframe>`;
+}
+ytInput.addEventListener('keydown',e=>{if(e.key==='Enter')loadYT();});
+clearModal.addEventListener('click',e=>{if(e.target===clearModal)cancelClear();});
+
+buildHome();
+</script>
+</body>
+</html>
