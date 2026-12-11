@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PADIPUCAST &#183; Rotation &#183; C2 &#183; Toppling</title>
+<script>
+// set the theme before the page paints, so there is no white flash in dark mode
+(function(){
+  try{
+    var t=localStorage.getItem('padipucast_theme');
+    if(!t) t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk_bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--border:#e8e6e0;--border2:#d4d1c8;
+  --text:#1a1916;--text2:#6b6760;--text3:#a09d97;
+  --tag-bg:#f0ede8;--correct-bg:#f0faf5;--correct:#1a7a4a;--correct-border:#b3e0c6;
+  --wrong-bg:#fff5f5;--wrong:#c0392b;--wrong-border:#f5c6c2;
+  --flag-bg:#fff8eb;--flag:#92400e;--flag-border:#f3d29b;
+  --yt:#ff2d2d;--pill-active-bg:#1a1916;--pill-active-text:#f7f6f3;
+  --shadow:rgba(0,0,0,0.07);
+  /* diagram palette */
+  --dk:#1a1916;--dg:#6b7280;--dr:#c0392b;--dn:#1a7a4a;--da:#b45309;--db:#1d4ed8;
+  --d-blk:#f3e3d3;--d-disc:#c9e2e9;--d-ball:#d6ecf1;--d-inc:#dddad3;--d-bg:#ffffff;
+}
+[data-theme="dark"]{
+  --bg:#131312;--surface:#1c1b19;--border:#2c2a26;--border2:#46433d;
+  --text:#ecebe6;--text2:#aaa69d;--text3:#77736b;
+  --tag-bg:#25231f;--correct-bg:#10261a;--correct:#4ade80;--correct-border:#1f5a39;
+  --wrong-bg:#2a1514;--wrong:#f87171;--wrong-border:#6b2a26;
+  --flag-bg:#2a2110;--flag:#fbbf24;--flag-border:#6b5320;
+  --pill-active-bg:#ecebe6;--pill-active-text:#131312;
+  --shadow:rgba(0,0,0,0.45);
+  --dk:#e7e5df;--dg:#9ca3af;--dr:#f87171;--dn:#4ade80;--da:#fbbf24;--db:#7aa7ff;
+  --d-blk:#4a3a2c;--d-disc:#24505c;--d-ball:#1d4450;--d-inc:#3a3833;--d-bg:#1c1b19;
+}
+html,body{width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;transition:background 0.25s,color 0.25s;}
+#shell{max-width:760px;margin:0 auto;padding:0 24px 80px;}
+#topnav{display:flex;align-items:center;justify-content:space-between;padding:28px 0 32px;gap:12px;}
+.brand{font-family:'LemonMilk',sans-serif;font-size:11px;letter-spacing:0.18em;color:var(--text);text-transform:uppercase;}
+.brand span{color:var(--text3);}
+.nav-right{display:flex;align-items:center;gap:14px;}
+#back-btn{display:none;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.12em;color:var(--text2);text-transform:uppercase;padding:6px 0;transition:color 0.15s;}
+#back-btn:hover{color:var(--text);}
+#back-btn svg{transition:transform 0.15s;}
+#back-btn:hover svg{transform:translateX(-2px);}
+#theme-btn{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--text2);font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.15s;}
+#theme-btn:hover{border-color:var(--border2);color:var(--text);}
+#theme-btn .ic-sun{display:none;}
+[data-theme="dark"] #theme-btn .ic-sun{display:block;}
+[data-theme="dark"] #theme-btn .ic-moon{display:none;}
+.screen{display:none;}
+.screen.active{display:block;}
+#home-heading{margin-bottom:8px;}
+#home-heading h1{font-family:'LemonMilk',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.04em;line-height:1.3;}
+#home-sub{font-size:14px;color:var(--text2);margin-bottom:20px;}
+#home-sub strong{color:var(--text);}
+.home-actions{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap;}
+.progress-summary{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);}
+.progress-summary span{color:var(--correct);font-weight:700;}
+#clear-all-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--wrong-border);border-radius:8px;padding:8px 16px;cursor:pointer;color:var(--wrong);transition:all 0.15s;display:flex;align-items:center;gap:6px;}
+#clear-all-btn:hover{background:var(--wrong-bg);border-color:var(--wrong);}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.topic-grid{grid-template-columns:1fr;}}
+.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;cursor:pointer;transition:border-color 0.18s,box-shadow 0.18s,transform 0.18s;text-align:left;position:relative;overflow:hidden;color:var(--text);font-family:inherit;}
+.topic-card:hover{border-color:var(--border2);box-shadow:0 4px 20px var(--shadow);transform:translateY(-2px);}
+.topic-card:active{transform:translateY(0);}
+.tc-num{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.15em;color:var(--text3);margin-bottom:8px;text-transform:uppercase;}
+.tc-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:10px;padding-right:20px;}
+.tc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tc-dots{display:flex;gap:3px;flex-wrap:wrap;max-width:200px;}
+.tc-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);}
+.tc-dot.done{background:var(--correct);}
+.tc-dot.wrong{background:var(--wrong);}
+.tc-count{font-size:12px;color:var(--text3);}
+.tc-arrow{position:absolute;right:18px;top:22px;color:var(--text3);transition:transform 0.18s,color 0.18s;}
+.topic-card:hover .tc-arrow{transform:translateX(3px);color:var(--text);}
+.topic-card.all-done{border-color:var(--correct-border);}
+.topic-card.all-done .tc-arrow{color:var(--correct);}
+.dpp-pill{display:inline-block;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;border-radius:5px;padding:3px 8px;margin-left:6px;background:var(--tag-bg);color:var(--text2);border:1px solid var(--border2);vertical-align:middle;}
+#qscreen-header{margin-bottom:28px;}
+.qs-topic{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.18em;color:var(--text3);text-transform:uppercase;margin-bottom:10px;}
+.qs-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;}
+.q-selector{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;}
+.q-pill{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.05em;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+.q-pill:hover{border-color:var(--border2);color:var(--text);}
+.q-pill.active{background:var(--pill-active-bg);color:var(--pill-active-text);border-color:var(--pill-active-bg);}
+.q-pill.answered-c{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.q-pill.answered-w{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.q-pill.active.answered-c,.q-pill.active.answered-w{box-shadow:0 0 0 2px var(--text);}
+#q-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;position:relative;}
+@media(max-width:520px){#q-card{padding:22px 16px 18px;}#shell{padding:0 14px 80px;}}
+.q-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:14px;}
+.q-text{font-size:15.5px;line-height:1.75;color:var(--text);margin-bottom:16px;font-weight:400;}
+.q-text sup,.q-text sub,.opt sup,.opt sub,#sol-box sup,#sol-box sub{font-size:0.75em;}
+.q-diagram{margin-bottom:20px;display:flex;justify-content:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.q-diagram svg{max-width:100%;height:auto;}
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--text2);transition:all 0.15s;text-align:left;font-family:inherit;}
+.opt:hover:not(.locked){border-color:var(--border2);color:var(--text);background:var(--surface);}
+.opt-letter{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.05em;color:var(--text3);flex-shrink:0;transition:all 0.15s;background:var(--surface);}
+.opt:hover:not(.locked) .opt-letter{border-color:var(--text);color:var(--text);}
+.opt.is-correct{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-correct .opt-letter{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-wrong{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.is-wrong .opt-letter{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.reveal-correct{opacity:0.5;}
+.opt.locked{cursor:default;pointer-events:none;}
+/* inline maths */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.9em;line-height:1.2;margin:0 2px;}
+.frac .nu{border-bottom:1px solid currentColor;padding:0 3px 1px;}
+.frac .de{padding:1px 3px 0;}
+.rt{white-space:nowrap;}
+.rt .rad{border-top:1px solid currentColor;padding:1px 2px 0 1px;display:inline-block;}
+#sol-wrap{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.45s ease,opacity 0.35s ease;}
+#sol-wrap.open{max-height:2400px;opacity:1;}
+#sol-box{border-left:2px solid var(--text3);padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.8;color:var(--text2);}
+#sol-box strong{color:var(--text);font-weight:600;}
+.keyflag{margin-top:12px;background:var(--flag-bg);border:1px solid var(--flag-border);color:var(--flag);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.65;}
+.keyflag b{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;display:block;margin-bottom:4px;}
+.act-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+#show-ans-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 16px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+#show-ans-btn:hover{border-color:var(--border2);color:var(--text);}
+.nav-btns{display:flex;gap:8px;}
+#prev-btn,#next-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;border-radius:8px;padding:9px 18px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.15s;border:1px solid var(--border);}
+#prev-btn{background:none;color:var(--text2);}
+#prev-btn:hover{border-color:var(--border2);color:var(--text);}
+#next-btn{background:var(--text);color:var(--bg);border-color:var(--text);}
+#next-btn:hover{opacity:0.85;}
+#next-btn:disabled,#prev-btn:disabled{opacity:0.3;cursor:default;pointer-events:none;}
+#feedback{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;border-radius:20px;opacity:0;transform:scale(0.85);transition:all 0.25s cubic-bezier(.34,1.56,.64,1);}
+#feedback.show{opacity:1;transform:scale(1);}
+#feedback.fb-c{background:var(--correct-bg);color:var(--correct);border:1px solid var(--correct-border);}
+#feedback.fb-w{background:var(--wrong-bg);color:var(--wrong);border:1px solid var(--wrong-border);}
+#yt-corner{position:fixed;bottom:28px;right:28px;width:300px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 32px var(--shadow);overflow:hidden;z-index:200;display:none;animation:popUp 0.28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popUp{from{opacity:0;transform:translateY(12px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#yt-corner.visible{display:block;}
+.yt-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);}
+.yt-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.yt-label svg{color:var(--yt);}
+#yt-close{background:none;border:none;cursor:pointer;color:var(--text3);line-height:1;padding:2px;transition:color 0.15s;}
+#yt-close:hover{color:var(--text);}
+.yt-body{padding:14px;}
+.yt-hint{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5;}
+.yt-input-row{display:flex;gap:6px;}
+#yt-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:12.5px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);outline:none;transition:border-color 0.15s;}
+#yt-input:focus{border-color:var(--border2);}
+#yt-go{background:var(--yt);color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;transition:opacity 0.15s;white-space:nowrap;}
+#yt-go:hover{opacity:0.85;}
+#yt-embed{margin-top:12px;border-radius:8px;overflow:hidden;display:none;}
+#yt-embed iframe{width:100%;height:158px;border:none;display:block;}
+#yt-trigger{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--yt);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(255,45,45,0.35);transition:transform 0.2s,box-shadow 0.2s;z-index:199;}
+#yt-trigger.visible{display:flex;}
+#yt-trigger:hover{transform:scale(1.08);box-shadow:0 6px 22px rgba(255,45,45,0.45);}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.screen.active{animation:fadeSlideIn 0.3s ease forwards;}
+#q-card{animation:fadeSlideIn 0.25s ease forwards;}
+.score-strip{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.score-chip{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;border:1px solid var(--border);color:var(--text2);}
+.score-chip span{color:var(--text);font-weight:700;}
+#clear-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;align-items:center;justify-content:center;}
+#clear-modal.show{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;max-width:360px;width:90%;animation:popUp 0.25s cubic-bezier(.34,1.56,.64,1);}
+.modal-title{font-family:'LemonMilk',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;margin-bottom:10px;}
+.modal-body{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:24px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+.modal-cancel{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 18px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+.modal-cancel:hover{border-color:var(--border2);color:var(--text);}
+.modal-confirm{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:var(--wrong);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;transition:opacity 0.15s;}
+.modal-confirm:hover{opacity:0.85;}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity 0.3s,transform 0.3s;z-index:600;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.srctag{display:inline-block;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;background:var(--tag-bg);color:var(--text2);border:1px solid var(--border2);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle;}
+/* ---- diagram colour classes (follow the theme) ---- */
+.q-diagram svg text{font-family:'DM Sans',sans-serif;}
+.s-k{stroke:var(--dk)} .s-g{stroke:var(--dg)} .s-r{stroke:var(--dr)} .s-n{stroke:var(--dn)} .s-a{stroke:var(--da)} .s-b{stroke:var(--db)}
+.f-k{fill:var(--dk)} .f-g{fill:var(--dg)} .f-r{fill:var(--dr)} .f-n{fill:var(--dn)} .f-a{fill:var(--da)} .f-b{fill:var(--db)}
+.t-k{fill:var(--dk)} .t-g{fill:var(--dg)} .t-r{fill:var(--dr)} .t-n{fill:var(--dn)} .t-a{fill:var(--da)} .t-b{fill:var(--db)}
+.f-blk{fill:var(--d-blk)} .f-disc{fill:var(--d-disc)} .f-ball{fill:var(--d-ball)} .f-inc{fill:var(--d-inc)} .f-bg{fill:var(--d-bg)}
+.cnav{margin-top:36px;padding-top:20px;border-top:1px solid var(--border);}
+.cnav h3{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;font-weight:400;}
+.cnav a{display:block;font-size:13.5px;color:var(--text2);text-decoration:none;padding:5px 0;}
+.cnav a:hover{color:var(--text);}
+.cnav a.cur{color:var(--text);font-weight:600;}
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="topnav">
+    <div class="brand">PADIPUCAST <span>&#183;</span> Rotation &#183; Concept 2 of 9</div>
+    <div class="nav-right">
+      <button id="back-btn" onclick="goHome()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        All parts
+      </button>
+      <button id="theme-btn" onclick="toggleTheme()" title="Switch light / dark mode">
+        <svg class="ic-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="home-screen" class="screen active">
+    <div id="home-heading"><h1>Concept 2<br>Toppling</h1></div>
+    <p id="home-sub">Where the normal force acts, the minimum force to topple, and topple-or-slide.<br><br><strong>10 questions</strong> in 4 parts, taken from DPP-11. Every question shows its original DPP number. Options are shuffled, and each question has a full worked solution. Take g = 10 m/s<sup>2</sup>.</p>
+    <div class="home-actions">
+      <div class="progress-summary" id="home-progress">Loading...</div>
+      <button id="clear-all-btn" onclick="confirmClear()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        Clear All Progress
+      </button>
+    </div>
+    <div class="topic-grid" id="topic-grid"></div>
+    <div class="cnav"><h3>All rotation concepts</h3><a href="PADIPUCAST_Rotation_C1_Rotating_Pulley.html" class="">Concept 1 &#183; Rotating pulley</a><a href="PADIPUCAST_Rotation_C2_Toppling.html" class="cur">Concept 2 &#183; Toppling</a><a href="PADIPUCAST_Rotation_C3_AngMom_Particle.html" class="">Concept 3 &#183; Angular momentum of a particle</a><a href="PADIPUCAST_Rotation_C4_AngMom_RigidBody_Torque.html" class="">Concept 4 &#183; Angular momentum of a rigid body &amp; &#964; = dL/dt</a><a href="PADIPUCAST_Rotation_C5_Conservation_AngMom.html" class="">Concept 5 &#183; Conservation of angular momentum</a><a href="PADIPUCAST_Rotation_C6_Rotational_KE_Work_Power.html" class="">Concept 6 &#183; Rotational KE, work &amp; power</a><a href="PADIPUCAST_Rotation_C7_Pure_Rolling_Basics.html" class="">Concept 7 &#183; Pure rolling &#8212; speeds, KE &amp; L</a><a href="PADIPUCAST_Rotation_C8_Rolling_Energy_Conservation.html" class="">Concept 8 &#183; Rolling &amp; energy conservation</a><a href="PADIPUCAST_Rotation_C9_Rolling_Forces_Friction.html" class="">Concept 9 &#183; Forces in rolling &amp; slipping</a></div>
+  </div>
+
+  <div id="q-screen" class="screen">
+    <div id="qscreen-header">
+      <div class="qs-topic" id="qs-topic-label"></div>
+      <div class="qs-title" id="qs-title"></div>
+    </div>
+    <div class="score-strip">
+      <div class="score-chip">Score <span id="sc-score">0</span> / <span id="sc-total">0</span></div>
+      <div class="score-chip">Attempted <span id="sc-att">0</span></div>
+    </div>
+    <div class="q-selector" id="q-selector"></div>
+    <div id="q-card">
+      <div class="q-label" id="q-label"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-diagram" id="q-diagram" style="display:none"></div>
+      <div class="options" id="options"></div>
+      <div id="sol-wrap"><div id="sol-box"></div></div>
+      <div class="act-row">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="feedback"></div>
+          <button id="show-ans-btn" onclick="showAnswer()">Show Answer</button>
+        </div>
+        <div class="nav-btns">
+          <button id="prev-btn" onclick="moveQ(-1)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+            Prev
+          </button>
+          <button id="next-btn" onclick="moveQ(1)">
+            Next
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="yt-trigger" title="Watch solution video">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.830 4.830 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+</button>
+
+<div id="yt-corner">
+  <div class="yt-header">
+    <div class="yt-label">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.83 4.83 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+      Solution Video
+    </div>
+    <button id="yt-close" onclick="closeYT()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="yt-body">
+    <p class="yt-hint">Paste a YouTube link &#8212; timestamps supported:</p>
+    <div class="yt-input-row">
+      <input type="text" id="yt-input" placeholder="https://youtube.com/watch?v=..."/>
+      <button id="yt-go" onclick="loadYT()">Load</button>
+    </div>
+    <div id="yt-embed"></div>
+  </div>
+</div>
+
+<div id="clear-modal">
+  <div class="modal-box">
+    <div class="modal-title">Clear All Progress?</div>
+    <div class="modal-body">This will reset all your answers in this concept. This action cannot be undone.</div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="cancelClear()">Cancel</button>
+      <button class="modal-confirm" onclick="executeClear()">Yes, Clear All</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const TOPICS = [{"tag": "Part 1", "name": "Where does N act?", "questions": [{"q": "The block shown is in equilibrium under the action of an external force F, applied high up on its left face. Choose the correct free body diagram of the block.", "diagram": "<svg viewBox=\"0 0 440 166\" width=\"440\" height=\"166\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"14\" y1=\"118\" x2=\"112\" y2=\"118\" class=\"s-k\" stroke-width=\"2\"/><rect x=\"44\" y=\"68\" width=\"50\" height=\"50\" class=\"f-blk s-k\" stroke-width=\"1.7\" rx=\"2\"/><circle cx=\"69\" cy=\"93\" r=\"2.4\" class=\"f-k\"/><text x=\"86\" y=\"82\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">M</text><defs><marker id=\"mk1\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"10\" y1=\"80\" x2=\"43\" y2=\"80\" class=\"s-r\" stroke-width=\"2\" marker-end=\"url(#mk1)\"/><text x=\"22\" y=\"72\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">F</text><text x=\"62\" y=\"150\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\" class=\"t-g\">given block</text><rect x=\"155\" y=\"50\" width=\"50\" height=\"50\" class=\"f-bg s-k\" stroke-width=\"1.5\"/><defs><marker id=\"mk2\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"133\" y1=\"62\" x2=\"154\" y2=\"62\" class=\"s-r\" stroke-width=\"1.8\" marker-end=\"url(#mk2)\"/><text x=\"138\" y=\"56\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">F</text><defs><marker id=\"mk3\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-n\"/></marker></defs><line x1=\"156\" y1=\"100\" x2=\"134\" y2=\"100\" class=\"s-n\" stroke-width=\"1.8\" marker-end=\"url(#mk3)\"/><text x=\"138\" y=\"114\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-n\">f</text><defs><marker id=\"mk4\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-k\"/></marker></defs><line x1=\"180\" y1=\"75\" x2=\"180\" y2=\"124\" class=\"s-k\" stroke-width=\"1.8\" marker-end=\"url(#mk4)\"/><text x=\"188\" y=\"132\" font-size=\"10\" text-anchor=\"start\" font-weight=\"700\" class=\"t-k\">Mg</text><defs><marker id=\"mk5\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-b\"/></marker></defs><line x1=\"180\" y1=\"100\" x2=\"180\" y2=\"30\" class=\"s-b\" stroke-width=\"1.8\" marker-end=\"url(#mk5)\"/><text x=\"188\" y=\"34\" font-size=\"10\" text-anchor=\"start\" font-weight=\"700\" class=\"t-b\">N</text><text x=\"180\" y=\"154\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">(1)</text><rect x=\"257\" y=\"50\" width=\"50\" height=\"50\" class=\"f-bg s-k\" stroke-width=\"1.5\"/><defs><marker id=\"mk6\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"235\" y1=\"62\" x2=\"256\" y2=\"62\" class=\"s-r\" stroke-width=\"1.8\" marker-end=\"url(#mk6)\"/><text x=\"240\" y=\"56\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">F</text><defs><marker id=\"mk7\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-n\"/></marker></defs><line x1=\"258\" y1=\"100\" x2=\"236\" y2=\"100\" class=\"s-n\" stroke-width=\"1.8\" marker-end=\"url(#mk7)\"/><text x=\"240\" y=\"114\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-n\">f</text><defs><marker id=\"mk8\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-k\"/></marker></defs><line x1=\"282\" y1=\"75\" x2=\"282\" y2=\"124\" class=\"s-k\" stroke-width=\"1.8\" marker-end=\"url(#mk8)\"/><text x=\"290\" y=\"132\" font-size=\"10\" text-anchor=\"start\" font-weight=\"700\" class=\"t-k\">Mg</text><defs><marker id=\"mk9\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-b\"/></marker></defs><line x1=\"300\" y1=\"100\" x2=\"300\" y2=\"30\" class=\"s-b\" stroke-width=\"1.8\" marker-end=\"url(#mk9)\"/><text x=\"308\" y=\"34\" font-size=\"10\" text-anchor=\"start\" font-weight=\"700\" class=\"t-b\">N</text><text x=\"282\" y=\"154\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">(2)</text><rect x=\"359\" y=\"50\" width=\"50\" height=\"50\" class=\"f-bg s-k\" stroke-width=\"1.5\"/><defs><marker id=\"mk10\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"337\" y1=\"62\" x2=\"358\" y2=\"62\" class=\"s-r\" stroke-width=\"1.8\" marker-end=\"url(#mk10)\"/><text x=\"342\" y=\"56\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">F</text><defs><marker id=\"mk11\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-n\"/></marker></defs><line x1=\"360\" y1=\"100\" x2=\"338\" y2=\"100\" class=\"s-n\" stroke-width=\"1.8\" marker-end=\"url(#mk11)\"/><text x=\"342\" y=\"114\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-n\">f</text><defs><marker id=\"mk12\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-k\"/></marker></defs><line x1=\"384\" y1=\"75\" x2=\"384\" y2=\"124\" class=\"s-k\" stroke-width=\"1.8\" marker-end=\"url(#mk12)\"/><text x=\"392\" y=\"132\" font-size=\"10\" text-anchor=\"start\" font-weight=\"700\" class=\"t-k\">Mg</text><defs><marker id=\"mk13\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-b\"/></marker></defs><line x1=\"370\" y1=\"100\" x2=\"370\" y2=\"30\" class=\"s-b\" stroke-width=\"1.8\" marker-end=\"url(#mk13)\"/><text x=\"378\" y=\"34\" font-size=\"10\" text-anchor=\"start\" font-weight=\"700\" class=\"t-b\">N</text><text x=\"384\" y=\"154\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">(3)</text></svg>", "opts": ["FBD (1) &#8212; N acts through the centre line", "FBD (2) &#8212; N shifts towards the front (right) edge", "FBD (3) &#8212; N shifts towards the back (left) edge", "None of these"], "ans": 1, "sol": "F acts high up and friction f acts at the floor. These two make a couple that tries to tip the block forward, about its right edge.<br><br>The block does not tip, so some torque must cancel this. Mg acts at the centre and cannot do it. So <strong>N moves forward</strong>, towards the right edge, until the torques balance.<br><br>That is FBD (2). If F is made bigger, N keeps moving right. When N reaches the edge, the block is just about to topple.", "src": "DPP-11 &#183; Q1"}, {"q": "A cubical block of mass m and edge a slides down a rough inclined plane of inclination &#952; with uniform velocity. Find the torque of the normal force acting on the block, about its centre.", "diagram": "<svg viewBox=\"0 0 320 198\" width=\"320\" height=\"198\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"30,170 300,170 300,26.438453451400733\" class=\"f-inc s-k\" stroke-width=\"1.6\"/><line x1=\"16\" y1=\"170\" x2=\"314\" y2=\"170\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"25\" y1=\"170\" x2=\"17\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"36\" y1=\"170\" x2=\"28\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"47\" y1=\"170\" x2=\"39\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"58\" y1=\"170\" x2=\"50\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"69\" y1=\"170\" x2=\"61\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"80\" y1=\"170\" x2=\"72\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"91\" y1=\"170\" x2=\"83\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"102\" y1=\"170\" x2=\"94\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"113\" y1=\"170\" x2=\"105\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"124\" y1=\"170\" x2=\"116\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"135\" y1=\"170\" x2=\"127\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"146\" y1=\"170\" x2=\"138\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"157\" y1=\"170\" x2=\"149\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"168\" y1=\"170\" x2=\"160\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"179\" y1=\"170\" x2=\"171\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"190\" y1=\"170\" x2=\"182\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"201\" y1=\"170\" x2=\"193\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"212\" y1=\"170\" x2=\"204\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"223\" y1=\"170\" x2=\"215\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"234\" y1=\"170\" x2=\"226\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"245\" y1=\"170\" x2=\"237\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"256\" y1=\"170\" x2=\"248\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"267\" y1=\"170\" x2=\"259\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"278\" y1=\"170\" x2=\"270\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"289\" y1=\"170\" x2=\"281\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"300\" y1=\"170\" x2=\"292\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"311\" y1=\"170\" x2=\"303\" y2=\"179\" class=\"s-k\" stroke-width=\"1.1\"/><path d=\"M58 170 A28 28 0 0 0 54.7 156.9\" fill=\"none\" class=\"s-k\" stroke-width=\"1.2\"/><g transform=\"translate(162.4,99.6) rotate(-28)\"><rect x=\"-22\" y=\"-44\" width=\"44\" height=\"44\" class=\"f-blk s-k\" stroke-width=\"1.7\" rx=\"2\"/><text x=\"0\" y=\"-17\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">m</text></g><text x=\"72\" y=\"163\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">&#952;</text><text x=\"150\" y=\"190\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\" class=\"t-g\">rough incline &#183; block slides at constant velocity</text></svg>", "opts": ["&#189; mga sin&#952;", "mga tan&#952;", "&#189; mga cos&#952;", "&#188; mga sin2&#952;"], "ans": 0, "sol": "Uniform velocity means no rotation, so net torque about the centre is zero.<br><br>Friction f = mg sin&#952; acts along the bottom face, a/2 below the centre. Its torque = mg sin&#952; &#215; a/2.<br>Weight passes through the centre: no torque.<br><br>So the normal force must give an equal and opposite torque: <strong>&#189; mga sin&#952;</strong>.<br><br>That is why N does not act at the middle of the face. It shifts towards the lower edge.", "src": "DPP-11 &#183; Q4"}]}, {"tag": "Part 2", "name": "Minimum force to topple", "questions": [{"q": "Find the minimum value of F to topple the block about an edge. (Width a, height b, F applied horizontally at the top.)", "diagram": "<svg viewBox=\"0 0 320 160\" width=\"320\" height=\"160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"90\" y1=\"140\" x2=\"250\" y2=\"140\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"99\" y1=\"140\" x2=\"91\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"110\" y1=\"140\" x2=\"102\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"121\" y1=\"140\" x2=\"113\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"132\" y1=\"140\" x2=\"124\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"143\" y1=\"140\" x2=\"135\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"154\" y1=\"140\" x2=\"146\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"165\" y1=\"140\" x2=\"157\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"176\" y1=\"140\" x2=\"168\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"187\" y1=\"140\" x2=\"179\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"198\" y1=\"140\" x2=\"190\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"209\" y1=\"140\" x2=\"201\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"220\" y1=\"140\" x2=\"212\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"231\" y1=\"140\" x2=\"223\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"242\" y1=\"140\" x2=\"234\" y2=\"149\" class=\"s-k\" stroke-width=\"1.1\"/><rect x=\"120\" y=\"60\" width=\"100\" height=\"80\" class=\"f-blk s-k\" stroke-width=\"1.7\" rx=\"2\"/><text x=\"170\" y=\"104.5\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">M</text><defs><marker id=\"mk14\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"120\" y1=\"46\" x2=\"220\" y2=\"46\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk14)\" marker-end=\"url(#mk14)\"/><text x=\"170\" y=\"40\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">a</text><defs><marker id=\"mk15\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"106\" y1=\"60\" x2=\"106\" y2=\"140\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk15)\" marker-end=\"url(#mk15)\"/><text x=\"96\" y=\"104\" font-size=\"11\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">b</text><defs><marker id=\"mk16\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"220\" y1=\"60\" x2=\"272\" y2=\"60\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk16)\"/><text x=\"280\" y=\"64\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-r\">F</text></svg>", "opts": ["<span class=\"frac\"><span class=\"nu\">Mgb</span><span class=\"de\">2a</span></span>", "<span class=\"frac\"><span class=\"nu\">Mga</span><span class=\"de\">b</span></span>", "<span class=\"frac\"><span class=\"nu\">Mg</span><span class=\"de\">2</span></span>", "<span class=\"frac\"><span class=\"nu\">Mga</span><span class=\"de\">2b</span></span>"], "ans": 3, "sol": "Take torques about the edge it tips over (bottom right).<br>F pulls at height b: torque = F &#215; b.<br>Weight acts at the centre, a/2 from that edge: torque = Mg &#215; a/2.<br><br>Just about to topple: Fb = Mga/2 &#8594; <strong>F = Mga/2b</strong>.<br><br>At this moment N and friction both act at the edge, so they give no torque about it.", "src": "DPP-11 &#183; Q2"}, {"q": "An equilateral prism of mass m rests on a rough horizontal surface with coefficient of friction &#956;. A horizontal force F is applied at the top as shown. If friction is high enough that the prism does not slide before toppling, the minimum force required to topple the prism is", "diagram": "<svg viewBox=\"0 0 320 176\" width=\"320\" height=\"176\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"84\" y1=\"150\" x2=\"256\" y2=\"150\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"93\" y1=\"150\" x2=\"85\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"104\" y1=\"150\" x2=\"96\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"115\" y1=\"150\" x2=\"107\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"126\" y1=\"150\" x2=\"118\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"137\" y1=\"150\" x2=\"129\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"148\" y1=\"150\" x2=\"140\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"159\" y1=\"150\" x2=\"151\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"170\" y1=\"150\" x2=\"162\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"181\" y1=\"150\" x2=\"173\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"192\" y1=\"150\" x2=\"184\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"203\" y1=\"150\" x2=\"195\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"214\" y1=\"150\" x2=\"206\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"225\" y1=\"150\" x2=\"217\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"236\" y1=\"150\" x2=\"228\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"247\" y1=\"150\" x2=\"239\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><polygon points=\"120,150 220,150 170,63.4\" class=\"f-blk s-k\" stroke-width=\"1.7\"/><defs><marker id=\"mk19\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"110\" y1=\"63.4\" x2=\"168\" y2=\"63.4\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk19)\"/><text x=\"110\" y=\"56\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">F</text><text x=\"136\" y=\"104\" font-size=\"11\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">a</text><text x=\"204\" y=\"104\" font-size=\"11\" text-anchor=\"start\" font-weight=\"700\" class=\"t-k\">a</text><text x=\"170\" y=\"166\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">a</text><text x=\"170\" y=\"128\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">m</text></svg>", "opts": ["<span class=\"frac\"><span class=\"nu\">mg</span><span class=\"de\">&#8730;3</span></span>", "<span class=\"frac\"><span class=\"nu\">mg</span><span class=\"de\">4</span></span>", "<span class=\"frac\"><span class=\"nu\">&#956;mg</span><span class=\"de\">&#8730;3</span></span>", "<span class=\"frac\"><span class=\"nu\">&#956;mg</span><span class=\"de\">4</span></span>"], "ans": 0, "sol": "It tips about the far bottom corner P.<br>Height of the apex = (&#8730;3/2)a. Weight acts a/2 from P.<br><br>F &#215; (&#8730;3a/2) = mg &#215; a/2 &#8594; <strong>F = mg/&#8730;3</strong>.<br><br>&#956; does not appear. It only decides whether the prism slides first; the question tells us it does not.", "src": "DPP-11 &#183; Q5"}, {"q": "A uniform cube of side a and mass m rests on a rough horizontal table. A horizontal force F is applied normal to one of the faces, directly above the centre of the face, at a height 3a/4 above the base. The minimum value of F for which the cube begins to tilt about the edge is (assume that the cube does not slide)", "diagram": "<svg viewBox=\"0 0 320 166\" width=\"320\" height=\"166\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"90\" y1=\"150\" x2=\"260\" y2=\"150\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"99\" y1=\"150\" x2=\"91\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"110\" y1=\"150\" x2=\"102\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"121\" y1=\"150\" x2=\"113\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"132\" y1=\"150\" x2=\"124\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"143\" y1=\"150\" x2=\"135\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"154\" y1=\"150\" x2=\"146\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"165\" y1=\"150\" x2=\"157\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"176\" y1=\"150\" x2=\"168\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"187\" y1=\"150\" x2=\"179\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"198\" y1=\"150\" x2=\"190\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"209\" y1=\"150\" x2=\"201\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"220\" y1=\"150\" x2=\"212\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"231\" y1=\"150\" x2=\"223\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"242\" y1=\"150\" x2=\"234\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"253\" y1=\"150\" x2=\"245\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><rect x=\"120\" y=\"50\" width=\"100\" height=\"100\" class=\"f-blk s-k\" stroke-width=\"1.7\" rx=\"2\"/><text x=\"170\" y=\"104.5\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">m</text><defs><marker id=\"mk20\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"64\" y1=\"75\" x2=\"119\" y2=\"75\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk20)\"/><text x=\"70\" y=\"68\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">F</text><line x1=\"220\" y1=\"75\" x2=\"244\" y2=\"75\" class=\"s-g\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><defs><marker id=\"mk21\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"238\" y1=\"75\" x2=\"238\" y2=\"150\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk21)\" marker-end=\"url(#mk21)\"/><text x=\"246\" y=\"116\" font-size=\"10.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-k\">3a/4</text><defs><marker id=\"mk22\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"120\" y1=\"36\" x2=\"220\" y2=\"36\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk22)\" marker-end=\"url(#mk22)\"/><text x=\"170\" y=\"30\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">a</text></svg>", "opts": ["<span class=\"frac\"><span class=\"nu\">2mg</span><span class=\"de\">3</span></span>", "<span class=\"frac\"><span class=\"nu\">mg</span><span class=\"de\">4</span></span>", "<span class=\"frac\"><span class=\"nu\">3mg</span><span class=\"de\">4</span></span>", "mg"], "ans": 0, "sol": "Torques about the front bottom edge:<br>F &#215; 3a/4 = mg &#215; a/2 &#8594; <strong>F = 2mg/3</strong>.<br><br>A higher push needs less force to tip the cube. Push at the top (height a) and you only need mg/2.", "src": "DPP-11 &#183; Q6"}]}, {"tag": "Part 3", "name": "The 2 kg box &#8212; a 3-part problem", "questions": [{"q": "Find the minimum value of force F required to topple a box of 2 kg (4 m &#215; 4 m) if friction is sufficient to stop slipping. F acts horizontally at the top edge.", "diagram": "<svg viewBox=\"0 0 290 146\" width=\"290\" height=\"146\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"110\" y1=\"130\" x2=\"240\" y2=\"130\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"119\" y1=\"130\" x2=\"111\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"130\" y1=\"130\" x2=\"122\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"141\" y1=\"130\" x2=\"133\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"152\" y1=\"130\" x2=\"144\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"163\" y1=\"130\" x2=\"155\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"174\" y1=\"130\" x2=\"166\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"185\" y1=\"130\" x2=\"177\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"196\" y1=\"130\" x2=\"188\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"207\" y1=\"130\" x2=\"199\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"218\" y1=\"130\" x2=\"210\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"229\" y1=\"130\" x2=\"221\" y2=\"139\" class=\"s-k\" stroke-width=\"1.1\"/><rect x=\"130\" y=\"50\" width=\"80\" height=\"80\" class=\"f-blk s-k\" stroke-width=\"1.7\" rx=\"2\"/><text x=\"170\" y=\"94.5\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">2 kg</text><defs><marker id=\"mk27\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"76\" y1=\"50\" x2=\"129\" y2=\"50\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk27)\"/><text x=\"86\" y=\"43\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">F</text><defs><marker id=\"mk28\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"130\" y1=\"36\" x2=\"210\" y2=\"36\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk28)\" marker-end=\"url(#mk28)\"/><text x=\"170\" y=\"30\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">4 m</text><defs><marker id=\"mk29\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"224\" y1=\"50\" x2=\"224\" y2=\"130\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk29)\" marker-end=\"url(#mk29)\"/><text x=\"232\" y=\"94\" font-size=\"10.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-k\">4 m</text></svg>", "opts": ["5 N", "10 N", "25 N", "35 N"], "ans": 1, "sol": "Tipping edge: bottom right. F acts 4 m above it. Weight (20 N) acts 2 m from it.<br><br>F &#215; 4 = 20 &#215; 2 &#8594; <strong>F = 10 N</strong>.", "src": "DPP-11 &#183; Q8"}, {"q": "For the same 2 kg box (4 m &#215; 4 m, F at the top edge), if F = 6 N, find the effective point of application of the normal force (distance x from the centre line).", "diagram": "<svg viewBox=\"0 0 290 170\" width=\"290\" height=\"170\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"130\" y=\"50\" width=\"80\" height=\"80\" class=\"f-bg s-k\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"90\" r=\"2.6\" class=\"f-k\"/><text x=\"162\" y=\"86\" font-size=\"10.5\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">O</text><defs><marker id=\"mk30\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"78\" y1=\"50\" x2=\"129\" y2=\"50\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk30)\"/><text x=\"88\" y=\"43\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">6 N</text><defs><marker id=\"mk31\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-n\"/></marker></defs><line x1=\"130\" y1=\"130\" x2=\"84\" y2=\"130\" class=\"s-n\" stroke-width=\"2.2\" marker-end=\"url(#mk31)\"/><text x=\"94\" y=\"146\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-n\">f&#7523;</text><defs><marker id=\"mk32\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-k\"/></marker></defs><line x1=\"170\" y1=\"90\" x2=\"170\" y2=\"160\" class=\"s-k\" stroke-width=\"2.2\" marker-end=\"url(#mk32)\"/><text x=\"178\" y=\"160\" font-size=\"11\" text-anchor=\"start\" font-weight=\"700\" class=\"t-k\">mg</text><defs><marker id=\"mk33\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-b\"/></marker></defs><line x1=\"194\" y1=\"130\" x2=\"194\" y2=\"22\" class=\"s-b\" stroke-width=\"2.2\" marker-end=\"url(#mk33)\"/><text x=\"202\" y=\"28\" font-size=\"11\" text-anchor=\"start\" font-weight=\"700\" class=\"t-b\">N</text><line x1=\"170\" y1=\"104\" x2=\"194\" y2=\"104\" class=\"s-g\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"182\" y=\"100\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">x</text></svg>", "opts": ["1.2 m", "3.7 m", "8.4 m", "9 m"], "ans": 0, "sol": "6 N is less than 10 N, so the box stays. Friction f<sub>r</sub> = 6 N and N = 20 N.<br><br>Torques about the centre O:<br>F at 2 m above O: 6 &#215; 2 = 12 (tips forward)<br>f<sub>r</sub> at 2 m below O: 6 &#215; 2 = 12 (also tips forward)<br>N at distance x: 20x (holds it back)<br><br>20x = 24 &#8594; <strong>x = 1.2 m</strong>, towards the front edge. Still inside the 2 m half-width, so no toppling. &#10003;", "src": "DPP-11 &#183; Q9"}, {"q": "For the same 2 kg box (4 m &#215; 4 m, F at the top edge), find the minimum value of &#956; so that toppling occurs before slipping.", "opts": ["0.3", "0.2", "0.5", "0.7"], "ans": 2, "sol": "Toppling starts at F = 10 N. At that moment friction must still be able to hold 10 N.<br><br>&#956;N &#8805; 10 &#8594; &#956; &#215; 20 &#8805; 10 &#8594; <strong>&#956; &#8805; 0.5</strong>.<br><br>With a smaller &#956;, the box slides before F reaches 10 N.", "src": "DPP-11 &#183; Q10"}]}, {"tag": "Part 4", "name": "Topple or slide, and the braking truck", "questions": [{"q": "A uniform cube of mass M and side a is placed on a frictionless horizontal surface. A vertical force F is applied to the edge as shown. Match Column I with Column II.<br><br>Column I: (i) Mg/4 &lt; F &lt; Mg/2 &#160; (ii) F &gt; Mg/2 &#160; (iii) F &gt; Mg &#160; (iv) F = Mg/4<br>Column II: (p) cube will move up &#160; (q) cube will not move &#160; (r) cube will begin to rotate and slip at A &#160; (s) normal reaction effectively at a/3 from A, no motion", "diagram": "<svg viewBox=\"0 0 300 184\" width=\"300\" height=\"184\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"80\" y1=\"150\" x2=\"250\" y2=\"150\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"89\" y1=\"150\" x2=\"81\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"100\" y1=\"150\" x2=\"92\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"111\" y1=\"150\" x2=\"103\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"122\" y1=\"150\" x2=\"114\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"133\" y1=\"150\" x2=\"125\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"144\" y1=\"150\" x2=\"136\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"155\" y1=\"150\" x2=\"147\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"166\" y1=\"150\" x2=\"158\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"177\" y1=\"150\" x2=\"169\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"188\" y1=\"150\" x2=\"180\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"199\" y1=\"150\" x2=\"191\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"210\" y1=\"150\" x2=\"202\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"221\" y1=\"150\" x2=\"213\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"232\" y1=\"150\" x2=\"224\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"243\" y1=\"150\" x2=\"235\" y2=\"159\" class=\"s-k\" stroke-width=\"1.1\"/><rect x=\"115\" y=\"62\" width=\"90\" height=\"88\" class=\"f-blk s-k\" stroke-width=\"1.7\" rx=\"2\"/><text x=\"160\" y=\"110.5\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">M</text><defs><marker id=\"mk17\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"205\" y1=\"62\" x2=\"205\" y2=\"18\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk17)\"/><text x=\"214\" y=\"24\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-r\">F</text><text x=\"108\" y=\"146\" font-size=\"11.5\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">A</text><circle cx=\"115\" cy=\"150\" r=\"3\" class=\"f-k\"/><text x=\"160\" y=\"174\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\" class=\"t-g\">frictionless floor</text><defs><marker id=\"mk18\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"115\" y1=\"48\" x2=\"205\" y2=\"48\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk18)\" marker-end=\"url(#mk18)\"/><text x=\"160\" y=\"42\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">a</text></svg>", "opts": ["i&#8211;p, ii&#8211;q, iii&#8211;s, iv&#8211;r", "i&#8211;r, ii&#8211;s, iii&#8211;q, iv&#8211;p", "i&#8211;q, ii&#8211;r, iii&#8211;p, iv&#8211;s", "i&#8211;s, ii&#8211;p, iii&#8211;r, iv&#8211;q"], "ans": 2, "sol": "Take torques about the far bottom edge A.<br>F lifts at distance a: torque Fa. Weight pulls down at a/2: torque Mga/2.<br><br>&#8226; F &lt; Mg/2: weight wins, the cube stays &#8594; (i) is <strong>q</strong>.<br>&#8226; F &gt; Mg/2: the cube starts to turn about A. The floor is frictionless, so A also slides &#8594; (ii) is <strong>r</strong>.<br>&#8226; F &gt; Mg: F beats the whole weight, the cube lifts &#8594; (iii) is <strong>p</strong>.<br>&#8226; F = Mg/4: N = Mg &#8722; F = 3Mg/4. About A: N&#183;x + F&#183;a = Mg&#183;a/2 &#8594; (3Mg/4)x = Mga/4 &#8594; x = a/3 &#8594; (iv) is <strong>s</strong>.", "src": "DPP-11 &#183; Q3"}, {"q": "A block of width b and height h sits on a truck moving with speed v. The truck sees a dead end at distance &#8467; and brakes. Find the minimum value of &#8467; so that the truck can stop before the dead end without toppling the block. (The truck floor is rough enough that the block does not slide.)", "diagram": "<svg viewBox=\"0 0 360 184\" width=\"360\" height=\"184\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"10\" y1=\"152\" x2=\"352\" y2=\"152\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"19\" y1=\"152\" x2=\"11\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"30\" y1=\"152\" x2=\"22\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"41\" y1=\"152\" x2=\"33\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"52\" y1=\"152\" x2=\"44\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"63\" y1=\"152\" x2=\"55\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"74\" y1=\"152\" x2=\"66\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"85\" y1=\"152\" x2=\"77\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"96\" y1=\"152\" x2=\"88\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"107\" y1=\"152\" x2=\"99\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"118\" y1=\"152\" x2=\"110\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"129\" y1=\"152\" x2=\"121\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"140\" y1=\"152\" x2=\"132\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"151\" y1=\"152\" x2=\"143\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"162\" y1=\"152\" x2=\"154\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"173\" y1=\"152\" x2=\"165\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"184\" y1=\"152\" x2=\"176\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"195\" y1=\"152\" x2=\"187\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"206\" y1=\"152\" x2=\"198\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"217\" y1=\"152\" x2=\"209\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"228\" y1=\"152\" x2=\"220\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"239\" y1=\"152\" x2=\"231\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"250\" y1=\"152\" x2=\"242\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"261\" y1=\"152\" x2=\"253\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"272\" y1=\"152\" x2=\"264\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"283\" y1=\"152\" x2=\"275\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"294\" y1=\"152\" x2=\"286\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"305\" y1=\"152\" x2=\"297\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"316\" y1=\"152\" x2=\"308\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"327\" y1=\"152\" x2=\"319\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"338\" y1=\"152\" x2=\"330\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"349\" y1=\"152\" x2=\"341\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><rect x=\"322\" y=\"34\" width=\"18\" height=\"118\" class=\"f-blk s-k\" stroke-width=\"1.6\"/><rect x=\"40\" y=\"112\" width=\"160\" height=\"14\" class=\"f-disc s-k\" stroke-width=\"1.7\" rx=\"2\"/><rect x=\"200\" y=\"88\" width=\"42\" height=\"38\" class=\"f-disc s-k\" stroke-width=\"1.6\" rx=\"3\"/><rect x=\"218\" y=\"94\" width=\"18\" height=\"14\" class=\"f-bg s-k\" stroke-width=\"1.1\"/><circle cx=\"72\" cy=\"138\" r=\"13\" class=\"f-bg s-k\" stroke-width=\"1.7\"/><circle cx=\"214\" cy=\"138\" r=\"13\" class=\"f-bg s-k\" stroke-width=\"1.7\"/><rect x=\"92\" y=\"70\" width=\"26\" height=\"42\" class=\"f-blk s-k\" stroke-width=\"1.7\" rx=\"2\"/><text x=\"105\" y=\"95.5\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">m</text><defs><marker id=\"mk23\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"80\" y1=\"70\" x2=\"80\" y2=\"112\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk23)\" marker-end=\"url(#mk23)\"/><text x=\"74\" y=\"95\" font-size=\"11\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">h</text><defs><marker id=\"mk24\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"92\" y1=\"60\" x2=\"118\" y2=\"60\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk24)\" marker-end=\"url(#mk24)\"/><text x=\"105\" y=\"53\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">b</text><defs><marker id=\"mk25\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"170\" y1=\"62\" x2=\"226\" y2=\"62\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk25)\"/><text x=\"198\" y=\"55\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">v</text><defs><marker id=\"mk26\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"242\" y1=\"104\" x2=\"322\" y2=\"104\" class=\"s-g\" stroke-width=\"1.1\" marker-start=\"url(#mk26)\" marker-end=\"url(#mk26)\"/><text x=\"282\" y=\"98\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">&#8467;</text><text x=\"150\" y=\"176\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"400\" class=\"t-g\">brakes applied here &#183; rough truck bed</text></svg>", "opts": ["<span class=\"frac\"><span class=\"nu\">h v<sup>2</sup></span><span class=\"de\">2b g</span></span>", "<span class=\"frac\"><span class=\"nu\">h v<sup>2</sup></span><span class=\"de\">b g</span></span>", "<span class=\"frac\"><span class=\"nu\">h v</span><span class=\"de\">2b g</span></span>", "<span class=\"frac\"><span class=\"nu\">v<sup>2</sup></span><span class=\"de\">2b</span></span>"], "ans": 0, "sol": "In the truck frame a pseudo force ma acts forward at the centre of the block. It tries to tip the block about its front edge.<br><br>No toppling: ma &#215; h/2 &#8804; mg &#215; b/2 &#8594; a &#8804; gb/h.<br><br>Stopping distance: v<sup>2</sup> = 2a&#8467; &#8594; &#8467; = v<sup>2</sup>/2a. The largest allowed a gives the smallest &#8467;:<br><strong>&#8467; = hv<sup>2</sup>/(2bg)</strong>.", "src": "DPP-11 &#183; Q7"}]}];
+
+// ===============================================================================
+//  ENGINE
+// ===============================================================================
+const STORAGE_KEY = 'padipucast_rotation_c2_toppling_v1';
+const THEME_KEY = 'padipucast_theme';
+
+// ---- theme ----
+function applyThemeLabel(){
+  const t=document.documentElement.getAttribute('data-theme');
+  document.getElementById('theme-label').textContent = t==='dark' ? 'Light' : 'Dark';
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  try{ localStorage.setItem(THEME_KEY,next); }catch(e){}
+  applyThemeLabel();
+}
+applyThemeLabel();
+
+function freshAnswers(){ return TOPICS.map(t=>Array(t.questions.length).fill(null)); }
+function loadAnswers(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const p = JSON.parse(raw);
+      if(Array.isArray(p) && p.length===TOPICS.length && p.every((a,i)=>Array.isArray(a)&&a.length===TOPICS[i].questions.length)) return p;
+    }
+  }catch(e){}
+  return freshAnswers();
+}
+function saveAnswers(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); }catch(e){} }
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+const TOPICS_SHUFFLED = TOPICS.map((t,ti)=>({
+  ...t, topicIdx:ti,
+  questions:t.questions.map((raw)=>{
+    const indexed = raw.opts.map((o,i)=>({text:o, isCorrect:i===raw.ans}));
+    shuffle(indexed);
+    return {q:raw.q, diagram:raw.diagram||null, opts:indexed.map(o=>o.text), ans:indexed.findIndex(o=>o.isCorrect), sol:raw.sol, flag:raw.flag||'', src:raw.src||''};
+  })
+}));
+
+let answers = loadAnswers();
+let curTopic = null, curQ = 0;
+
+const $=id=>document.getElementById(id);
+const homeScreen=$('home-screen'), qScreen=$('q-screen'), backBtn=$('back-btn'), topicGrid=$('topic-grid');
+const qsTopicLbl=$('qs-topic-label'), qsTitle=$('qs-title'), qSelector=$('q-selector'), qLabel=$('q-label');
+const qText=$('q-text'), qDiagram=$('q-diagram'), optionsDiv=$('options'), solWrap=$('sol-wrap'), solBox=$('sol-box');
+const feedbackEl=$('feedback'), showAnsBtn=$('show-ans-btn'), prevBtn=$('prev-btn'), nextBtn=$('next-btn');
+const scScore=$('sc-score'), scTotal=$('sc-total'), scAtt=$('sc-att');
+const ytTrigger=$('yt-trigger'), ytCorner=$('yt-corner'), ytInput=$('yt-input'), ytEmbed=$('yt-embed');
+const clearModal=$('clear-modal'), homeProgress=$('home-progress'), toastEl=$('toast');
+
+function totalQuestions(){ return TOPICS.reduce((s,t)=>s+t.questions.length,0); }
+
+function buildHome(){
+  topicGrid.innerHTML='';
+  let totalCorrect=0;
+  TOPICS_SHUFFLED.forEach((topic,ti)=>{
+    const ans=answers[ti], n=topic.questions.length;
+    const done=ans.filter(a=>a!==null&&a.correct).length;
+    const att=ans.filter(a=>a!==null).length;
+    totalCorrect+=done;
+    const card=document.createElement('button');
+    card.className='topic-card'+(att===n&&done===n?' all-done':'');
+    const dots=ans.map(d=>`<span class="tc-dot${d===null?'':d.correct?' done':' wrong'}"></span>`).join('');
+    card.innerHTML=`<div class="tc-num">${topic.tag}<span class="dpp-pill">${n} Qs</span></div>
+      <div class="tc-name">${topic.name}</div>
+      <div class="tc-bar"><div class="tc-dots">${dots}</div><span class="tc-count">${att}/${n} done</span></div>
+      <svg class="tc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+    card.onclick=()=>openTopic(ti);
+    topicGrid.appendChild(card);
+  });
+  homeProgress.innerHTML=`<span>${totalCorrect}</span> / ${totalQuestions()} correct`;
+}
+
+function openTopic(ti){
+  curTopic=TOPICS_SHUFFLED[ti]; curQ=0;
+  homeScreen.classList.remove('active');
+  qScreen.classList.add('active');
+  backBtn.style.display='flex';
+  const first=answers[ti].findIndex(a=>a===null);
+  if(first!==-1) curQ=first;
+  renderQScreen();
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  qScreen.classList.remove('active');
+  homeScreen.classList.add('active');
+  backBtn.style.display='none';
+  hideYT(); buildHome();
+}
+
+function updateScore(ti){
+  const a=answers[ti];
+  scScore.textContent=a.filter(x=>x&&x.correct).length;
+  scAtt.textContent=a.filter(x=>x!==null).length;
+}
+
+function renderQScreen(){
+  const ti=curTopic.topicIdx, n=curTopic.questions.length;
+  qsTopicLbl.innerHTML=`${curTopic.tag}<span class="dpp-pill">${n} Qs</span>`;
+  qsTitle.innerHTML=curTopic.name;
+  scTotal.textContent=n;
+  updateScore(ti);
+  qSelector.innerHTML='';
+  curTopic.questions.forEach((_,i)=>{
+    const a=answers[ti][i];
+    const pill=document.createElement('button');
+    pill.className='q-pill'+(i===curQ?' active':'')+(a?a.correct?' answered-c':' answered-w':'');
+    pill.textContent=i+1;
+    pill.onclick=()=>{curQ=i;renderQScreen();};
+    qSelector.appendChild(pill);
+  });
+  renderQuestion();
+  updateYTVisibility();
+}
+
+function solHTML(q){
+  return `<strong>Solution &#8212;</strong> ${q.sol}`+(q.flag?`<div class="keyflag"><b>&#9888; Note on the source</b>${q.flag}</div>`:'');
+}
+
+function renderQuestion(){
+  const ti=curTopic.topicIdx, n=curTopic.questions.length;
+  const q=curTopic.questions[curQ], a=answers[ti][curQ];
+  qLabel.innerHTML=`Question ${curQ+1} of ${n}<span class="srctag">${q.src}</span>`;
+  qText.innerHTML=q.q;
+  if(q.diagram){ qDiagram.style.display='flex'; qDiagram.innerHTML=q.diagram; }
+  else { qDiagram.style.display='none'; qDiagram.innerHTML=''; }
+  solWrap.classList.remove('open'); solBox.innerHTML='';
+  feedbackEl.className=''; feedbackEl.textContent='';
+  const card=$('q-card'); card.style.animation='none'; card.offsetHeight; card.style.animation='';
+  optionsDiv.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(a?' locked':'');
+    btn.innerHTML=`<span class="opt-letter">${'ABCDE'[i]}</span><span>${opt}</span>`;
+    if(a!==null){
+      if(i===q.ans) btn.classList.add('is-correct');
+      else if(i===a.chosen&&!a.correct) btn.classList.add('is-wrong');
+      else btn.classList.add('reveal-correct');
+    } else btn.onclick=()=>choose(i);
+    optionsDiv.appendChild(btn);
+  });
+  if(a!==null){
+    solBox.innerHTML=solHTML(q); solWrap.classList.add('open');
+    if(a.chosen===-1){ feedbackEl.className='fb-w show'; feedbackEl.textContent='Answer shown'; }
+    else showFeedback(a.correct);
+    showAnsBtn.style.display='none';
+  } else showAnsBtn.style.display='inline-block';
+  prevBtn.disabled=curQ===0;
+  nextBtn.disabled=false;
+  nextBtn.innerHTML = curQ===n-1
+    ? `Done <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
+    : `Next <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  updateYTVisibility();
+}
+
+function lockOptions(q,chosen,correct){
+  optionsDiv.querySelectorAll('.opt').forEach((btn,i)=>{
+    btn.classList.add('locked'); btn.onclick=null;
+    if(i===q.ans) btn.classList.add('is-correct');
+    else if(i===chosen&&!correct) btn.classList.add('is-wrong');
+    else btn.classList.add('reveal-correct');
+  });
+  solBox.innerHTML=solHTML(q); solWrap.classList.add('open');
+  showAnsBtn.style.display='none';
+}
+
+function choose(chosen){
+  const ti=curTopic.topicIdx, q=curTopic.questions[curQ];
+  const correct=chosen===q.ans;
+  answers[ti][curQ]={chosen,correct}; saveAnswers();
+  lockOptions(q,chosen,correct);
+  showFeedback(correct);
+  const pill=qSelector.querySelectorAll('.q-pill')[curQ];
+  pill.classList.add(correct?'answered-c':'answered-w');
+  updateScore(ti);
+}
+
+function showFeedback(correct){
+  feedbackEl.className=''; feedbackEl.offsetHeight;
+  feedbackEl.textContent=correct?'Correct ✓':'Incorrect ✗';
+  feedbackEl.className=(correct?'fb-c':'fb-w')+' show';
+}
+
+function showAnswer(){
+  const ti=curTopic.topicIdx, q=curTopic.questions[curQ];
+  answers[ti][curQ]={chosen:-1,correct:false}; saveAnswers();
+  lockOptions(q,-1,false);
+  feedbackEl.className='fb-w show'; feedbackEl.textContent='Answer shown';
+  qSelector.querySelectorAll('.q-pill')[curQ].classList.add('answered-w');
+  updateScore(ti);
+}
+
+function moveQ(dir){
+  const n=curTopic.questions.length, nq=curQ+dir;
+  if(nq<0) return;
+  if(nq>n-1){ goHome(); return; }
+  curQ=nq; renderQScreen();
+}
+
+document.addEventListener('keydown',e=>{
+  if(!qScreen.classList.contains('active')) return;
+  if(e.target.tagName==='INPUT') return;
+  if(e.key==='ArrowRight') moveQ(1);
+  else if(e.key==='ArrowLeft') moveQ(-1);
+});
+
+function confirmClear(){ clearModal.classList.add('show'); }
+function cancelClear(){ clearModal.classList.remove('show'); }
+function executeClear(){
+  answers=freshAnswers(); saveAnswers();
+  clearModal.classList.remove('show');
+  buildHome(); showToast('All progress cleared');
+}
+function showToast(msg){
+  toastEl.textContent=msg; toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'),2400);
+}
+
+function updateYTVisibility(){
+  if(qScreen.classList.contains('active')){ if(!ytCorner.classList.contains('visible')) ytTrigger.classList.add('visible'); }
+  else { ytTrigger.classList.remove('visible'); hideYT(); }
+}
+ytTrigger.onclick=()=>{ ytCorner.classList.add('visible'); ytTrigger.classList.remove('visible'); };
+function closeYT(){
+  ytCorner.classList.remove('visible');
+  if(qScreen.classList.contains('active')) ytTrigger.classList.add('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function hideYT(){
+  ytCorner.classList.remove('visible'); ytTrigger.classList.remove('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function parseYTTime(s){
+  if(!s)return 0; if(/^\d+$/.test(s))return parseInt(s);
+  let t=0;
+  const h=s.match(/(\d+)h/);if(h)t+=parseInt(h[1])*3600;
+  const m=s.match(/(\d+)m/);if(m)t+=parseInt(m[1])*60;
+  const sc=s.match(/(\d+)s/);if(sc)t+=parseInt(sc[1]);
+  return t;
+}
+function extractYTData(url){
+  if(!url)return null;
+  let id='',start=0;
+  const idM=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+  if(idM)id=idM[1];else{const bM=url.match(/^([a-zA-Z0-9_-]{11})$/);if(bM)id=bM[1];}
+  if(!id)return null;
+  const tM=url.match(/[?&]t=([^&\s]+)/);if(tM)start=parseYTTime(tM[1]);
+  return{id,start};
+}
+function loadYT(){
+  const val=ytInput.value.trim();if(!val)return;
+  const d=extractYTData(val);
+  if(!d){ytEmbed.style.display='block';ytEmbed.innerHTML=`<p style="font-size:12px;color:var(--wrong);padding:6px 0;">Couldn't find a valid YouTube URL.</p>`;return;}
+  ytEmbed.style.display='block';
+  ytEmbed.innerHTML=`<iframe src="https://www.youtube.com/embed/${d.id}?autoplay=0&rel=0${d.start?'&start='+d.start:''}" allowfullscreen></iframe>`;
+}
+ytInput.addEventListener('keydown',e=>{if(e.key==='Enter')loadYT();});
+clearModal.addEventListener('click',e=>{if(e.target===clearModal)cancelClear();});
+
+buildHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PADIPUCAST &#183; Rotation &#183; C7 &#183; Pure rolling &#8212; speeds, KE &amp; L</title>
+<script>
+// set the theme before the page paints, so there is no white flash in dark mode
+(function(){
+  try{
+    var t=localStorage.getItem('padipucast_theme');
+    if(!t) t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk_bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--border:#e8e6e0;--border2:#d4d1c8;
+  --text:#1a1916;--text2:#6b6760;--text3:#a09d97;
+  --tag-bg:#f0ede8;--correct-bg:#f0faf5;--correct:#1a7a4a;--correct-border:#b3e0c6;
+  --wrong-bg:#fff5f5;--wrong:#c0392b;--wrong-border:#f5c6c2;
+  --flag-bg:#fff8eb;--flag:#92400e;--flag-border:#f3d29b;
+  --yt:#ff2d2d;--pill-active-bg:#1a1916;--pill-active-text:#f7f6f3;
+  --shadow:rgba(0,0,0,0.07);
+  /* diagram palette */
+  --dk:#1a1916;--dg:#6b7280;--dr:#c0392b;--dn:#1a7a4a;--da:#b45309;--db:#1d4ed8;
+  --d-blk:#f3e3d3;--d-disc:#c9e2e9;--d-ball:#d6ecf1;--d-inc:#dddad3;--d-bg:#ffffff;
+}
+[data-theme="dark"]{
+  --bg:#131312;--surface:#1c1b19;--border:#2c2a26;--border2:#46433d;
+  --text:#ecebe6;--text2:#aaa69d;--text3:#77736b;
+  --tag-bg:#25231f;--correct-bg:#10261a;--correct:#4ade80;--correct-border:#1f5a39;
+  --wrong-bg:#2a1514;--wrong:#f87171;--wrong-border:#6b2a26;
+  --flag-bg:#2a2110;--flag:#fbbf24;--flag-border:#6b5320;
+  --pill-active-bg:#ecebe6;--pill-active-text:#131312;
+  --shadow:rgba(0,0,0,0.45);
+  --dk:#e7e5df;--dg:#9ca3af;--dr:#f87171;--dn:#4ade80;--da:#fbbf24;--db:#7aa7ff;
+  --d-blk:#4a3a2c;--d-disc:#24505c;--d-ball:#1d4450;--d-inc:#3a3833;--d-bg:#1c1b19;
+}
+html,body{width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;transition:background 0.25s,color 0.25s;}
+#shell{max-width:760px;margin:0 auto;padding:0 24px 80px;}
+#topnav{display:flex;align-items:center;justify-content:space-between;padding:28px 0 32px;gap:12px;}
+.brand{font-family:'LemonMilk',sans-serif;font-size:11px;letter-spacing:0.18em;color:var(--text);text-transform:uppercase;}
+.brand span{color:var(--text3);}
+.nav-right{display:flex;align-items:center;gap:14px;}
+#back-btn{display:none;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.12em;color:var(--text2);text-transform:uppercase;padding:6px 0;transition:color 0.15s;}
+#back-btn:hover{color:var(--text);}
+#back-btn svg{transition:transform 0.15s;}
+#back-btn:hover svg{transform:translateX(-2px);}
+#theme-btn{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--text2);font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.15s;}
+#theme-btn:hover{border-color:var(--border2);color:var(--text);}
+#theme-btn .ic-sun{display:none;}
+[data-theme="dark"] #theme-btn .ic-sun{display:block;}
+[data-theme="dark"] #theme-btn .ic-moon{display:none;}
+.screen{display:none;}
+.screen.active{display:block;}
+#home-heading{margin-bottom:8px;}
+#home-heading h1{font-family:'LemonMilk',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.04em;line-height:1.3;}
+#home-sub{font-size:14px;color:var(--text2);margin-bottom:20px;}
+#home-sub strong{color:var(--text);}
+.home-actions{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap;}
+.progress-summary{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);}
+.progress-summary span{color:var(--correct);font-weight:700;}
+#clear-all-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--wrong-border);border-radius:8px;padding:8px 16px;cursor:pointer;color:var(--wrong);transition:all 0.15s;display:flex;align-items:center;gap:6px;}
+#clear-all-btn:hover{background:var(--wrong-bg);border-color:var(--wrong);}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.topic-grid{grid-template-columns:1fr;}}
+.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;cursor:pointer;transition:border-color 0.18s,box-shadow 0.18s,transform 0.18s;text-align:left;position:relative;overflow:hidden;color:var(--text);font-family:inherit;}
+.topic-card:hover{border-color:var(--border2);box-shadow:0 4px 20px var(--shadow);transform:translateY(-2px);}
+.topic-card:active{transform:translateY(0);}
+.tc-num{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.15em;color:var(--text3);margin-bottom:8px;text-transform:uppercase;}
+.tc-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:10px;padding-right:20px;}
+.tc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tc-dots{display:flex;gap:3px;flex-wrap:wrap;max-width:200px;}
+.tc-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);}
+.tc-dot.done{background:var(--correct);}
+.tc-dot.wrong{background:var(--wrong);}
+.tc-count{font-size:12px;color:var(--text3);}
+.tc-arrow{position:absolute;right:18px;top:22px;color:var(--text3);transition:transform 0.18s,color 0.18s;}
+.topic-card:hover .tc-arrow{transform:translateX(3px);color:var(--text);}
+.topic-card.all-done{border-color:var(--correct-border);}
+.topic-card.all-done .tc-arrow{color:var(--correct);}
+.dpp-pill{display:inline-block;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;border-radius:5px;padding:3px 8px;margin-left:6px;background:var(--tag-bg);color:var(--text2);border:1px solid var(--border2);vertical-align:middle;}
+#qscreen-header{margin-bottom:28px;}
+.qs-topic{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.18em;color:var(--text3);text-transform:uppercase;margin-bottom:10px;}
+.qs-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;}
+.q-selector{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;}
+.q-pill{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.05em;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+.q-pill:hover{border-color:var(--border2);color:var(--text);}
+.q-pill.active{background:var(--pill-active-bg);color:var(--pill-active-text);border-color:var(--pill-active-bg);}
+.q-pill.answered-c{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.q-pill.answered-w{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.q-pill.active.answered-c,.q-pill.active.answered-w{box-shadow:0 0 0 2px var(--text);}
+#q-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;position:relative;}
+@media(max-width:520px){#q-card{padding:22px 16px 18px;}#shell{padding:0 14px 80px;}}
+.q-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:14px;}
+.q-text{font-size:15.5px;line-height:1.75;color:var(--text);margin-bottom:16px;font-weight:400;}
+.q-text sup,.q-text sub,.opt sup,.opt sub,#sol-box sup,#sol-box sub{font-size:0.75em;}
+.q-diagram{margin-bottom:20px;display:flex;justify-content:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.q-diagram svg{max-width:100%;height:auto;}
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--text2);transition:all 0.15s;text-align:left;font-family:inherit;}
+.opt:hover:not(.locked){border-color:var(--border2);color:var(--text);background:var(--surface);}
+.opt-letter{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.05em;color:var(--text3);flex-shrink:0;transition:all 0.15s;background:var(--surface);}
+.opt:hover:not(.locked) .opt-letter{border-color:var(--text);color:var(--text);}
+.opt.is-correct{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-correct .opt-letter{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-wrong{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.is-wrong .opt-letter{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.reveal-correct{opacity:0.5;}
+.opt.locked{cursor:default;pointer-events:none;}
+/* inline maths */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.9em;line-height:1.2;margin:0 2px;}
+.frac .nu{border-bottom:1px solid currentColor;padding:0 3px 1px;}
+.frac .de{padding:1px 3px 0;}
+.rt{white-space:nowrap;}
+.rt .rad{border-top:1px solid currentColor;padding:1px 2px 0 1px;display:inline-block;}
+#sol-wrap{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.45s ease,opacity 0.35s ease;}
+#sol-wrap.open{max-height:2400px;opacity:1;}
+#sol-box{border-left:2px solid var(--text3);padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.8;color:var(--text2);}
+#sol-box strong{color:var(--text);font-weight:600;}
+.keyflag{margin-top:12px;background:var(--flag-bg);border:1px solid var(--flag-border);color:var(--flag);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.65;}
+.keyflag b{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;display:block;margin-bottom:4px;}
+.act-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+#show-ans-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 16px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+#show-ans-btn:hover{border-color:var(--border2);color:var(--text);}
+.nav-btns{display:flex;gap:8px;}
+#prev-btn,#next-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;border-radius:8px;padding:9px 18px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.15s;border:1px solid var(--border);}
+#prev-btn{background:none;color:var(--text2);}
+#prev-btn:hover{border-color:var(--border2);color:var(--text);}
+#next-btn{background:var(--text);color:var(--bg);border-color:var(--text);}
+#next-btn:hover{opacity:0.85;}
+#next-btn:disabled,#prev-btn:disabled{opacity:0.3;cursor:default;pointer-events:none;}
+#feedback{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;border-radius:20px;opacity:0;transform:scale(0.85);transition:all 0.25s cubic-bezier(.34,1.56,.64,1);}
+#feedback.show{opacity:1;transform:scale(1);}
+#feedback.fb-c{background:var(--correct-bg);color:var(--correct);border:1px solid var(--correct-border);}
+#feedback.fb-w{background:var(--wrong-bg);color:var(--wrong);border:1px solid var(--wrong-border);}
+#yt-corner{position:fixed;bottom:28px;right:28px;width:300px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 32px var(--shadow);overflow:hidden;z-index:200;display:none;animation:popUp 0.28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popUp{from{opacity:0;transform:translateY(12px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#yt-corner.visible{display:block;}
+.yt-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);}
+.yt-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.yt-label svg{color:var(--yt);}
+#yt-close{background:none;border:none;cursor:pointer;color:var(--text3);line-height:1;padding:2px;transition:color 0.15s;}
+#yt-close:hover{color:var(--text);}
+.yt-body{padding:14px;}
+.yt-hint{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5;}
+.yt-input-row{display:flex;gap:6px;}
+#yt-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:12.5px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);outline:none;transition:border-color 0.15s;}
+#yt-input:focus{border-color:var(--border2);}
+#yt-go{background:var(--yt);color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;transition:opacity 0.15s;white-space:nowrap;}
+#yt-go:hover{opacity:0.85;}
+#yt-embed{margin-top:12px;border-radius:8px;overflow:hidden;display:none;}
+#yt-embed iframe{width:100%;height:158px;border:none;display:block;}
+#yt-trigger{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--yt);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(255,45,45,0.35);transition:transform 0.2s,box-shadow 0.2s;z-index:199;}
+#yt-trigger.visible{display:flex;}
+#yt-trigger:hover{transform:scale(1.08);box-shadow:0 6px 22px rgba(255,45,45,0.45);}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.screen.active{animation:fadeSlideIn 0.3s ease forwards;}
+#q-card{animation:fadeSlideIn 0.25s ease forwards;}
+.score-strip{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.score-chip{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;border:1px solid var(--border);color:var(--text2);}
+.score-chip span{color:var(--text);font-weight:700;}
+#clear-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;align-items:center;justify-content:center;}
+#clear-modal.show{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;max-width:360px;width:90%;animation:popUp 0.25s cubic-bezier(.34,1.56,.64,1);}
+.modal-title{font-family:'LemonMilk',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;margin-bottom:10px;}
+.modal-body{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:24px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+.modal-cancel{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 18px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+.modal-cancel:hover{border-color:var(--border2);color:var(--text);}
+.modal-confirm{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:var(--wrong);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;transition:opacity 0.15s;}
+.modal-confirm:hover{opacity:0.85;}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity 0.3s,transform 0.3s;z-index:600;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.srctag{display:inline-block;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;background:var(--tag-bg);color:var(--text2);border:1px solid var(--border2);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle;}
+/* ---- diagram colour classes (follow the theme) ---- */
+.q-diagram svg text{font-family:'DM Sans',sans-serif;}
+.s-k{stroke:var(--dk)} .s-g{stroke:var(--dg)} .s-r{stroke:var(--dr)} .s-n{stroke:var(--dn)} .s-a{stroke:var(--da)} .s-b{stroke:var(--db)}
+.f-k{fill:var(--dk)} .f-g{fill:var(--dg)} .f-r{fill:var(--dr)} .f-n{fill:var(--dn)} .f-a{fill:var(--da)} .f-b{fill:var(--db)}
+.t-k{fill:var(--dk)} .t-g{fill:var(--dg)} .t-r{fill:var(--dr)} .t-n{fill:var(--dn)} .t-a{fill:var(--da)} .t-b{fill:var(--db)}
+.f-blk{fill:var(--d-blk)} .f-disc{fill:var(--d-disc)} .f-ball{fill:var(--d-ball)} .f-inc{fill:var(--d-inc)} .f-bg{fill:var(--d-bg)}
+.cnav{margin-top:36px;padding-top:20px;border-top:1px solid var(--border);}
+.cnav h3{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;font-weight:400;}
+.cnav a{display:block;font-size:13.5px;color:var(--text2);text-decoration:none;padding:5px 0;}
+.cnav a:hover{color:var(--text);}
+.cnav a.cur{color:var(--text);font-weight:600;}
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="topnav">
+    <div class="brand">PADIPUCAST <span>&#183;</span> Rotation &#183; Concept 7 of 9</div>
+    <div class="nav-right">
+      <button id="back-btn" onclick="goHome()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        All parts
+      </button>
+      <button id="theme-btn" onclick="toggleTheme()" title="Switch light / dark mode">
+        <svg class="ic-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="home-screen" class="screen active">
+    <div id="home-heading"><h1>Concept 7<br>Pure rolling &#8212; speeds, KE &amp; L</h1></div>
+    <p id="home-sub">v = R&#969;, speeds of points on a rolling body, KE split, and angular momentum in rolling.<br><br><strong>21 questions</strong> in 3 parts, taken from DPP-13, DPP-16, DPP-17. Every question shows its original DPP number. Options are shuffled, and each question has a full worked solution. Take g = 10 m/s<sup>2</sup>.</p>
+    <div class="home-actions">
+      <div class="progress-summary" id="home-progress">Loading...</div>
+      <button id="clear-all-btn" onclick="confirmClear()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        Clear All Progress
+      </button>
+    </div>
+    <div class="topic-grid" id="topic-grid"></div>
+    <div class="cnav"><h3>All rotation concepts</h3><a href="PADIPUCAST_Rotation_C1_Rotating_Pulley.html" class="">Concept 1 &#183; Rotating pulley</a><a href="PADIPUCAST_Rotation_C2_Toppling.html" class="">Concept 2 &#183; Toppling</a><a href="PADIPUCAST_Rotation_C3_AngMom_Particle.html" class="">Concept 3 &#183; Angular momentum of a particle</a><a href="PADIPUCAST_Rotation_C4_AngMom_RigidBody_Torque.html" class="">Concept 4 &#183; Angular momentum of a rigid body &amp; &#964; = dL/dt</a><a href="PADIPUCAST_Rotation_C5_Conservation_AngMom.html" class="">Concept 5 &#183; Conservation of angular momentum</a><a href="PADIPUCAST_Rotation_C6_Rotational_KE_Work_Power.html" class="">Concept 6 &#183; Rotational KE, work &amp; power</a><a href="PADIPUCAST_Rotation_C7_Pure_Rolling_Basics.html" class="cur">Concept 7 &#183; Pure rolling &#8212; speeds, KE &amp; L</a><a href="PADIPUCAST_Rotation_C8_Rolling_Energy_Conservation.html" class="">Concept 8 &#183; Rolling &amp; energy conservation</a><a href="PADIPUCAST_Rotation_C9_Rolling_Forces_Friction.html" class="">Concept 9 &#183; Forces in rolling &amp; slipping</a></div>
+  </div>
+
+  <div id="q-screen" class="screen">
+    <div id="qscreen-header">
+      <div class="qs-topic" id="qs-topic-label"></div>
+      <div class="qs-title" id="qs-title"></div>
+    </div>
+    <div class="score-strip">
+      <div class="score-chip">Score <span id="sc-score">0</span> / <span id="sc-total">0</span></div>
+      <div class="score-chip">Attempted <span id="sc-att">0</span></div>
+    </div>
+    <div class="q-selector" id="q-selector"></div>
+    <div id="q-card">
+      <div class="q-label" id="q-label"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-diagram" id="q-diagram" style="display:none"></div>
+      <div class="options" id="options"></div>
+      <div id="sol-wrap"><div id="sol-box"></div></div>
+      <div class="act-row">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="feedback"></div>
+          <button id="show-ans-btn" onclick="showAnswer()">Show Answer</button>
+        </div>
+        <div class="nav-btns">
+          <button id="prev-btn" onclick="moveQ(-1)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+            Prev
+          </button>
+          <button id="next-btn" onclick="moveQ(1)">
+            Next
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="yt-trigger" title="Watch solution video">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.830 4.830 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+</button>
+
+<div id="yt-corner">
+  <div class="yt-header">
+    <div class="yt-label">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.83 4.83 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+      Solution Video
+    </div>
+    <button id="yt-close" onclick="closeYT()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="yt-body">
+    <p class="yt-hint">Paste a YouTube link &#8212; timestamps supported:</p>
+    <div class="yt-input-row">
+      <input type="text" id="yt-input" placeholder="https://youtube.com/watch?v=..."/>
+      <button id="yt-go" onclick="loadYT()">Load</button>
+    </div>
+    <div id="yt-embed"></div>
+  </div>
+</div>
+
+<div id="clear-modal">
+  <div class="modal-box">
+    <div class="modal-title">Clear All Progress?</div>
+    <div class="modal-body">This will reset all your answers in this concept. This action cannot be undone.</div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="cancelClear()">Cancel</button>
+      <button class="modal-confirm" onclick="executeClear()">Yes, Clear All</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const TOPICS = [{"tag": "Part 1", "name": "Speed of points on a rolling body", "questions": [{"q": "A wheel of radius R rolls on the ground with uniform velocity V. The velocity of the topmost point relative to the bottommost point is", "opts": ["V", "2V", "V/2", "zero"], "ans": 1, "sol": "Top point: V + R&#969; = 2V. Bottom point: V &#8722; R&#969; = 0.<br>Relative velocity = 2V &#8722; 0 = <strong>2V</strong>.", "src": "DPP-17 &#183; Q2"}, {"q": "A solid disc rolls clockwise without slipping on a horizontal path with constant speed v. The speeds of points A (top), B (end of the horizontal diameter) and C (contact point), seen by a standing observer, are respectively", "diagram": "<svg viewBox=\"0 0 320 170\" width=\"320\" height=\"170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"90\" y1=\"145\" x2=\"240\" y2=\"145\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"99\" y1=\"145\" x2=\"91\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"110\" y1=\"145\" x2=\"102\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"121\" y1=\"145\" x2=\"113\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"132\" y1=\"145\" x2=\"124\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"143\" y1=\"145\" x2=\"135\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"154\" y1=\"145\" x2=\"146\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"165\" y1=\"145\" x2=\"157\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"176\" y1=\"145\" x2=\"168\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"187\" y1=\"145\" x2=\"179\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"198\" y1=\"145\" x2=\"190\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"209\" y1=\"145\" x2=\"201\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"220\" y1=\"145\" x2=\"212\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"231\" y1=\"145\" x2=\"223\" y2=\"154\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"95\" r=\"50\" class=\"f-ball s-k\" stroke-width=\"1.7\"/><circle cx=\"160\" cy=\"95\" r=\"3\" class=\"f-k\"/><defs><marker id=\"mk91\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"160\" y1=\"95\" x2=\"196\" y2=\"95\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk91)\"/><text x=\"178\" y=\"111\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">v</text><defs><marker id=\"mk92\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-a\"/></marker></defs><path d=\"M129.9 105.9 A32 32 0 0 1 149.1 64.9\" fill=\"none\" class=\"s-a\" stroke-width=\"1.8\" marker-end=\"url(#mk92)\"/><circle cx=\"160\" cy=\"45\" r=\"3.5\" class=\"f-b\"/><text x=\"160\" y=\"37\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-b\">A</text><circle cx=\"210\" cy=\"95\" r=\"3.5\" class=\"f-b\"/><text x=\"218\" y=\"99\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-b\">B</text><circle cx=\"160\" cy=\"145\" r=\"3.5\" class=\"f-b\"/><text x=\"160\" y=\"163\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-b\">C</text></svg>", "opts": ["v, v and v", "2v, &#8730;2 v and zero", "2v, 2v and zero", "2v, &#8730;2 v and &#8730;2 v"], "ans": 1, "sol": "A (top): v + R&#969; = <strong>2v</strong>.<br>B (side): v forward and v vertical &#8594; <strong>&#8730;2 v</strong>.<br>C (contact): v &#8722; R&#969; = <strong>0</strong>.", "src": "DPP-17 &#183; Q12"}, {"q": "A wheel rolls along the ground with speed 3 m/s. The speed of the points at the ends of the horizontal diameter is", "opts": ["3&#8730;10 m/s", "3&#8730;3 m/s", "3&#8730;2 m/s", "3 m/s"], "ans": 2, "sol": "At the end of the horizontal diameter: 3 m/s forward (with the centre) plus R&#969; = 3 m/s vertical. These are at right angles.<br>Speed = &#8730;(9 + 9) = <strong>3&#8730;2 m/s</strong>.", "src": "DPP-17 &#183; Q5"}, {"q": "A disc of radius 2 m rolls on the ground with its centre moving at 4 m/s, as shown. Which of the following is correct?", "diagram": "<svg viewBox=\"0 0 330 184\" width=\"330\" height=\"184\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"70\" y1=\"160\" x2=\"250\" y2=\"160\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"79\" y1=\"160\" x2=\"71\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"90\" y1=\"160\" x2=\"82\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"101\" y1=\"160\" x2=\"93\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"112\" y1=\"160\" x2=\"104\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"123\" y1=\"160\" x2=\"115\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"134\" y1=\"160\" x2=\"126\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"145\" y1=\"160\" x2=\"137\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"156\" y1=\"160\" x2=\"148\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"167\" y1=\"160\" x2=\"159\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"178\" y1=\"160\" x2=\"170\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"189\" y1=\"160\" x2=\"181\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"200\" y1=\"160\" x2=\"192\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"211\" y1=\"160\" x2=\"203\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"222\" y1=\"160\" x2=\"214\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"233\" y1=\"160\" x2=\"225\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"244\" y1=\"160\" x2=\"236\" y2=\"169\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"100\" r=\"60\" class=\"f-ball s-k\" stroke-width=\"1.7\"/><circle cx=\"160\" cy=\"100\" r=\"3\" class=\"f-k\"/><text x=\"152\" y=\"94\" font-size=\"10.5\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">O</text><defs><marker id=\"mk87\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"160\" y1=\"100\" x2=\"200\" y2=\"100\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk87)\"/><text x=\"182\" y=\"116\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">4 m/s</text><defs><marker id=\"mk88\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-a\"/></marker></defs><path d=\"M139.2 88.0 A24 24 0 0 1 178.4 84.6\" fill=\"none\" class=\"s-a\" stroke-width=\"1.8\" marker-end=\"url(#mk88)\"/><text x=\"160\" y=\"70\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-a\">&#969;</text><circle cx=\"160\" cy=\"160\" r=\"3.5\" class=\"f-b\"/><text x=\"160\" y=\"178\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-b\">A</text><circle cx=\"160\" cy=\"40\" r=\"3.5\" class=\"f-b\"/><text x=\"160\" y=\"32\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-b\">C</text><circle cx=\"100\" cy=\"100\" r=\"3.5\" class=\"f-b\"/><text x=\"88\" y=\"104\" font-size=\"11.5\" text-anchor=\"end\" font-weight=\"700\" class=\"t-b\">B</text><circle cx=\"220\" cy=\"100\" r=\"3.5\" class=\"f-b\"/><text x=\"232\" y=\"104\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-b\">D</text><text x=\"250\" y=\"46\" font-size=\"11\" text-anchor=\"start\" font-weight=\"700\" class=\"t-k\">R = 2 m</text></svg>", "opts": ["v<sub>A</sub> = 0, v<sub>B</sub> = 4&#8730;2 m/s", "&#969; = 2 rad/s, v<sub>B</sub> = v<sub>D</sub>", "v<sub>C</sub> = 8 m/s, v<sub>C</sub> = 2v<sub>CM</sub>", "All of the above"], "ans": 3, "sol": "&#969; = v/R = 4/2 = 2 rad/s.<br>A (contact point): 4 &#8722; 4 = 0.<br>C (top): 4 + 4 = 8 m/s = 2v<sub>CM</sub>.<br>B and D (side points): 4 forward plus 4 up or down, at right angles &#8594; &#8730;(16 + 16) = 4&#8730;2 m/s each.<br><br>Every statement is true: <strong>all of the above</strong>.", "src": "DPP-17 &#183; Q3"}, {"q": "A hoop rolls on horizontal ground without slipping with linear speed v. The speed of a particle P on the hoop, at angle &#952; from the lowest point (measured at the centre), is", "diagram": "<svg viewBox=\"0 0 320 172\" width=\"320\" height=\"172\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"70\" y1=\"153\" x2=\"250\" y2=\"153\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"79\" y1=\"153\" x2=\"71\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"90\" y1=\"153\" x2=\"82\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"101\" y1=\"153\" x2=\"93\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"112\" y1=\"153\" x2=\"104\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"123\" y1=\"153\" x2=\"115\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"134\" y1=\"153\" x2=\"126\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"145\" y1=\"153\" x2=\"137\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"156\" y1=\"153\" x2=\"148\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"167\" y1=\"153\" x2=\"159\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"178\" y1=\"153\" x2=\"170\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"189\" y1=\"153\" x2=\"181\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"200\" y1=\"153\" x2=\"192\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"211\" y1=\"153\" x2=\"203\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"222\" y1=\"153\" x2=\"214\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"233\" y1=\"153\" x2=\"225\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"244\" y1=\"153\" x2=\"236\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"95\" r=\"58\" class=\"f-bg s-k\" stroke-width=\"5\"/><circle cx=\"160\" cy=\"95\" r=\"3\" class=\"f-k\"/><line x1=\"160\" y1=\"95\" x2=\"160\" y2=\"153\" class=\"s-g\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"160\" y1=\"95\" x2=\"115.56942229909927\" y2=\"132.28168136181927\" class=\"s-k\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><circle cx=\"115.56942229909927\" cy=\"132.28168136181927\" r=\"4\" class=\"f-b\"/><text x=\"107.56942229909927\" y=\"136.28168136181927\" font-size=\"11.5\" text-anchor=\"end\" font-weight=\"700\" class=\"t-b\">P</text><path d=\"M160 117 A22 22 0 0 1 143.1 109.1\" fill=\"none\" class=\"s-a\" stroke-width=\"1.3\"/><text x=\"154\" y=\"133\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-a\">&#952;</text><defs><marker id=\"mk89\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"160\" y1=\"95\" x2=\"198\" y2=\"95\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk89)\"/><text x=\"182\" y=\"87\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-r\">v</text></svg>", "opts": ["2v sin(&#952;/2)", "v sin&#952;", "2v cos(&#952;/2)", "v cos&#952;"], "ans": 0, "sol": "In rolling, every point turns about the contact point with the same &#969; = v/R.<br>Distance of P from the contact point (a chord) = 2R sin(&#952;/2).<br><br>Speed = &#969; &#215; 2R sin(&#952;/2) = <strong>2v sin(&#952;/2)</strong>.<br><br>Check: &#952; = 0 gives 0 (contact point); &#952; = 180&#176; gives 2v (top). &#10003;", "src": "DPP-17 &#183; Q4"}]}, {"tag": "Part 2", "name": "KE in rolling", "questions": [{"q": "A thin hollow cylinder (a) slides without rotating with speed v; (b) rolls with the same speed without slipping. Find the ratio of the kinetic energies in the two cases.", "opts": ["1 : 2", "4 : 3", "2 : 1", "5 : 4"], "ans": 0, "sol": "(a) Sliding: K = &#189;mv<sup>2</sup>.<br>(b) Rolling: K = &#189;mv<sup>2</sup> + &#189;(mR<sup>2</sup>)(v/R)<sup>2</sup> = mv<sup>2</sup>.<br><br>Ratio = <strong>1 : 2</strong>.", "src": "DPP-17 &#183; Q1"}, {"q": "A solid cylinder first slides without rotating and then rolls without slipping with the same speed. The ratio of the kinetic energies in the two cases is", "opts": ["1 : 1", "1 : 2", "2 : 1", "2 : 3"], "ans": 3, "sol": "Sliding: &#189;mv<sup>2</sup>. Rolling: &#190;mv<sup>2</sup>.<br>Ratio = &#189; : &#190; = <strong>2 : 3</strong>.", "src": "DPP-17 &#183; Q8"}, {"q": "A disc is rolling without slipping. Its translational energy is E. Its total kinetic energy is", "opts": ["E", "2E", "3E/4", "3E/2"], "ans": 3, "sol": "Disc: K<sub>rot</sub> = &#189; &#215; K<sub>trans</sub> (because k<sup>2</sup>/R<sup>2</sup> = &#189;).<br>Total = E + E/2 = <strong>3E/2</strong>.", "src": "DPP-17 &#183; Q7"}, {"q": "A uniform thin disc of mass 0.4 kg rolls without slipping on a horizontal surface with linear velocity 10 cm/s. The kinetic energy of the disc is", "opts": ["4 &#215; 10<sup>&#8722;3</sup> J", "4 &#215; 10<sup>&#8722;2</sup> J", "3 &#215; 10<sup>&#8722;3</sup> J", "2 &#215; 10<sup>&#8722;2</sup> J"], "ans": 2, "sol": "Disc rolling: K = &#190;mv<sup>2</sup> = 0.75 &#215; 0.4 &#215; (0.1)<sup>2</sup> = <strong>3 &#215; 10<sup>&#8722;3</sup> J</strong>.<br><br>Remember to change 10 cm/s to 0.1 m/s.", "src": "DPP-17 &#183; Q6"}, {"q": "A hollow sphere of mass M and radius R rolls on a horizontal surface without slipping. The ratio of rotational KE to total KE is", "opts": ["1 : 2", "3 : 5", "2 : 5", "1 : 5"], "ans": 2, "sol": "Ratio = (k<sup>2</sup>/R<sup>2</sup>)/(1 + k<sup>2</sup>/R<sup>2</sup>). Hollow sphere: k<sup>2</sup>/R<sup>2</sup> = 2/3.<br>(2/3)/(5/3) = <strong>2 : 5</strong>.", "src": "DPP-17 &#183; Q9"}, {"q": "If a solid sphere is rolling, the ratio of its rotational energy to its total kinetic energy is", "opts": ["7 : 10", "2 : 5", "10 : 5", "2 : 7"], "ans": 3, "sol": "Solid sphere: k<sup>2</sup>/R<sup>2</sup> = 2/5.<br>(2/5)/(7/5) = <strong>2 : 7</strong>.<br><br>Do not mix this up with the hollow sphere, which gives 2 : 5.", "src": "DPP-17 &#183; Q10"}, {"q": "If a sphere is rolling, the ratio of its rotational energy to its total kinetic energy is", "opts": ["7 : 10", "2 : 5", "10 : 5", "2 : 7"], "ans": 3, "sol": "Solid sphere, rolling: K<sub>rot</sub> = &#189;(2/5)mR<sup>2</sup>(v/R)<sup>2</sup> = (1/5)mv<sup>2</sup>. K<sub>total</sub> = (7/10)mv<sup>2</sup>.<br><br>Ratio = (1/5) : (7/10) = <strong>2 : 7</strong>.", "src": "DPP-16 &#183; Q16"}, {"q": "A spherical shell is rolling on a horizontal surface. Its translational kinetic energy is 2.4 J. Its total kinetic energy is", "opts": ["1.6 J", "3.2 J", "4.8 J", "4 J"], "ans": 3, "sol": "Shell: I = (2/3)mR<sup>2</sup>, so K<sub>rot</sub> = (2/3) K<sub>trans</sub> = 1.6 J.<br>Total = 2.4 + 1.6 = <strong>4 J</strong>.", "src": "DPP-16 &#183; Q20"}, {"q": "A uniform sphere of mass 1 kg rolls without slipping on a plane surface; its centre moves at 2 m/s. Its kinetic energy is", "opts": ["2.8 J", "5 J", "2 J", "1 J"], "ans": 0, "sol": "Solid sphere rolling: K = (7/10)mv<sup>2</sup> = 0.7 &#215; 1 &#215; 4 = <strong>2.8 J</strong>.", "src": "DPP-16 &#183; Q21"}, {"q": "A coin of mass 4.8 kg and radius 1 m rolls on a horizontal surface without sliding at 600 rotations per minute. Its total kinetic energy is", "opts": ["360 J", "1440&#960;<sup>2</sup> J", "4000&#960;<sup>2</sup> J", "600&#960;<sup>2</sup> J"], "ans": 1, "sol": "&#969; = 600 &#215; 2&#960;/60 = 20&#960; rad/s, so v = &#969;R = 20&#960; m/s.<br>Coin = disc: K = &#190;mv<sup>2</sup> = 0.75 &#215; 4.8 &#215; 400&#960;<sup>2</sup> = <strong>1440&#960;<sup>2</sup> J</strong>.", "src": "DPP-16 &#183; Q18"}, {"q": "A uniform solid sphere of mass 10 kg and radius 10 cm is rolling on a horizontal surface. The velocity of its topmost point is v<sub>0</sub> = 10 m/s. Its total kinetic energy is", "diagram": "<svg viewBox=\"0 0 330 170\" width=\"330\" height=\"170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"80\" y1=\"152\" x2=\"250\" y2=\"152\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"89\" y1=\"152\" x2=\"81\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"100\" y1=\"152\" x2=\"92\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"111\" y1=\"152\" x2=\"103\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"122\" y1=\"152\" x2=\"114\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"133\" y1=\"152\" x2=\"125\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"144\" y1=\"152\" x2=\"136\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"155\" y1=\"152\" x2=\"147\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"166\" y1=\"152\" x2=\"158\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"177\" y1=\"152\" x2=\"169\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"188\" y1=\"152\" x2=\"180\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"199\" y1=\"152\" x2=\"191\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"210\" y1=\"152\" x2=\"202\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"221\" y1=\"152\" x2=\"213\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"232\" y1=\"152\" x2=\"224\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"243\" y1=\"152\" x2=\"235\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"102\" r=\"50\" class=\"f-ball s-k\" stroke-width=\"1.7\"/><circle cx=\"160\" cy=\"102\" r=\"3\" class=\"f-k\"/><circle cx=\"160\" cy=\"52\" r=\"3.5\" class=\"f-b\"/><defs><marker id=\"mk90\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"160\" y1=\"52\" x2=\"236\" y2=\"52\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk90)\"/><text x=\"244\" y=\"56\" font-size=\"11\" text-anchor=\"start\" font-weight=\"700\" class=\"t-r\">v&#8320; = 10 m/s</text><text x=\"160\" y=\"128\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">10 kg, 10 cm</text></svg>", "opts": ["700 J", "175 J", "75 J", "350 J"], "ans": 1, "sol": "Top point moves at 2v<sub>cm</sub>, so v<sub>cm</sub> = 5 m/s.<br>K = (7/10)mv<sup>2</sup> = 0.7 &#215; 10 &#215; 25 = <strong>175 J</strong>.<br><br>Trap: using 10 m/s as the centre's speed gives 700 J.", "src": "DPP-17 &#183; Q11"}]}, {"tag": "Part 3", "name": "Angular momentum in rolling", "questions": [{"q": "A solid cylinder of mass m and radius r is rolling on a horizontal surface as shown. The magnitude of its total angular momentum about O (a point on the ground) is", "diagram": "<svg viewBox=\"0 0 330 180\" width=\"330\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"50\" y1=\"157\" x2=\"50\" y2=\"40\" class=\"s-g\" stroke-width=\"1.3\"/><text x=\"44\" y=\"172\" font-size=\"11\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">O</text><line x1=\"40\" y1=\"157\" x2=\"310\" y2=\"157\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"49\" y1=\"157\" x2=\"41\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"60\" y1=\"157\" x2=\"52\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"71\" y1=\"157\" x2=\"63\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"82\" y1=\"157\" x2=\"74\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"93\" y1=\"157\" x2=\"85\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"104\" y1=\"157\" x2=\"96\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"115\" y1=\"157\" x2=\"107\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"126\" y1=\"157\" x2=\"118\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"137\" y1=\"157\" x2=\"129\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"148\" y1=\"157\" x2=\"140\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"159\" y1=\"157\" x2=\"151\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"170\" y1=\"157\" x2=\"162\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"181\" y1=\"157\" x2=\"173\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"192\" y1=\"157\" x2=\"184\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"203\" y1=\"157\" x2=\"195\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"214\" y1=\"157\" x2=\"206\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"225\" y1=\"157\" x2=\"217\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"236\" y1=\"157\" x2=\"228\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"247\" y1=\"157\" x2=\"239\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"258\" y1=\"157\" x2=\"250\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"269\" y1=\"157\" x2=\"261\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"280\" y1=\"157\" x2=\"272\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"291\" y1=\"157\" x2=\"283\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"302\" y1=\"157\" x2=\"294\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"170\" cy=\"105\" r=\"52\" class=\"f-ball s-k\" stroke-width=\"1.7\"/><circle cx=\"170\" cy=\"105\" r=\"3\" class=\"f-k\"/><defs><marker id=\"mk54\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"170\" y1=\"105\" x2=\"250\" y2=\"105\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk54)\"/><text x=\"258\" y=\"109\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-r\">v</text><defs><marker id=\"mk55\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-a\"/></marker></defs><path d=\"M147.0 85.7 A30 30 0 0 1 189.3 82.0\" fill=\"none\" class=\"s-a\" stroke-width=\"1.8\" marker-end=\"url(#mk55)\"/><text x=\"156\" y=\"69\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-a\">&#969;</text><text x=\"150\" y=\"135\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">m, r</text></svg>", "opts": ["mvr", "&#189; mvr", "(3/2) mvr", "2 mvr"], "ans": 2, "sol": "Orbital part (centre moving r above O): mvr.<br>Spin part: &#189;mr<sup>2</sup> &#215; v/r = &#189;mvr. Same sense (clockwise).<br><br>Total = <strong>(3/2) mvr</strong>.", "src": "DPP-13 &#183; Q4"}, {"q": "A uniform solid cylinder (m, r) is rolling as shown. p is its linear momentum and L is its angular momentum about O, a point on the ground line. Then", "diagram": "<svg viewBox=\"0 0 330 180\" width=\"330\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"50\" y1=\"157\" x2=\"50\" y2=\"40\" class=\"s-g\" stroke-width=\"1.3\"/><text x=\"44\" y=\"172\" font-size=\"11\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">O</text><line x1=\"40\" y1=\"157\" x2=\"310\" y2=\"157\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"49\" y1=\"157\" x2=\"41\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"60\" y1=\"157\" x2=\"52\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"71\" y1=\"157\" x2=\"63\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"82\" y1=\"157\" x2=\"74\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"93\" y1=\"157\" x2=\"85\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"104\" y1=\"157\" x2=\"96\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"115\" y1=\"157\" x2=\"107\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"126\" y1=\"157\" x2=\"118\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"137\" y1=\"157\" x2=\"129\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"148\" y1=\"157\" x2=\"140\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"159\" y1=\"157\" x2=\"151\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"170\" y1=\"157\" x2=\"162\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"181\" y1=\"157\" x2=\"173\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"192\" y1=\"157\" x2=\"184\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"203\" y1=\"157\" x2=\"195\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"214\" y1=\"157\" x2=\"206\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"225\" y1=\"157\" x2=\"217\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"236\" y1=\"157\" x2=\"228\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"247\" y1=\"157\" x2=\"239\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"258\" y1=\"157\" x2=\"250\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"269\" y1=\"157\" x2=\"261\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"280\" y1=\"157\" x2=\"272\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"291\" y1=\"157\" x2=\"283\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"302\" y1=\"157\" x2=\"294\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"170\" cy=\"105\" r=\"52\" class=\"f-ball s-k\" stroke-width=\"1.7\"/><circle cx=\"170\" cy=\"105\" r=\"3\" class=\"f-k\"/><defs><marker id=\"mk52\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"170\" y1=\"105\" x2=\"250\" y2=\"105\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk52)\"/><text x=\"258\" y=\"109\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-r\">v&#8320;</text><defs><marker id=\"mk53\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-a\"/></marker></defs><path d=\"M147.0 85.7 A30 30 0 0 1 189.3 82.0\" fill=\"none\" class=\"s-a\" stroke-width=\"1.8\" marker-end=\"url(#mk53)\"/><text x=\"156\" y=\"69\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-a\">&#969;</text><text x=\"150\" y=\"135\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">m, r</text></svg>", "opts": ["L = pr", "L = (3/2) pr", "L = (5/6) pr", "L = (1/2) pr"], "ans": 1, "sol": "Split L into two parts:<br>&#8226; motion of the centre about O: mv &#215; r (the centre is r above the ground) = pr<br>&#8226; spin about the centre: I&#969; = (&#189;mr<sup>2</sup>)(v/r) = &#189;pr<br><br>Both are clockwise, so they add: <strong>L = (3/2) pr</strong>.", "src": "DPP-13 &#183; Q3"}, {"q": "A disc of mass M and radius R rolls with angular speed &#969; on a horizontal plane as shown. The magnitude of its angular momentum about the origin O (on the ground) is", "diagram": "<svg viewBox=\"0 0 330 180\" width=\"330\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"mk83\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"50\" y1=\"157\" x2=\"320\" y2=\"157\" class=\"s-g\" stroke-width=\"1.3\" marker-end=\"url(#mk83)\"/><defs><marker id=\"mk84\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-g\"/></marker></defs><line x1=\"50\" y1=\"157\" x2=\"50\" y2=\"17\" class=\"s-g\" stroke-width=\"1.3\" marker-end=\"url(#mk84)\"/><text x=\"324\" y=\"161\" font-size=\"11\" text-anchor=\"start\" font-weight=\"400\" class=\"t-g\">x</text><text x=\"46\" y=\"13\" font-size=\"11\" text-anchor=\"end\" font-weight=\"400\" class=\"t-g\">y</text><text x=\"44\" y=\"172\" font-size=\"11\" text-anchor=\"end\" font-weight=\"700\" class=\"t-k\">O</text><line x1=\"40\" y1=\"157\" x2=\"310\" y2=\"157\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"49\" y1=\"157\" x2=\"41\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"60\" y1=\"157\" x2=\"52\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"71\" y1=\"157\" x2=\"63\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"82\" y1=\"157\" x2=\"74\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"93\" y1=\"157\" x2=\"85\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"104\" y1=\"157\" x2=\"96\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"115\" y1=\"157\" x2=\"107\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"126\" y1=\"157\" x2=\"118\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"137\" y1=\"157\" x2=\"129\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"148\" y1=\"157\" x2=\"140\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"159\" y1=\"157\" x2=\"151\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"170\" y1=\"157\" x2=\"162\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"181\" y1=\"157\" x2=\"173\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"192\" y1=\"157\" x2=\"184\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"203\" y1=\"157\" x2=\"195\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"214\" y1=\"157\" x2=\"206\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"225\" y1=\"157\" x2=\"217\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"236\" y1=\"157\" x2=\"228\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"247\" y1=\"157\" x2=\"239\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"258\" y1=\"157\" x2=\"250\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"269\" y1=\"157\" x2=\"261\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"280\" y1=\"157\" x2=\"272\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"291\" y1=\"157\" x2=\"283\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"302\" y1=\"157\" x2=\"294\" y2=\"166\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"170\" cy=\"105\" r=\"52\" class=\"f-ball s-k\" stroke-width=\"1.7\"/><circle cx=\"170\" cy=\"105\" r=\"3\" class=\"f-k\"/><defs><marker id=\"mk85\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"170\" y1=\"105\" x2=\"250\" y2=\"105\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk85)\"/><text x=\"258\" y=\"109\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-r\">v</text><defs><marker id=\"mk86\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-a\"/></marker></defs><path d=\"M147.0 85.7 A30 30 0 0 1 189.3 82.0\" fill=\"none\" class=\"s-a\" stroke-width=\"1.8\" marker-end=\"url(#mk86)\"/><text x=\"156\" y=\"69\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-a\">&#969;</text><text x=\"150\" y=\"135\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">M, R</text></svg>", "opts": ["&#189; MR<sup>2</sup>&#969;", "MR<sup>2</sup>&#969;", "(3/2) MR<sup>2</sup>&#969;", "2MR<sup>2</sup>&#969;"], "ans": 2, "sol": "Orbital part: Mv &#215; R = MR<sup>2</sup>&#969; (v = R&#969;).<br>Spin part: &#189;MR<sup>2</sup>&#969;. Same sense.<br><br>Total = <strong>(3/2) MR<sup>2</sup>&#969;</strong>.", "src": "DPP-16 &#183; Q19"}, {"q": "A sphere rolls without slipping on a rough horizontal surface. Its centre moves with constant speed v<sub>0</sub>. If its mass is M and radius R, its angular momentum about the point of contact is", "diagram": "<svg viewBox=\"0 0 330 180\" width=\"330\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"70\" y1=\"152\" x2=\"280\" y2=\"152\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"79\" y1=\"152\" x2=\"71\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"90\" y1=\"152\" x2=\"82\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"101\" y1=\"152\" x2=\"93\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"112\" y1=\"152\" x2=\"104\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"123\" y1=\"152\" x2=\"115\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"134\" y1=\"152\" x2=\"126\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"145\" y1=\"152\" x2=\"137\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"156\" y1=\"152\" x2=\"148\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"167\" y1=\"152\" x2=\"159\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"178\" y1=\"152\" x2=\"170\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"189\" y1=\"152\" x2=\"181\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"200\" y1=\"152\" x2=\"192\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"211\" y1=\"152\" x2=\"203\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"222\" y1=\"152\" x2=\"214\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"233\" y1=\"152\" x2=\"225\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"244\" y1=\"152\" x2=\"236\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"255\" y1=\"152\" x2=\"247\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"266\" y1=\"152\" x2=\"258\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"277\" y1=\"152\" x2=\"269\" y2=\"161\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"160\" cy=\"100\" r=\"52\" class=\"f-ball s-k\" stroke-width=\"1.7\"/><circle cx=\"160\" cy=\"100\" r=\"3\" class=\"f-k\"/><defs><marker id=\"mk59\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"160\" y1=\"100\" x2=\"250\" y2=\"100\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk59)\"/><text x=\"258\" y=\"104\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-r\">v&#8320;</text><defs><marker id=\"mk60\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-a\"/></marker></defs><path d=\"M137.5 87.0 A26 26 0 0 1 179.9 83.3\" fill=\"none\" class=\"s-a\" stroke-width=\"1.8\" marker-end=\"url(#mk60)\"/><text x=\"142\" y=\"70\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-a\">&#969;&#8320;</text><circle cx=\"160\" cy=\"152\" r=\"3.5\" class=\"f-b\"/><text x=\"160\" y=\"170\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-b\">P</text><text x=\"136\" y=\"128\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">M, R</text></svg>", "opts": ["(4/5) Mv<sub>0</sub>R (&#8722;k&#770;)", "(9/5) Mv<sub>0</sub>R (&#8722;k&#770;)", "(8/5) Mv<sub>0</sub>R (&#8722;k&#770;)", "(7/5) Mv<sub>0</sub>R (&#8722;k&#770;)"], "ans": 3, "sol": "Orbital part: Mv<sub>0</sub>R. Spin part: (2/5)MR<sup>2</sup>(v<sub>0</sub>/R) = (2/5)Mv<sub>0</sub>R.<br>Total = (7/5)Mv<sub>0</sub>R, clockwise &#8594; &#8722;k&#770;.<br><br><strong>(7/5) Mv<sub>0</sub>R (&#8722;k&#770;)</strong><br><br>Same answer from I<sub>P</sub>&#969;: I about the contact point = (2/5 + 1)MR<sup>2</sup> = (7/5)MR<sup>2</sup>.", "src": "DPP-13 &#183; Q11"}, {"q": "A disc of mass M and radius R is rolling on a fixed surface with speed V<sub>0</sub>. Find its angular momentum about point C, which is level with the top of the disc.", "diagram": "<svg viewBox=\"0 0 320 172\" width=\"320\" height=\"172\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"80\" y1=\"153\" x2=\"290\" y2=\"153\" class=\"s-k\" stroke-width=\"2\"/><line x1=\"89\" y1=\"153\" x2=\"81\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"100\" y1=\"153\" x2=\"92\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"111\" y1=\"153\" x2=\"103\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"122\" y1=\"153\" x2=\"114\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"133\" y1=\"153\" x2=\"125\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"144\" y1=\"153\" x2=\"136\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"155\" y1=\"153\" x2=\"147\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"166\" y1=\"153\" x2=\"158\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"177\" y1=\"153\" x2=\"169\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"188\" y1=\"153\" x2=\"180\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"199\" y1=\"153\" x2=\"191\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"210\" y1=\"153\" x2=\"202\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"221\" y1=\"153\" x2=\"213\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"232\" y1=\"153\" x2=\"224\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"243\" y1=\"153\" x2=\"235\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"254\" y1=\"153\" x2=\"246\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"265\" y1=\"153\" x2=\"257\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"276\" y1=\"153\" x2=\"268\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><line x1=\"287\" y1=\"153\" x2=\"279\" y2=\"162\" class=\"s-k\" stroke-width=\"1.1\"/><circle cx=\"170\" cy=\"105\" r=\"48\" class=\"f-ball s-k\" stroke-width=\"1.7\"/><circle cx=\"170\" cy=\"105\" r=\"3\" class=\"f-k\"/><line x1=\"40\" y1=\"57\" x2=\"170\" y2=\"57\" class=\"s-g\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/><circle cx=\"40\" cy=\"57\" r=\"3.5\" class=\"f-b\"/><text x=\"36\" y=\"49\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-b\">C</text><defs><marker id=\"mk61\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-r\"/></marker></defs><line x1=\"170\" y1=\"105\" x2=\"256\" y2=\"105\" class=\"s-r\" stroke-width=\"2.2\" marker-end=\"url(#mk61)\"/><text x=\"264\" y=\"109\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-r\">V&#8320;</text><defs><marker id=\"mk62\" markerWidth=\"9\" markerHeight=\"7\" refX=\"8\" refY=\"3.5\" orient=\"auto-start-reverse\"><polygon points=\"0 0,9 3.5,0 7\" class=\"f-a\"/></marker></defs><path d=\"M149.3 49.5 A22 22 0 0 1 189.1 46.0\" fill=\"none\" class=\"s-a\" stroke-width=\"1.8\" marker-end=\"url(#mk62)\"/><text x=\"200\" y=\"45\" font-size=\"11.5\" text-anchor=\"start\" font-weight=\"700\" class=\"t-a\">&#969;</text><line x1=\"170\" y1=\"105\" x2=\"203.6\" y2=\"71.4\" class=\"s-k\" stroke-width=\"1.1\"/><text x=\"188\" y=\"79\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"700\" class=\"t-k\">R</text></svg>", "opts": ["<span class=\"frac\"><span class=\"nu\">3MRV<sub>0</sub></span><span class=\"de\">4</span></span>", "<span class=\"frac\"><span class=\"nu\">MRV<sub>0</sub></span><span class=\"de\">2</span></span>", "<span class=\"frac\"><span class=\"nu\">7MRV<sub>0</sub></span><span class=\"de\">8</span></span>", "<span class=\"frac\"><span class=\"nu\">11MRV<sub>0</sub></span><span class=\"de\">12</span></span>"], "ans": 1, "sol": "Orbital part: the centre is R below C and moves right. About C, this is anticlockwise: +MV<sub>0</sub>R.<br>Spin part: the disc spins clockwise: &#8722;(&#189;MR<sup>2</sup>)(V<sub>0</sub>/R) = &#8722;&#189;MV<sub>0</sub>R.<br><br>They are opposite, so subtract: <strong>MRV<sub>0</sub>/2</strong>.<br><br>Compare with DPP-13 Q11: about the contact point both parts add; about a point above the centre they fight.", "src": "DPP-13 &#183; Q12"}]}];
+
+// ===============================================================================
+//  ENGINE
+// ===============================================================================
+const STORAGE_KEY = 'padipucast_rotation_c7_pure_rolling_basics_v1';
+const THEME_KEY = 'padipucast_theme';
+
+// ---- theme ----
+function applyThemeLabel(){
+  const t=document.documentElement.getAttribute('data-theme');
+  document.getElementById('theme-label').textContent = t==='dark' ? 'Light' : 'Dark';
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  try{ localStorage.setItem(THEME_KEY,next); }catch(e){}
+  applyThemeLabel();
+}
+applyThemeLabel();
+
+function freshAnswers(){ return TOPICS.map(t=>Array(t.questions.length).fill(null)); }
+function loadAnswers(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const p = JSON.parse(raw);
+      if(Array.isArray(p) && p.length===TOPICS.length && p.every((a,i)=>Array.isArray(a)&&a.length===TOPICS[i].questions.length)) return p;
+    }
+  }catch(e){}
+  return freshAnswers();
+}
+function saveAnswers(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); }catch(e){} }
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+const TOPICS_SHUFFLED = TOPICS.map((t,ti)=>({
+  ...t, topicIdx:ti,
+  questions:t.questions.map((raw)=>{
+    const indexed = raw.opts.map((o,i)=>({text:o, isCorrect:i===raw.ans}));
+    shuffle(indexed);
+    return {q:raw.q, diagram:raw.diagram||null, opts:indexed.map(o=>o.text), ans:indexed.findIndex(o=>o.isCorrect), sol:raw.sol, flag:raw.flag||'', src:raw.src||''};
+  })
+}));
+
+let answers = loadAnswers();
+let curTopic = null, curQ = 0;
+
+const $=id=>document.getElementById(id);
+const homeScreen=$('home-screen'), qScreen=$('q-screen'), backBtn=$('back-btn'), topicGrid=$('topic-grid');
+const qsTopicLbl=$('qs-topic-label'), qsTitle=$('qs-title'), qSelector=$('q-selector'), qLabel=$('q-label');
+const qText=$('q-text'), qDiagram=$('q-diagram'), optionsDiv=$('options'), solWrap=$('sol-wrap'), solBox=$('sol-box');
+const feedbackEl=$('feedback'), showAnsBtn=$('show-ans-btn'), prevBtn=$('prev-btn'), nextBtn=$('next-btn');
+const scScore=$('sc-score'), scTotal=$('sc-total'), scAtt=$('sc-att');
+const ytTrigger=$('yt-trigger'), ytCorner=$('yt-corner'), ytInput=$('yt-input'), ytEmbed=$('yt-embed');
+const clearModal=$('clear-modal'), homeProgress=$('home-progress'), toastEl=$('toast');
+
+function totalQuestions(){ return TOPICS.reduce((s,t)=>s+t.questions.length,0); }
+
+function buildHome(){
+  topicGrid.innerHTML='';
+  let totalCorrect=0;
+  TOPICS_SHUFFLED.forEach((topic,ti)=>{
+    const ans=answers[ti], n=topic.questions.length;
+    const done=ans.filter(a=>a!==null&&a.correct).length;
+    const att=ans.filter(a=>a!==null).length;
+    totalCorrect+=done;
+    const card=document.createElement('button');
+    card.className='topic-card'+(att===n&&done===n?' all-done':'');
+    const dots=ans.map(d=>`<span class="tc-dot${d===null?'':d.correct?' done':' wrong'}"></span>`).join('');
+    card.innerHTML=`<div class="tc-num">${topic.tag}<span class="dpp-pill">${n} Qs</span></div>
+      <div class="tc-name">${topic.name}</div>
+      <div class="tc-bar"><div class="tc-dots">${dots}</div><span class="tc-count">${att}/${n} done</span></div>
+      <svg class="tc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+    card.onclick=()=>openTopic(ti);
+    topicGrid.appendChild(card);
+  });
+  homeProgress.innerHTML=`<span>${totalCorrect}</span> / ${totalQuestions()} correct`;
+}
+
+function openTopic(ti){
+  curTopic=TOPICS_SHUFFLED[ti]; curQ=0;
+  homeScreen.classList.remove('active');
+  qScreen.classList.add('active');
+  backBtn.style.display='flex';
+  const first=answers[ti].findIndex(a=>a===null);
+  if(first!==-1) curQ=first;
+  renderQScreen();
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  qScreen.classList.remove('active');
+  homeScreen.classList.add('active');
+  backBtn.style.display='none';
+  hideYT(); buildHome();
+}
+
+function updateScore(ti){
+  const a=answers[ti];
+  scScore.textContent=a.filter(x=>x&&x.correct).length;
+  scAtt.textContent=a.filter(x=>x!==null).length;
+}
+
+function renderQScreen(){
+  const ti=curTopic.topicIdx, n=curTopic.questions.length;
+  qsTopicLbl.innerHTML=`${curTopic.tag}<span class="dpp-pill">${n} Qs</span>`;
+  qsTitle.innerHTML=curTopic.name;
+  scTotal.textContent=n;
+  updateScore(ti);
+  qSelector.innerHTML='';
+  curTopic.questions.forEach((_,i)=>{
+    const a=answers[ti][i];
+    const pill=document.createElement('button');
+    pill.className='q-pill'+(i===curQ?' active':'')+(a?a.correct?' answered-c':' answered-w':'');
+    pill.textContent=i+1;
+    pill.onclick=()=>{curQ=i;renderQScreen();};
+    qSelector.appendChild(pill);
+  });
+  renderQuestion();
+  updateYTVisibility();
+}
+
+function solHTML(q){
+  return `<strong>Solution &#8212;</strong> ${q.sol}`+(q.flag?`<div class="keyflag"><b>&#9888; Note on the source</b>${q.flag}</div>`:'');
+}
+
+function renderQuestion(){
+  const ti=curTopic.topicIdx, n=curTopic.questions.length;
+  const q=curTopic.questions[curQ], a=answers[ti][curQ];
+  qLabel.innerHTML=`Question ${curQ+1} of ${n}<span class="srctag">${q.src}</span>`;
+  qText.innerHTML=q.q;
+  if(q.diagram){ qDiagram.style.display='flex'; qDiagram.innerHTML=q.diagram; }
+  else { qDiagram.style.display='none'; qDiagram.innerHTML=''; }
+  solWrap.classList.remove('open'); solBox.innerHTML='';
+  feedbackEl.className=''; feedbackEl.textContent='';
+  const card=$('q-card'); card.style.animation='none'; card.offsetHeight; card.style.animation='';
+  optionsDiv.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(a?' locked':'');
+    btn.innerHTML=`<span class="opt-letter">${'ABCDE'[i]}</span><span>${opt}</span>`;
+    if(a!==null){
+      if(i===q.ans) btn.classList.add('is-correct');
+      else if(i===a.chosen&&!a.correct) btn.classList.add('is-wrong');
+      else btn.classList.add('reveal-correct');
+    } else btn.onclick=()=>choose(i);
+    optionsDiv.appendChild(btn);
+  });
+  if(a!==null){
+    solBox.innerHTML=solHTML(q); solWrap.classList.add('open');
+    if(a.chosen===-1){ feedbackEl.className='fb-w show'; feedbackEl.textContent='Answer shown'; }
+    else showFeedback(a.correct);
+    showAnsBtn.style.display='none';
+  } else showAnsBtn.style.display='inline-block';
+  prevBtn.disabled=curQ===0;
+  nextBtn.disabled=false;
+  nextBtn.innerHTML = curQ===n-1
+    ? `Done <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
+    : `Next <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  updateYTVisibility();
+}
+
+function lockOptions(q,chosen,correct){
+  optionsDiv.querySelectorAll('.opt').forEach((btn,i)=>{
+    btn.classList.add('locked'); btn.onclick=null;
+    if(i===q.ans) btn.classList.add('is-correct');
+    else if(i===chosen&&!correct) btn.classList.add('is-wrong');
+    else btn.classList.add('reveal-correct');
+  });
+  solBox.innerHTML=solHTML(q); solWrap.classList.add('open');
+  showAnsBtn.style.display='none';
+}
+
+function choose(chosen){
+  const ti=curTopic.topicIdx, q=curTopic.questions[curQ];
+  const correct=chosen===q.ans;
+  answers[ti][curQ]={chosen,correct}; saveAnswers();
+  lockOptions(q,chosen,correct);
+  showFeedback(correct);
+  const pill=qSelector.querySelectorAll('.q-pill')[curQ];
+  pill.classList.add(correct?'answered-c':'answered-w');
+  updateScore(ti);
+}
+
+function showFeedback(correct){
+  feedbackEl.className=''; feedbackEl.offsetHeight;
+  feedbackEl.textContent=correct?'Correct ✓':'Incorrect ✗';
+  feedbackEl.className=(correct?'fb-c':'fb-w')+' show';
+}
+
+function showAnswer(){
+  const ti=curTopic.topicIdx, q=curTopic.questions[curQ];
+  answers[ti][curQ]={chosen:-1,correct:false}; saveAnswers();
+  lockOptions(q,-1,false);
+  feedbackEl.className='fb-w show'; feedbackEl.textContent='Answer shown';
+  qSelector.querySelectorAll('.q-pill')[curQ].classList.add('answered-w');
+  updateScore(ti);
+}
+
+function moveQ(dir){
+  const n=curTopic.questions.length, nq=curQ+dir;
+  if(nq<0) return;
+  if(nq>n-1){ goHome(); return; }
+  curQ=nq; renderQScreen();
+}
+
+document.addEventListener('keydown',e=>{
+  if(!qScreen.classList.contains('active')) return;
+  if(e.target.tagName==='INPUT') return;
+  if(e.key==='ArrowRight') moveQ(1);
+  else if(e.key==='ArrowLeft') moveQ(-1);
+});
+
+function confirmClear(){ clearModal.classList.add('show'); }
+function cancelClear(){ clearModal.classList.remove('show'); }
+function executeClear(){
+  answers=freshAnswers(); saveAnswers();
+  clearModal.classList.remove('show');
+  buildHome(); showToast('All progress cleared');
+}
+function showToast(msg){
+  toastEl.textContent=msg; toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'),2400);
+}
+
+function updateYTVisibility(){
+  if(qScreen.classList.contains('active')){ if(!ytCorner.classList.contains('visible')) ytTrigger.classList.add('visible'); }
+  else { ytTrigger.classList.remove('visible'); hideYT(); }
+}
+ytTrigger.onclick=()=>{ ytCorner.classList.add('visible'); ytTrigger.classList.remove('visible'); };
+function closeYT(){
+  ytCorner.classList.remove('visible');
+  if(qScreen.classList.contains('active')) ytTrigger.classList.add('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function hideYT(){
+  ytCorner.classList.remove('visible'); ytTrigger.classList.remove('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function parseYTTime(s){
+  if(!s)return 0; if(/^\d+$/.test(s))return parseInt(s);
+  let t=0;
+  const h=s.match(/(\d+)h/);if(h)t+=parseInt(h[1])*3600;
+  const m=s.match(/(\d+)m/);if(m)t+=parseInt(m[1])*60;
+  const sc=s.match(/(\d+)s/);if(sc)t+=parseInt(sc[1]);
+  return t;
+}
+function extractYTData(url){
+  if(!url)return null;
+  let id='',start=0;
+  const idM=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+  if(idM)id=idM[1];else{const bM=url.match(/^([a-zA-Z0-9_-]{11})$/);if(bM)id=bM[1];}
+  if(!id)return null;
+  const tM=url.match(/[?&]t=([^&\s]+)/);if(tM)start=parseYTTime(tM[1]);
+  return{id,start};
+}
+function loadYT(){
+  const val=ytInput.value.trim();if(!val)return;
+  const d=extractYTData(val);
+  if(!d){ytEmbed.style.display='block';ytEmbed.innerHTML=`<p style="font-size:12px;color:var(--wrong);padding:6px 0;">Couldn't find a valid YouTube URL.</p>`;return;}
+  ytEmbed.style.display='block';
+  ytEmbed.innerHTML=`<iframe src="https://www.youtube.com/embed/${d.id}?autoplay=0&rel=0${d.start?'&start='+d.start:''}" allowfullscreen></iframe>`;
+}
+ytInput.addEventListener('keydown',e=>{if(e.key==='Enter')loadYT();});
+clearModal.addEventListener('click',e=>{if(e.target===clearModal)cancelClear();});
+
+buildHome();
+</script>
+</body>
+</html>
