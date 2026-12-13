@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PADIPUCAST · JEE Adv PYQ Ladder · Bends, Bounces &amp; Projectiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script>
+  // dark by default; a student's own saved choice wins
+  try{var t=localStorage.getItem('padipucast_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#f6f0e2;--card:#fffaf0;--card2:#f1e9d6;--ink:#1d2a2e;--muted:#5f6f73;--line:#dccfb4;
+  --teal:#0f8f80;--amber:#c98612;--pink:#c8407a;--ok:#1f9d63;--bad:#d64545;--box:#efe4cb;--box2:#e4d6b6;
+}
+[data-theme="dark"]{
+  --bg:#0e1416;--card:#162024;--card2:#1c292e;--ink:#e6eef0;--muted:#97a9ae;--line:#2a383d;
+  --teal:#2fbfad;--amber:#f2b441;--pink:#ff6fa8;--ok:#3ccf8e;--bad:#ff6b6b;--box:#223238;--box2:#2b3f46;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.55}
+header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.08em;color:var(--teal);font-size:15px}
+.title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px}
+.spacer{flex:1}
+.prog{font-size:13px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.btn.warn{border-color:var(--bad);color:var(--bad);font-weight:700}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#06201c;font-weight:700}
+.wrap{display:grid;grid-template-columns:270px 1fr;gap:20px;max-width:1150px;margin:0 auto;padding:20px}
+.side{display:flex;flex-direction:column;gap:8px}
+.lad{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit}
+.lad.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.lad .n{font-size:12px;color:var(--muted)}
+.lad .t{font-weight:700;font-size:15px}
+.bar{height:5px;border-radius:5px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.main{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.lhead h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px}
+.lhead p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.pills{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.pill{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card2);color:var(--ink);font-weight:700;cursor:pointer;font:inherit}
+.pill.on{border-color:var(--amber)}
+.pill.done{background:var(--ok);border-color:var(--ok);color:#06201c}
+.pill.exam{border-style:dashed}
+.lvl{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:20px;background:var(--card2);color:var(--teal);border:1px solid var(--line)}
+.lvl.exam{color:var(--amber);border-color:var(--amber)}
+.idea{margin:12px 0;padding:10px 14px;border-left:4px solid var(--teal);background:var(--card2);border-radius:8px;font-size:15px}
+.idea b{color:var(--teal)}
+.q{font-size:17px;margin:12px 0}
+.dia{margin:10px 0;text-align:center}
+.dia svg{max-width:100%;height:auto}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer;display:flex;gap:10px}
+.opt .k{font-weight:700;color:var(--muted)}
+.opt:hover{border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card2))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card2))}
+.num{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
+.num input{width:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px}
+.fb{margin:8px 0;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.sol{margin-top:12px;padding:12px 16px;border:1px dashed var(--amber);border-radius:10px;background:var(--card2);display:none}
+.sol.show{display:block}
+.sol h4{margin:0 0 6px;color:var(--amber);font-family:'Space Grotesk',sans-serif}
+.sol ol{margin:0;padding-left:20px}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 26px}
+/* svg */
+.sk{stroke:var(--ink);fill:none;stroke-width:1.6}
+.sk2{stroke:var(--muted);fill:none;stroke-width:1.2}
+.dash{stroke:var(--muted);stroke-dasharray:5 4;fill:none;stroke-width:1.3}
+.am{stroke:var(--amber);fill:none;stroke-width:2.6}
+.tl{stroke:var(--teal);fill:none;stroke-width:2.6}
+.pk{stroke:var(--pink);fill:none;stroke-width:2.6}.fp{fill:var(--pink)}
+.txp{fill:var(--pink);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700}
+.fa{fill:var(--amber)}.ft{fill:var(--teal)}.fi{fill:var(--ink)}
+.bx{fill:var(--box);stroke:var(--ink);stroke-width:1.5}
+.bx2{fill:var(--box2);stroke:var(--ink);stroke-width:1.5}
+.tx{fill:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px}
+.txa{fill:var(--amber);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700}
+.txt{fill:var(--teal);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700}
+@media(max-width:820px){
+  .wrap{grid-template-columns:1fr;padding:12px}
+  .side{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .lad{min-width:190px}
+  header{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">PADIPUCAST</div>
+  <div class="title">JEE Adv PYQs · Bends, Bounces &amp; Projectiles · Ladder</div>
+  <div class="spacer"></div>
+  <div class="prog" id="prog"></div>
+  <button class="btn" id="resetBtn" type="button">↺ Reset progress</button>
+  <button class="btn" id="themeBtn" type="button">☀ Light</button>
+</header>
+<div class="wrap">
+  <nav class="side" id="side"></nav>
+  <main class="main" id="main"></main>
+</div>
+<footer>Climb each ladder from rung 1. Your progress is saved on this device.</footer>
+
+<script>
+/* ---------- DIAGRAMS ---------- */
+const DEFS = `<defs>
+<marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker>
+<marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ft"/></marker>
+<marker id="ahP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fp"/></marker>
+<marker id="ahI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker>
+</defs>`;
+const D = {
+  /* A–B–C bent incline (to scale: 45 px per metre) */
+  bent(mode){
+    const A=[60,30], B=[138,165], C=[372,300];
+    let s=`<svg viewBox="0 0 430 345" width="430">${DEFS}
+    <line x1="60" y1="30" x2="60" y2="300" class="sk"/>
+    <line x1="40" y1="300" x2="410" y2="300" class="sk"/>
+    <polyline points="60,30 138,165 372,300" class="sk" style="stroke-width:2.4"/>
+    <line x1="60" y1="165" x2="138" y2="165" class="dash"/>
+    <line x1="138" y1="165" x2="138" y2="300" class="dash"/>
+    <rect x="64" y="34" width="16" height="12" class="bx" transform="rotate(60 64 34)"/>
+    <text x="44" y="28" class="tx">A</text><text x="146" y="160" class="tx">B</text><text x="378" y="294" class="tx">C</text>
+    <path d="M116,165 A22,22 0 0,1 127,145.9" class="sk"/><text x="82" y="160" class="tx">60°</text>
+    <path d="M338,300 A34,34 0 0,1 342.6,283" class="sk"/><text x="300" y="293" class="tx">30°</text>
+    <line x1="60" y1="318" x2="138" y2="318" class="sk2" marker-end="url(#ahI)"/><line x1="138" y1="318" x2="60" y2="318" class="sk2" marker-end="url(#ahI)"/>
+    <line x1="138" y1="318" x2="372" y2="318" class="sk2" marker-end="url(#ahI)"/><line x1="372" y1="318" x2="138" y2="318" class="sk2" marker-end="url(#ahI)"/>
+    <text x="99" y="336" class="tx" text-anchor="middle">√3 m</text><text x="255" y="336" class="tx" text-anchor="middle">3√3 m</text>`;
+    if(mode==='v'||mode==='comp'){
+      s+=`<line x1="138" y1="165" x2="183" y2="243" class="am" marker-end="url(#ahA)"/>
+      <text x="${mode==='comp'?190:186}" y="${mode==='comp'?238:258}" class="txa">v = √60</text>
+      <path d="M164,180 A30,30 0 0,1 153,191" class="sk"/>${mode==='comp'?'':'<text x="168" y="200" class="tx">30°</text>'}`;
+    }
+    if(mode==='comp'){
+      s+=`<line x1="138" y1="165" x2="192" y2="196" class="tl" marker-end="url(#ahT)"/>
+      <text x="200" y="196" class="txt">along: √60 cos30°</text>
+      <line x1="138" y1="165" x2="123" y2="191" class="pk" marker-end="url(#ahP)"/>
+      <text x="190" y="272" class="txp">into: √60 sin30°</text>`;
+    }
+    return s+`</svg>`;
+  },
+  /* ball hitting a floor at an angle */
+  floorHit(ang){
+    return `<svg viewBox="0 0 320 170" width="320">${DEFS}
+    <line x1="20" y1="130" x2="300" y2="130" class="sk"/>
+    <line x1="160" y1="130" x2="160" y2="40" class="dash"/>
+    <line x1="60" y1="55" x2="156" y2="127" class="am" marker-end="url(#ahA)"/>
+    <path d="M128,130 A32,32 0 0,1 134.4,111" class="sk"/><text x="96" y="122" class="tx">${ang}</text>
+    <text x="70" y="50" class="txa">10 m/s</text>
+    <text x="160" y="155" class="tx" text-anchor="middle">smooth floor</text></svg>`;
+  },
+  /* one big 45° flight, then a smaller 30° flight */
+  bounce(){
+    return `<svg viewBox="0 0 560 230" width="560">${DEFS}
+    <line x1="20" y1="200" x2="545" y2="200" class="sk"/>
+    <path d="M40,200 Q170,-80 300,200" class="tl"/>
+    <path d="M300,200 Q410,105 520,200" class="am"/>
+    <line x1="170" y1="60" x2="170" y2="200" class="dash"/><text x="176" y="135" class="txt">H = 120 m</text>
+    <line x1="410" y1="152" x2="410" y2="200" class="dash"/><text x="416" y="185" class="txa">h = ?</text>
+    <path d="M70,200 A30,30 0 0,0 61,179" class="sk"/><text x="74" y="192" class="tx">45°</text>
+    <path d="M334,200 A34,34 0 0,0 329.4,183" class="sk"/><text x="338" y="194" class="tx">30°</text>
+    <text x="300" y="220" class="tx" text-anchor="middle">bounce: loses ½ KE</text></svg>`;
+  },
+  /* many shrinking bounces (not to scale) */
+  multi(){
+    const xs=[40,280,400,460], ws=[240,120,60,30], hs=[110,55,27,13];
+    let p='';
+    for(let i=0;i<4;i++){const x=xs[i],w=ws[i],h=hs[i]; p+=`<path d="M${x},190 Q${x+w/2},${190-2*h} ${x+w},190" class="${i?'am':'tl'}"/>`;}
+    return `<svg viewBox="0 0 540 225" width="540">${DEFS}
+    <line x1="20" y1="190" x2="520" y2="190" class="sk"/>${p}
+    <text x="160" y="70" class="txt" text-anchor="middle">u₀</text>
+    <text x="340" y="124" class="txa" text-anchor="middle">u₀/α</text>
+    <text x="430" y="152" class="txa" text-anchor="middle">u₀/α²</text>
+    <text x="485" y="165" class="txa">…</text>
+    <text x="270" y="214" class="tx" text-anchor="middle">same angle θ every time · speed ÷ α at each bounce</text></svg>`;
+  }
+};
+
+/* ---------- LADDERS ----------
+   MCQ: opts[0] is the correct one. keep:true = show options in printed order (A,B,C,D). */
+const LADDERS = [
+{ title:"Block hits a bend (inelastic)", sub:"Only the part of velocity along the new incline survives",
+  rungs:[
+  {lvl:"Concept 1", idea:"On a smooth incline, speed from rest depends only on the <b>height dropped</b>: v = √(2gh).",
+   q:"A block slides from rest down a smooth incline. It drops a height of 5 m. What is its speed at the bottom? (g = 10 m/s²)",
+   opts:["10 m/s","√50 m/s","50 m/s","100 m/s"],
+   sol:["v = √(2gh) = √(2 × 10 × 5) = √100 = <b>10 m/s</b>","The angle and the length of the incline do not matter, only the height."]},
+  {lvl:"Concept 2", idea:"Height from horizontal distance: <b>h = x tan θ</b>.",
+   q:"An incline makes 60° with the horizontal. Its horizontal length is √3 m. How much height does it drop?",
+   opts:["3 m","1 m","√3 m","2√3 m"],
+   sol:["h = x tan 60° = √3 × √3 = <b>3 m</b>"]},
+  {lvl:"Model 1", idea:"At the bend, the block is still moving along the <b>old</b> incline. Angle between velocity and new surface = 60° − 30° = <b>30°</b>.",
+   q:"A block moving down a 60° incline reaches B, where the slope suddenly becomes 30°. What angle does its velocity make with the new incline at B?",
+   dia:()=>D.bent('v'),
+   opts:["30°","60°","90°","0°"],
+   sol:["Velocity is along AB, i.e. 60° below horizontal.","New incline BC is 30° below horizontal.","Angle between them = 60° − 30° = <b>30°</b>."]},
+  {lvl:"Model 2", idea:"Split v along the surface (<b>v cos α</b>) and into the surface (<b>v sin α</b>).",
+   q:"A body moving at 20 m/s makes 30° with a surface. What is its velocity component along the surface?",
+   opts:["10√3 m/s","10 m/s","20 m/s","20√3 m/s"],
+   sol:["Along the surface = 20 cos 30° = 20 × √3/2 = <b>10√3 m/s</b>","Into the surface = 20 sin 30° = 10 m/s."]},
+  {lvl:"Model 3", idea:"<b>Totally inelastic</b> hit on a <b>smooth</b> surface: the normal part becomes zero, the along-surface part stays (no friction to change it).",
+   q:"A ball moving at 10 m/s hits a smooth floor at 37° with the floor. The collision is totally inelastic. What is its speed just after?",
+   dia:()=>D.floorHit("37°"),
+   opts:["8 m/s","6 m/s","10 m/s","0 m/s"],
+   sol:["Along the floor = 10 cos 37° = 8 m/s → stays","Into the floor = 10 sin 37° = 6 m/s → becomes 0","Speed after = <b>8 m/s</b>"]},
+  {lvl:"★ IIT-JEE 2008 (P1) · Q11", exam:true, keep:true,
+   idea:"Height of AB → speed at B → keep only the part along BC.",
+   q:"A small block of mass M moves on a frictionless surface of an inclined plane, as shown. The angle of the incline suddenly changes from 60° to 30° at point B. The block is initially at rest at A. Assume that collisions between the block and the incline are totally inelastic (g = 10 m/s²). The speed of the block at point B immediately after it strikes the second incline is",
+   dia:()=>D.bent(''),
+   opts:["√45 m/s","√60 m/s","√30 m/s","√15 m/s"], order:[1,0,2,3],
+   sol:["Height AB = √3 tan 60° = 3 m","Speed just before B: v = √(2 × 10 × 3) = √60 m/s, along AB","Angle with BC = 30°. Inelastic → keep only the along-BC part:","v′ = √60 cos 30° = √60 × √3/2 = √(60 × 3/4) = <b>√45 m/s</b> → (B)"]}
+  ]},
+
+{ title:"Speed at the bottom (C)", sub:"Start from the speed after the bend, then add the energy of the second drop",
+  rungs:[
+  {lvl:"Concept 1", idea:"With a starting speed u: <b>v² = u² + 2gh</b>.",
+   q:"A block is already moving at 5 m/s at the top of a smooth incline. It drops 2 m. What is its speed at the bottom? (g = 10 m/s²)",
+   opts:["√65 m/s","√40 m/s","√45 m/s","65 m/s"],
+   sol:["v² = 5² + 2 × 10 × 2 = 25 + 40 = 65","v = <b>√65 m/s</b>"]},
+  {lvl:"Concept 2", idea:"Normal force is ⊥ to motion, so it does <b>no work</b>. Only height matters.",
+   q:"Two blocks start from rest at the same height of 5 m on two smooth inclines of 30° and 60°. Compare their speeds at the bottom.",
+   opts:["Both 10 m/s","Faster on 30°","Faster on 60°","Can't say without the length"],
+   sol:["v = √(2gh) for both, h is the same","Both = <b>10 m/s</b>. The 60° block just gets there sooner."]},
+  {lvl:"Model 1", idea:"Height of the second incline: h = x tan 30°.",
+   q:"The second incline BC has a horizontal length of 3√3 m and makes 30° with the horizontal. How much does it drop?",
+   dia:()=>D.bent(''),
+   opts:["3 m","9 m","√3 m","3√3 m"],
+   sol:["h = 3√3 × tan 30° = 3√3 × 1/√3 = <b>3 m</b>"]},
+  {lvl:"Model 2", idea:"<b>Trap:</b> energy is lost at B (inelastic hit). You cannot use the total height from A.",
+   q:"A student writes v_C² = 2g × (total drop from A = 6 m) = 120, so v_C = √120. Why is this wrong?",
+   opts:["Energy was lost in the inelastic hit at B, so start from the speed after B","g changes on the second incline","The normal force does work on BC","Nothing is wrong"],
+   sol:["At B the normal part of velocity (√60 sin 30° = √15) is destroyed. That KE is lost.","So energy is conserved from A to just before B, and from just after B to C, but <b>not across B</b>."]},
+  {lvl:"★ IIT-JEE 2008 (P1) · Q12", exam:true, keep:true,
+   idea:"Start with v_B = √45 (from Q11) and add 2g × (drop of BC).",
+   q:"(Same paragraph) The speed of the block at point C, immediately before it leaves the second incline is",
+   dia:()=>D.bent(''),
+   opts:["√105 m/s","√120 m/s","√90 m/s","√75 m/s"], order:[1,0,2,3],
+   sol:["Just after B: v² = 45 (from Q11)","Drop of BC = 3√3 tan 30° = 3 m","v_C² = 45 + 2 × 10 × 3 = 105","v_C = <b>√105 m/s</b> → (B)","√120 = the trap of using the full 6 m drop."]}
+  ]},
+
+{ title:"Same bend, but elastic", sub:"Normal part flips, along part stays → then find the vertical part",
+  rungs:[
+  {lvl:"Concept 1", idea:"<b>Elastic</b> hit on a smooth fixed surface: the <b>normal part reverses</b>, the along-surface part is unchanged.",
+   q:"Just before hitting a smooth floor, a ball has 4 m/s along the floor and 3 m/s into the floor. The collision is elastic. Just after, it has:",
+   opts:["4 m/s along, 3 m/s away from the floor","4 m/s along, 0 m/s normal","4 m/s along, 3 m/s into the floor","0 m/s along, 3 m/s away"],
+   sol:["Along part: no friction → stays 4 m/s","Normal part: elastic → same size, reversed → 3 m/s away","(Speed stays 5 m/s: no KE lost.)"]},
+  {lvl:"Concept 2", idea:"A velocity <b>down along a 30° incline</b> has vertical part <b>v sin 30°, downward</b>.",
+   q:"A block moves at 10 m/s down along a 30° incline. What is the vertical component of its velocity?",
+   opts:["5 m/s downward","5√3 m/s downward","10 m/s downward","5 m/s upward"],
+   sol:["Vertical part = 10 sin 30° = <b>5 m/s, downward</b>"]},
+  {lvl:"Model 1", idea:"A velocity <b>perpendicular to a 30° incline, away from it</b> has vertical part <b>v cos 30°, upward</b>.",
+   q:"A ball leaves a 30° incline at 10 m/s, moving perpendicular to the incline (away from it). What is the vertical component of its velocity?",
+   opts:["5√3 m/s upward","5 m/s upward","10 m/s upward","5√3 m/s downward"],
+   sol:["The normal of a 30° incline makes 30° with the vertical.","Vertical part = 10 cos 30° = <b>5√3 m/s upward</b>"]},
+  {lvl:"Model 2", idea:"At B (before the hit): split √60 into along BC and into BC.",
+   q:"At B the block has speed √60 m/s at 30° to the second incline (see figure). What is its component into the incline?",
+   dia:()=>D.bent('comp'),
+   opts:["√15 m/s","√45 m/s","√30 m/s","√60 m/s"],
+   sol:["Into the incline = √60 sin 30° = √60/2 = √(60/4) = <b>√15 m/s</b>","Along the incline = √60 cos 30° = √45 m/s"]},
+  {lvl:"Model 3", idea:"After an elastic hit: √45 along BC (down-slope) and √15 away from BC. Find the <b>upward</b> vertical part of the √15.",
+   q:"After the elastic hit, the normal part √15 m/s points away from the 30° incline. What is its vertical (upward) contribution?",
+   opts:["√45 / 2 m/s upward","√15 / 2 m/s upward","√45 m/s upward","√15 m/s upward"],
+   sol:["Vertical = √15 cos 30° = √15 × √3/2 = √45 / 2 <b>upward</b>","(The along-slope √45 gives √45 × sin 30° = √45 / 2 <b>downward</b>. See what happens when you add them…)"]},
+  {lvl:"★ IIT-JEE 2008 (P1) · Q13", exam:true, keep:true,
+   idea:"Add the two vertical parts with signs.",
+   q:"(Same paragraph) If the collision between the block and the incline is completely elastic, then the vertical (upward) component of the velocity of the block at point B, immediately after it strikes the second incline is",
+   dia:()=>D.bent('comp'),
+   opts:["0","√30 m/s","√15 m/s","−√15 m/s"], order:[1,2,0,3],
+   sol:["After the hit: √45 along BC (down-slope) and √15 normal, away from BC","Vertical from along part = −√45 sin 30° = −√45/2","Vertical from normal part = +√15 cos 30° = +√45/2","Total vertical = <b>0</b> → (C)","Nice check: the velocity is now horizontal. The block bounces off at 60° to BC, making 30° on the other side of the normal."]}
+  ]},
+
+{ title:"Height after a bounce", sub:"H gives u → KE halves → new speed + new angle → new H",
+  rungs:[
+  {lvl:"Concept 1", idea:"<b>H = u² sin²θ / 2g</b>",
+   q:"A ball is thrown at 20 m/s at 30° above the horizontal. What is its maximum height? (g = 10 m/s²)",
+   opts:["5 m","10 m","15 m","20 m"],
+   sol:["H = 400 × (½)² / 20 = 400 × ¼ / 20 = <b>5 m</b>"]},
+  {lvl:"Concept 2", idea:"KE ∝ v². Losing <b>half the KE</b> means v² becomes half → v becomes v/√2.",
+   q:"A ball moving at 20 m/s loses half of its kinetic energy. What is its new speed?",
+   opts:["10√2 m/s","10 m/s","5 m/s","20 m/s"],
+   sol:["v² → 400/2 = 200","v = √200 = <b>10√2 m/s</b>","10 m/s is the trap: halving the <i>speed</i> would cut KE to ¼."]},
+  {lvl:"Model 1", idea:"Go backwards: from H and θ, find <b>u²</b>.",
+   q:"A ball thrown at 45° reaches a maximum height of 40 m. What is its launch speed? (g = 10 m/s²)",
+   opts:["40 m/s","20√2 m/s","1600 m/s","20 m/s"],
+   sol:["H = u² sin²45° / 2g = u² / 4g","40 = u² / 40 → u² = 1600","u = <b>40 m/s</b>"]},
+  {lvl:"Model 2", idea:"Ground to ground, no air: it <b>lands with the same speed</b> it was thrown with.",
+   q:"A ball is thrown from the ground at 50 m/s at some angle. What is its speed just before it lands back on the ground?",
+   opts:["50 m/s","25 m/s","0","Depends on the angle"],
+   sol:["Same height → same PE → same KE → <b>50 m/s</b>"]},
+  {lvl:"Model 3", idea:"After the bounce: use the <b>new v²</b> and the <b>new angle</b> in H = v² sin²θ / 2g.",
+   q:"Just after a bounce, a ball has v² = 800 m²/s² and moves at 30° above the horizontal. How high does it go? (g = 10 m/s²)",
+   opts:["10 m","20 m","40 m","5 m"],
+   sol:["h = 800 × (½)² / 20 = 800 × ¼ / 20 = <b>10 m</b>"]},
+  {lvl:"★ JEE Adv 2018 (P2) · Q23", exam:true, type:"num", ans:30, unit:"m",
+   idea:"Chain the last 4 rungs together.",
+   q:"A ball is projected from the ground at an angle of 45° with the horizontal surface. It reaches a maximum height of 120 m and returns to the ground. Upon hitting the ground for the first time, it loses half of its kinetic energy. Immediately after the bounce, the velocity of the ball makes an angle of 30° with the horizontal surface. The maximum height it reaches after the bounce, in metres, is ____.",
+   dia:()=>D.bounce(),
+   sol:["H = u²/4g → 120 = u²/40 → u² = 4800","Lands with the same speed → loses half KE → v² = 2400","h = v² sin²30° / 2g = 2400 × ¼ / 20 = <b>30 m</b>"]}
+  ]},
+
+{ title:"Average velocity over many bounces", sub:"Total displacement ÷ total time, using two GP sums",
+  rungs:[
+  {lvl:"Concept 1", idea:"<b>Average velocity = total displacement ÷ total time.</b> Never average the speeds.",
+   q:"A car moves 100 m in 10 s, then another 50 m in 15 s in the same direction. What is its average velocity?",
+   opts:["6 m/s","6.67 m/s","7.5 m/s","5 m/s"],
+   sol:["Total displacement = 150 m, total time = 25 s","v_avg = 150 / 25 = <b>6 m/s</b>","6.67 is the trap: (10 + 3.33)/2."]},
+  {lvl:"Concept 2", idea:"One flight, ground to ground: displacement = R, time = T, so <b>v_avg = R/T = u cos θ</b>.",
+   q:"A ball is thrown at 20 m/s at 60° and lands on the same ground. What is its average velocity for this flight?",
+   opts:["10 m/s","20 m/s","10√3 m/s","0"],
+   sol:["R/T = (u² sin2θ/g) ÷ (2u sinθ/g) = u cos θ","= 20 cos 60° = <b>10 m/s</b> (horizontal)"]},
+  {lvl:"Model 1", idea:"R ∝ u² and T ∝ u. So if speed becomes u/α: <b>R → R/α², T → T/α</b>.",
+   q:"A ball's launch speed is halved (same angle). Its range and time of flight become:",
+   opts:["R/4 and T/2","R/2 and T/2","R/4 and T/4","R/2 and T/4"],
+   sol:["R ∝ u² → R/4","T ∝ u → T/2"]},
+  {lvl:"Model 2", idea:"Infinite GP: <b>1 + r + r² + … = 1/(1 − r)</b>.",
+   q:"Find 1 + 1/4 + 1/16 + 1/64 + … (going on forever).",
+   opts:["4/3","2","3/4","∞"],
+   sol:["r = 1/4 → sum = 1/(1 − 1/4) = <b>4/3</b>","General: 1 + 1/α² + … = α²/(α² − 1) and 1 + 1/α + … = α/(α − 1)"]},
+  {lvl:"Model 3", idea:"Total displacement = R·α²/(α²−1), total time = T·α/(α−1). Divide → <b>v_avg = V₁ · α/(α+1)</b>.",
+   q:"Speed is divided by α = 3 at every bounce (same angle every time). What is (average velocity for the whole motion) ÷ (average velocity of the first flight)?",
+   dia:()=>D.multi(),
+   opts:["0.75","0.9","1","0.5"],
+   sol:["Ratio = [α²/(α²−1)] × [(α−1)/α] = α/(α+1)","(α² − 1 = (α−1)(α+1), so (α−1) cancels)","α = 3 → 3/4 = <b>0.75</b>"]},
+  {lvl:"★ JEE Adv 2019 (P2) · Q25", exam:true, type:"num", ans:4, unit:"",
+   idea:"Use the result α/(α+1) and set it equal to 0.8.",
+   q:"A ball is thrown from ground at an angle θ with horizontal and with an initial speed u₀. For the resulting projectile motion, the magnitude of average velocity of the ball up to the point when it hits the ground for the first time is V₁. After hitting the ground, the ball rebounds at the same angle θ but with a reduced speed of u₀/α. Its motion continues for a long time as shown in figure. If the magnitude of average velocity of the ball for entire duration of motion is 0.8 V₁, the value of α is ____.",
+   dia:()=>D.multi(),
+   sol:["V₁ = R/T = u₀ cos θ","Total displacement = R(1 + 1/α² + …) = R α²/(α² − 1)","Total time = T(1 + 1/α + …) = T α/(α − 1)","V_avg = V₁ × α/(α + 1) = 0.8 V₁","α = 0.8α + 0.8 → 0.2α = 0.8 → <b>α = 4</b>"]}
+  ]}
+];
+
+/* ---------- ENGINE ---------- */
+const KEY='padipucast_jeeadv_bounce_incline_ladder_v1', THEME_KEY='padipucast_theme';
+let S={solved:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.solved) S=s;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let cur={l:0,r:0}; const order={};
+const id=(l,r)=>l+'-'+r;
+function shuffleIdx(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const total=LADDERS.reduce((s,L)=>s+L.rungs.length,0);
+
+function renderSide(){
+  const el=document.getElementById('side'); el.innerHTML='';
+  LADDERS.forEach((L,i)=>{
+    const done=L.rungs.filter((_,r)=>S.solved[id(i,r)]).length;
+    const b=document.createElement('button'); b.className='lad'+(i===cur.l?' on':'');
+    b.innerHTML=`<div class="n">Ladder ${i+1} · ${done}/${L.rungs.length}</div><div class="t">${L.title}</div><div class="bar"><i style="width:${100*done/L.rungs.length}%"></i></div>`;
+    b.onclick=()=>{cur={l:i,r:firstOpen(i)};render();};
+    el.appendChild(b);
+  });
+  const n=Object.keys(S.solved).filter(k=>S.solved[k]).length;
+  document.getElementById('prog').textContent=`${n} / ${total} rungs solved`;
+}
+function firstOpen(l){const R=LADDERS[l].rungs;for(let r=0;r<R.length;r++) if(!S.solved[id(l,r)]) return r;return 0;}
+
+function renderMain(){
+  const L=LADDERS[cur.l], R=L.rungs[cur.r], k=id(cur.l,cur.r);
+  const m=document.getElementById('main');
+  let pills=L.rungs.map((x,r)=>`<button class="pill${r===cur.r?' on':''}${S.solved[id(cur.l,r)]?' done':''}${x.exam?' exam':''}" data-r="${r}" title="${x.lvl}">${x.exam?'★':r+1}</button>`).join('');
+  let body='';
+  if(R.type==='num'){
+    body=`<div class="num"><input id="numIn" type="number" step="any" placeholder="Your answer"><span>${R.unit||''}</span><button class="btn primary" id="chk">Check</button></div>`;
+  } else {
+    if(!order[k]) order[k]=R.order?R.order.slice():shuffleIdx(R.opts.length);
+    body=`<div class="opts">`+order[k].map((oi,p)=>`<button class="opt" data-oi="${oi}"><span class="k">${'ABCD'[p]}</span><span>${R.opts[oi]}</span></button>`).join('')+`</div>`;
+  }
+  m.innerHTML=`
+   <div class="lhead"><h2>${cur.l+1}. ${L.title}</h2><p>${L.sub}</p></div>
+   <div class="pills">${pills}</div>
+   <span class="lvl${R.exam?' exam':''}">Rung ${cur.r+1} of ${L.rungs.length} · ${R.lvl}</span>
+   <div class="idea"><b>Small idea:</b> ${R.idea}</div>
+   <div class="q">${R.q}</div>
+   ${R.dia?`<div class="dia">${R.dia()}</div>`:''}
+   ${body}
+   <div class="fb" id="fb"></div>
+   <button class="btn" id="solBtn">Show solution</button>
+   <div class="sol" id="sol"><h4>Solution</h4><ol>${R.sol.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+   <div class="nav">
+     <button class="btn" id="prev">← Previous rung</button>
+     <button class="btn primary" id="next">${cur.r<L.rungs.length-1?'Next rung →':(cur.l<LADDERS.length-1?'Next ladder →':'All done ✓')}</button>
+   </div>`;
+  m.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{cur.r=+p.dataset.r;render();});
+  const fb=document.getElementById('fb'), sol=document.getElementById('sol');
+  document.getElementById('solBtn').onclick=()=>sol.classList.toggle('show');
+  const win=()=>{fb.className='fb ok';fb.textContent='Correct! ✓';S.solved[k]=true;save();sol.classList.add('show');renderSide();
+    m.querySelectorAll('.pill')[cur.r].classList.add('done');};
+  if(R.type==='num'){
+    const inp=document.getElementById('numIn');
+    const check=()=>{const v=parseFloat(inp.value);if(isNaN(v)){fb.className='fb no';fb.textContent='Type a number first.';return;}
+      if(Math.abs(v-R.ans)<=Math.abs(R.ans)*0.01+1e-9) win(); else {fb.className='fb no';fb.textContent='Not yet. Check the small idea and try again.';}};
+    document.getElementById('chk').onclick=check;
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+    if(S.solved[k]){inp.value=R.ans;fb.className='fb ok';fb.textContent='Solved ✓';}
+  } else {
+    m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.oi===0){b.classList.add('right');m.querySelectorAll('.opt').forEach(x=>x.disabled=true);win();}
+      else {b.classList.add('wrong');fb.className='fb no';fb.textContent='Not this one. Read the small idea and try again.';}
+    });
+    if(S.solved[k]){m.querySelector('.opt[data-oi="0"]').classList.add('right');fb.className='fb ok';fb.textContent='Solved ✓';}
+  }
+  document.getElementById('prev').onclick=()=>{if(cur.r>0)cur.r--;else if(cur.l>0){cur.l--;cur.r=LADDERS[cur.l].rungs.length-1;}render();};
+  document.getElementById('next').onclick=()=>{if(cur.r<L.rungs.length-1)cur.r++;else if(cur.l<LADDERS.length-1){cur.l++;cur.r=0;}render();};
+}
+function render(){renderSide();renderMain();window.scrollTo({top:0,behavior:'smooth'});}
+
+/* theme */
+const tb=document.getElementById('themeBtn');
+function syncTheme(){const d=document.documentElement.getAttribute('data-theme')==='dark';tb.textContent=d?'☀ Light':'☾ Dark';}
+tb.onclick=()=>{const d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',d);try{localStorage.setItem(THEME_KEY,d);}catch(e){}syncTheme();};
+syncTheme();
+/* reset: tap twice to confirm (no browser pop-ups) */
+const rb=document.getElementById('resetBtn'); let armed=false, rbT;
+function disarm(){armed=false;rb.textContent='↺ Reset progress';rb.classList.remove('warn');}
+rb.onclick=()=>{
+  if(!armed){armed=true;rb.textContent='Tap again to clear all';rb.classList.add('warn');rbT=setTimeout(disarm,3000);return;}
+  clearTimeout(rbT); disarm();
+  S={solved:{}}; try{localStorage.removeItem(KEY);}catch(e){}
+  Object.keys(order).forEach(k=>delete order[k]);
+  cur={l:0,r:0}; render();
+};
+cur.r=firstOpen(0);
+render();
+</script>
+</body>
+</html>
