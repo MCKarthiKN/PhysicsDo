@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dielectric Capacitor Ladders — PADIPUCAST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}, svg:{fontCache:'global'} };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+:root{
+  --paper:#f6f1e7; --paper2:#fbf8f0; --card:#fffdf8;
+  --ink:#23201a; --soft:#635d50; --line:#ddd2ba;
+  --blue:#2a4a8f; --blue-soft:#e6ebf5;
+  --ochre:#bf6a1a; --ochre-soft:#f6e7d2;
+  --green:#3d7a4d; --teal:#1f6b63;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,241,231,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:920px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{font-family:"Space Grotesk";font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:var(--blue)}
+.brand b{color:var(--ochre)}
+.btn{font-family:"Space Mono";font-size:12px;letter-spacing:.03em;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 13px;border-radius:2px;transition:.15s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+header.hero{padding:52px 0 26px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:"Space Mono";font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ochre);margin:0 0 14px}
+h1.title{font-family:"Space Grotesk";font-weight:700;font-size:clamp(29px,5.6vw,50px);line-height:1.03;margin:0 0 16px;letter-spacing:-.01em}
+.lede{font-size:16px;color:var(--soft);max-width:660px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-family:"Space Mono";font-size:11.5px;color:var(--soft)}
+.rungmini{display:inline-flex;gap:3px;margin-right:6px;vertical-align:middle}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.pip.on{background:var(--blue)} .pip.top{background:var(--ochre)}
+section.topic{padding:46px 0 8px;border-bottom:1px solid var(--line)}
+.tnum{font-family:"Space Mono";font-size:13px;color:var(--ochre);letter-spacing:.1em}
+.thead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+h2.tname{font-family:"Space Grotesk";font-weight:700;font-size:clamp(20px,3.2vw,28px);margin:0;letter-spacing:-.01em}
+.tref{font-family:"Space Mono";font-size:11px;color:var(--soft);border:1px solid var(--line);border-radius:2px;padding:2px 8px}
+.tsub{color:var(--soft);font-size:14.5px;margin:8px 0 0;max-width:680px}
+.figure{margin:22px 0 8px;background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:14px 14px 8px;text-align:center}
+.figure svg{max-width:100%;height:auto}
+.figcap{font-family:"Space Mono";font-size:11px;color:var(--soft);margin:2px 0 6px;letter-spacing:.02em}
+.callout{margin:14px 0 2px;background:var(--blue-soft);border-left:4px solid var(--teal);border-radius:5px;padding:12px 15px;font-size:14px}
+.callout b{color:var(--teal)}
+.ladder{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;padding:15px 17px;position:relative}
+.card.orig{border-left-color:var(--ochre);background:#fffaf1}
+.crow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.tag{font-family:"Space Mono";font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--blue)}
+.card.orig .tag{color:var(--ochre)}
+.level{font-family:"Space Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.rung{display:inline-flex;gap:4px;margin-left:auto}
+.rung .pip{width:9px;height:9px}
+.qtext{font-size:15.5px;margin:0}
+.qtext .k{background:var(--blue-soft);padding:0 4px;border-radius:3px}
+details.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:2px}
+details.sol summary{list-style:none;cursor:pointer;font-family:"Space Mono";font-size:12px;letter-spacing:.05em;color:var(--ochre);padding:9px 0 4px;user-select:none;display:flex;align-items:center;gap:7px}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary .chev{transition:.2s;display:inline-block}
+details.sol[open] summary .chev{transform:rotate(90deg)}
+.solbody{font-size:14.5px;color:#312d24;padding:4px 2px 6px}
+.solbody p{margin:.5em 0}
+.ans{display:inline-block;margin-top:8px;background:var(--ochre-soft);border:1px solid #e5c393;border-radius:4px;padding:6px 12px;font-weight:600;font-size:14.5px}
+.ans .opt{color:var(--green);font-family:"Space Mono";font-weight:700}
+footer{padding:34px 0 0;color:var(--soft);font-size:13px;font-family:"Space Mono"}
+@media print{.topbar,.btn{display:none}details.sol{border-top:1px solid #ccc}body{background:#fff}.card,.figure{break-inside:avoid}}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <span class="brand">PADIPU<b>CAST</b> · Physics Ladders</span>
+  <button class="btn" id="toggleAll" onclick="toggleAll()">Reveal all solutions</button>
+</div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">JEE Advanced 2023 · Capacitors &amp; Dielectrics</p>
+  <h1 class="title">Three hard problems,<br>disassembled into rungs.</h1>
+  <p class="lede">Two liquid-dielectric capacitors and one RC transient — each JEE Advanced 2023 question rebuilt bottom-up. One sub-skill per rung; the exam question sits at the top of each ladder.</p>
+  <div class="legend">
+    <span><span class="rungmini"><i class="pip on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>L1 Easy</span>
+    <span><span class="rungmini"><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>L2 Warm-up</span>
+    <span><span class="rungmini"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i></span>L3 Core</span>
+    <span><span class="rungmini"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i></span>L4 Challenge</span>
+    <span><span class="rungmini"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip top"></i></span>L5 Original</span>
+  </div>
+</header>
+
+<!-- ============ TOPIC 1 : DRAINING DIELECTRIC ============ -->
+<section class="topic">
+  <div class="thead">
+    <span class="tnum">01</span>
+    <h2 class="tname">The draining liquid dielectric</h2>
+    <span class="tref">JEE Adv 2023</span>
+  </div>
+  <p class="tsub">Plates are <b>horizontal</b>, so the field is vertical and the liquid&ndash;air boundary is <b>perpendicular</b> to it &rarr; <b>series</b> stacking. Torricelli sets the levels; capacitance follows.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Two-chamber container with horizontal plates, partition with a bottom hole, liquid draining left to right">
+      <defs>
+        <marker id="a1" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#23201a"/></marker>
+        <marker id="a1b" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#2a4a8f"/></marker>
+      </defs>
+      <!-- liquid fills -->
+      <rect x="100" y="125" width="100" height="125" fill="#cdd9f0"/>
+      <rect x="200" y="175" width="100" height="75" fill="#cdd9f0"/>
+      <!-- chamber walls -->
+      <rect x="100" y="50" width="200" height="200" fill="none" stroke="#8a8172" stroke-width="1.6"/>
+      <line x1="200" y1="50" x2="200" y2="242" stroke="#8a8172" stroke-width="1.6"/>
+      <!-- hole in partition -->
+      <rect x="196" y="240" width="8" height="8" fill="#f6f1e7" stroke="#8a8172" stroke-width="1"/>
+      <line x1="188" y1="244" x2="212" y2="244" stroke="#2a4a8f" stroke-width="1.6" marker-end="url(#a1b)"/>
+      <!-- plates M1 M2 (extend beyond) -->
+      <line x1="55" y1="50" x2="345" y2="50" stroke="#23201a" stroke-width="4"/>
+      <line x1="55" y1="250" x2="345" y2="250" stroke="#23201a" stroke-width="4"/>
+      <text x="58" y="43" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#23201a">M&#8321;</text>
+      <text x="58" y="270" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#23201a">M&#8322;</text>
+      <!-- separation 2m -->
+      <line x1="72" y1="50" x2="72" y2="250" stroke="#23201a" stroke-width="1.1" marker-start="url(#a1)" marker-end="url(#a1)"/>
+      <text x="76" y="154" font-family="Space Mono" font-size="12" fill="#23201a">2 m</text>
+      <!-- labels -->
+      <text x="120" y="100" font-family="Space Mono" font-size="12" fill="#635d50">&#949;&#7523;=1</text>
+      <text x="228" y="120" font-family="Space Mono" font-size="12" fill="#635d50">&#949;&#7523;=1</text>
+      <text x="118" y="200" font-family="Space Mono" font-size="12.5" fill="#2a4a8f">&#949;&#7523;=15</text>
+      <text x="222" y="220" font-family="Space Mono" font-size="12.5" fill="#2a4a8f">&#949;&#7523;=15</text>
+      <text x="118" y="140" font-family="Space Mono" font-size="10.5" fill="#23201a">h&#8343; =1.25</text>
+      <text x="222" y="190" font-family="Space Mono" font-size="10.5" fill="#23201a">h&#8323; =0.75</text>
+      <!-- widths -->
+      <line x1="100" y1="264" x2="200" y2="264" stroke="#635d50" stroke-width="1" marker-start="url(#a1)" marker-end="url(#a1)"/>
+      <text x="132" y="278" font-family="Space Mono" font-size="11" fill="#635d50">1 m</text>
+      <line x1="200" y1="264" x2="300" y2="264" stroke="#635d50" stroke-width="1" marker-start="url(#a1)" marker-end="url(#a1)"/>
+      <text x="232" y="278" font-family="Space Mono" font-size="11" fill="#635d50">1 m</text>
+    </svg>
+    <div class="figcap">Fig 1 · Snapshot at \(t=500\,\text{s}\): liquid (\(\varepsilon_r=15\)) has partly drained left&rarr;right through the bottom hole.</div>
+  </div>
+
+  <div class="ladder">
+    <div class="card">
+      <div class="crow"><span class="tag">L1</span><span class="level">Easy</span><span class="rung"><i class="pip on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">A parallel-plate capacitor has plate area \(A=1\,\text{m}^2\), separation \(d=2\,\text{m}\), and the gap is completely filled with a dielectric \(\varepsilon_r=15\). Find its capacitance.</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>\[C=\frac{\varepsilon_0\varepsilon_r A}{d}=\frac{\varepsilon_0(15)(1)}{2}=7.5\,\varepsilon_0\]</p>
+          <span class="ans">\(C=7.5\,\varepsilon_0\) (the \(t=0\) left chamber)</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L2</span><span class="level">Warm-up</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">Two chambers share the same top and bottom plates (so they are in <span class="k">parallel</span>). The left gap (\(A=1,\,d=2\)) is full of \(\varepsilon_r=15\); the right (\(A=1,\,d=2\)) is air. Find the total capacitance.</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>\(C_L=7.5\varepsilon_0\), \(C_R=\dfrac{\varepsilon_0(1)(1)}{2}=0.5\varepsilon_0\). In parallel:</p>
+          <p>\[C_0=7.5\varepsilon_0+0.5\varepsilon_0=8\varepsilon_0\]</p>
+          <span class="ans">\(C(t{=}0)=8\varepsilon_0\)</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L3</span><span class="level">Core</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">One chamber (\(A=1\), total gap \(2\,\text{m}\), plates horizontal) is <span class="k">partly</span> filled: liquid \(\varepsilon_r=15\) up to \(1.25\,\text{m}\), air (\(\varepsilon_r=1\)) for the top \(0.75\,\text{m}\). Find the chamber's capacitance.</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>Field is vertical; the boundary is horizontal &rarr; the two slabs stack in <b>series</b>:</p>
+          <p>\[\frac1C=\frac{d_1}{\varepsilon_0\varepsilon_1 A}+\frac{d_2}{\varepsilon_0\varepsilon_2 A}\Rightarrow \frac{1}{C/\varepsilon_0}=\frac{1.25}{15}+\frac{0.75}{1}=\tfrac{5}{6}\]</p>
+          <span class="ans">\(C=1.2\,\varepsilon_0\)</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L4</span><span class="level">Challenge</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i></span></div>
+      <p class="qtext">Liquid drains left&rarr;right through a bottom hole of area \(a=\sqrt{10}\,\text{cm}^2\) (\(g=10\)). With \(h_L+h_R=2\) and efflux \(v=\sqrt{2g(h_L-h_R)}\), find the two heights at \(t=500\,\text{s}\).</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>Let \(x=h_L-h_R\). Each base is \(1\,\text{m}^2\), so \(\tfrac12\dfrac{dx}{dt}=-a\sqrt{2g}\,\sqrt{x}\), giving \(\sqrt{x}=\sqrt2-a\sqrt{2g}\,t\).</p>
+          <p>\(a\sqrt{2g}=\sqrt{10}\times10^{-4}\cdot\sqrt{20}=\sqrt2\times10^{-3}\), so \(\sqrt{x}=\sqrt2\,(1-10^{-3}t)\).</p>
+          <p>At \(t=500\): \(\sqrt{x}=\sqrt2(0.5)\Rightarrow x=0.5\).</p>
+          <span class="ans">\(h_L=1.25\,\text{m},\quad h_R=0.75\,\text{m}\)</span></div></details>
+    </div>
+
+    <div class="card orig">
+      <div class="crow"><span class="tag">L5</span><span class="level">Original · JEE Adv 2023</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip top"></i></span></div>
+      <p class="qtext">The difference in capacitance between \(t=0\) and \(t=500\,\text{s}\) is \((8-n)\varepsilon_0\). Find \(n\). (Left chamber initially full of \(\varepsilon_r=15\); hole opened at \(t=0\); \(g=10\).)</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>From L4, at \(t=500\): \(h_L=1.25,\;h_R=0.75\). Each chamber is now a series stack:</p>
+          <p>\[C_L=\frac{\varepsilon_0}{\tfrac{1.25}{15}+\tfrac{0.75}{1}}=1.2\varepsilon_0,\qquad C_R=\frac{\varepsilon_0}{\tfrac{0.75}{15}+\tfrac{1.25}{1}}=\frac{10}{13}\varepsilon_0\]</p>
+          <p>\[C(500)=1.2\varepsilon_0+\tfrac{10}{13}\varepsilon_0=\tfrac{128}{65}\varepsilon_0\approx1.97\varepsilon_0\]</p>
+          <p>\[\Delta C=C(0)-C(500)=(8-1.97)\varepsilon_0\Rightarrow (8-n)=6.03\]</p>
+          <span class="ans">Answer &nbsp; <span class="opt">n &asymp; 2</span></span></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 2 : RC TRANSIENT ============ -->
+<section class="topic">
+  <div class="thead">
+    <span class="tnum">02</span>
+    <h2 class="tname">RC transient with a hidden Thevenin network</h2>
+    <span class="tref">JEE Adv 2023</span>
+  </div>
+  <p class="tsub">Skill chain: capacitor blocks steady DC &rarr; node analysis fixes \(R\) and \(I_1\) &rarr; Thevenin resistance sets \(\tau\) &rarr; charging current \(I_0e^{-t/\tau}\) &rarr; final charge \(CV\).</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 440 316" role="img" aria-label="Circuit with three parallel battery-resistor branches and a capacitor branch with a key">
+      <defs>
+        <marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#23201a"/></marker>
+      </defs>
+      <g stroke="#23201a" stroke-width="1.8" fill="none">
+        <!-- rails -->
+        <line x1="55" y1="68" x2="55" y2="292"/>
+        <line x1="402" y1="68" x2="402" y2="292"/>
+        <!-- row wires -->
+        <line x1="55" y1="80" x2="107" y2="80"/><line x1="132" y1="80" x2="276" y2="80"/><line x1="344" y1="80" x2="402" y2="80"/>
+        <line x1="55" y1="140" x2="107" y2="140"/><line x1="132" y1="140" x2="276" y2="140"/><line x1="344" y1="140" x2="402" y2="140"/>
+        <line x1="55" y1="200" x2="276" y2="200"/><line x1="344" y1="200" x2="402" y2="200"/>
+        <line x1="55" y1="270" x2="80" y2="270"/><line x1="112" y1="270" x2="216" y2="270"/><line x1="234" y1="270" x2="300" y2="270"/><line x1="368" y1="270" x2="402" y2="270"/>
+        <!-- resistors -->
+        <path d="M 276.0,80.0 L 284.0,80.0 L 288.3,74.0 L 297.0,86.0 L 305.7,74.0 L 314.3,86.0 L 323.0,74.0 L 331.7,86.0 L 336.0,80.0 L 344.0,80.0"/>
+        <path d="M 276.0,140.0 L 284.0,140.0 L 288.3,134.0 L 297.0,146.0 L 305.7,134.0 L 314.3,146.0 L 323.0,134.0 L 331.7,146.0 L 336.0,140.0 L 344.0,140.0"/>
+        <path d="M 276.0,200.0 L 284.0,200.0 L 288.3,194.0 L 297.0,206.0 L 305.7,194.0 L 314.3,206.0 L 323.0,194.0 L 331.7,206.0 L 336.0,200.0 L 344.0,200.0"/>
+        <path d="M 300.0,270.0 L 308.0,270.0 L 312.3,264.0 L 321.0,276.0 L 329.7,264.0 L 338.3,276.0 L 347.0,264.0 L 355.7,276.0 L 360.0,270.0 L 368.0,270.0"/>
+      </g>
+      <!-- batteries: long + short plate -->
+      <g stroke="#23201a">
+        <line x1="115" y1="70" x2="115" y2="90" stroke-width="1.8"/><line x1="124" y1="75" x2="124" y2="85" stroke-width="4"/>
+        <line x1="107" y1="80" x2="115" y2="80" stroke-width="1.8"/><line x1="124" y1="80" x2="132" y2="80" stroke-width="1.8"/>
+        <line x1="115" y1="130" x2="115" y2="150" stroke-width="1.8"/><line x1="124" y1="135" x2="124" y2="145" stroke-width="4"/>
+        <line x1="107" y1="140" x2="115" y2="140" stroke-width="1.8"/><line x1="124" y1="140" x2="132" y2="140" stroke-width="1.8"/>
+      </g>
+      <!-- capacitor plates -->
+      <g stroke="#2a4a8f" stroke-width="3"><line x1="222" y1="260" x2="222" y2="280"/><line x1="230" y1="260" x2="230" y2="280"/></g>
+      <!-- key K (open) -->
+      <circle cx="80" cy="270" r="3" fill="#23201a"/><circle cx="112" cy="270" r="3" fill="#23201a"/>
+      <line x1="80" y1="270" x2="106" y2="258" stroke="#23201a" stroke-width="1.8"/>
+      <text x="66" y="256" font-family="Space Mono" font-size="12" fill="#23201a">K</text>
+      <!-- I1 arrow -->
+      <line x1="205" y1="200" x2="170" y2="200" stroke="#23201a" stroke-width="1.8" marker-end="url(#a2)"/>
+      <text x="176" y="192" font-family="Space Mono" font-size="12" fill="#23201a">I&#8321;</text>
+      <!-- labels -->
+      <text x="103" y="63" font-family="Space Mono" font-size="12" fill="#23201a">15 V</text>
+      <text x="303" y="66" font-family="Space Mono" font-size="12" fill="#23201a">R</text>
+      <text x="106" y="123" font-family="Space Mono" font-size="12" fill="#23201a">5 V</text>
+      <text x="300" y="126" font-family="Space Mono" font-size="12" fill="#23201a">1 &#937;</text>
+      <text x="300" y="228" font-family="Space Mono" font-size="12" fill="#23201a">3 &#937;</text>
+      <text x="196" y="256" font-family="Space Mono" font-size="12" fill="#2a4a8f">C=2&#956;F</text>
+      <text x="322" y="296" font-family="Space Mono" font-size="12" fill="#23201a">3 &#937;</text>
+    </svg>
+    <div class="figcap">Fig 2 · Three parallel branches across nodes P&ndash;Q; the capacitor branch (K, C, 3&#937;) is the only transient path.</div>
+  </div>
+
+  <div class="ladder">
+    <div class="card">
+      <div class="crow"><span class="tag">L1</span><span class="level">Easy</span><span class="rung"><i class="pip on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">In steady-state DC, how much current flows through a capacitor, and what does a fully-charged capacitor act like?</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>No current flows once charged — it behaves as an <b>open circuit</b>. Its final charge is \(Q=CV\), where \(V\) is the steady voltage across it.</p>
+          <span class="ans">Zero current; acts as an open branch</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L2</span><span class="level">Warm-up</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">With K open, three parallel branches join nodes P&ndash;Q: (15 V + R), (5 V + 1&#937;), and (3&#937;). Given \(1\,\text{A}\) flows through the 1&#937;, use KCL/KVL to find \(R\) and the current \(I_1\) through the 3&#937;.</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>Take \(V_P-V_Q\). The 1&#937; branch carrying 1 A fixes \(V_P-V_Q=-6\,\text{V}\) (i.e. Q is 6 V higher). Then through the 3&#937;: \(I_1=6/3=2\,\text{A}\).</p>
+          <p>KCL (currents leaving P sum to 0): \(i_R-1-2=0\Rightarrow i_R=3\,\text{A}\). For the 15 V branch \(i_R R-15=-6\Rightarrow 3R=9\).</p>
+          <span class="ans">\(R=3\,\Omega\) &nbsp;(&#10003; A) &nbsp;&nbsp; \(I_1=2\,\text{A}\) &nbsp;(&#10003; B)</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L3</span><span class="level">Core</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">The capacitor charges through its own 3&#937; plus the network resistance seen at P&ndash;Q (batteries shorted): \(R\parallel1\parallel3\) with \(R=3\). Find the Thevenin resistance and the time constant \(\tau\).</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>\[R_{\text{net}}=\left(\tfrac13+\tfrac11+\tfrac13\right)^{-1}=0.6\,\Omega,\quad R_{\text{eq}}=0.6+3=3.6\,\Omega\]</p>
+          <p>\[\tau=R_{\text{eq}}C=3.6\times2\times10^{-6}=7.2\,\mu\text{s}\]</p>
+          <span class="ans">\(R_{\text{eq}}=3.6\,\Omega,\ \ \tau=7.2\,\mu\text{s}\)</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L4</span><span class="level">Challenge</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i></span></div>
+      <p class="qtext">The open-circuit voltage across the capacitor branch is \(6\,\text{V}\). Find the capacitor current just after K closes, and at \(t=t_0+7.2\,\mu\text{s}\). (\(e^{-1}=0.36\))</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>\[I_0=\frac{6}{3.6}=\frac{5}{3}\,\text{A},\qquad I(t)=I_0e^{-(t-t_0)/\tau}\]</p>
+          <p>At \(t-t_0=\tau\): \(I=\tfrac53(0.36)=0.6\,\text{A}\).</p>
+          <span class="ans">\(I(\tau)=0.6\,\text{A}\) &nbsp;(&#10003; C)</span></div></details>
+    </div>
+
+    <div class="card orig">
+      <div class="crow"><span class="tag">L5</span><span class="level">Original · JEE Adv 2023</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip top"></i></span></div>
+      <p class="qtext">Which statements are correct? (A) \(R=3\,\Omega\); (B) for \(t&lt;t_0\), \(I_1=2\,\text{A}\); (C) at \(t=t_0+7.2\,\mu\text{s}\) the capacitor current is \(0.6\,\text{A}\); (D) as \(t\to\infty\), the charge is \(12\,\mu\text{C}\).</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>L2 &rarr; A and B hold. L3&ndash;L4 &rarr; C holds. For D, at steady state no current flows in the branch's 3&#937;, so \(V_C=6\,\text{V}\) and</p>
+          <p>\[Q_\infty=CV=2\,\mu\text{F}\times6\,\text{V}=12\,\mu\text{C}\]</p>
+          <span class="ans">Answer &nbsp; <span class="opt">(A), (B), (C), (D) — all correct</span></span></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 3 : FILLING CONTAINER ============ -->
+<section class="topic">
+  <div class="thead">
+    <span class="tnum">03</span>
+    <h2 class="tname">The filling container</h2>
+    <span class="tref">JEE Adv 2023</span>
+  </div>
+  <p class="tsub">Same physical picture, opposite wiring. Here the plates are <b>vertical</b>, so the field is horizontal and the liquid&ndash;air boundary runs <b>along</b> it &rarr; <b>parallel</b> (area split), not series.</p>
+
+  <div class="callout">
+    <b>Contrast with Topic 01.</b> Boundary <b>&perp;</b> field &rarr; slabs add in <b>series</b> (draining case). Boundary <b>&parallel;</b> field &rarr; regions add in <b>parallel</b> (this case). Read the plate orientation before you combine.
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 420 288" role="img" aria-label="3D container capacitor with vertical plates and liquid filling the bottom, plus a cross-section showing parallel split">
+      <defs>
+        <marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#23201a"/></marker>
+        <marker id="a3f" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#bf6a1a"/></marker>
+      </defs>
+      <!-- 3D box -->
+      <!-- top face -->
+      <polygon points="120,60 200,60 236,36 156,36" fill="#e9e3d4" stroke="#23201a" stroke-width="1.4"/>
+      <!-- right face -->
+      <polygon points="200,60 236,36 236,196 200,220" fill="#dcd5c4" stroke="#23201a" stroke-width="1.4"/>
+      <!-- front face (plate) -->
+      <rect x="120" y="60" width="80" height="160" fill="#b9b3a4" stroke="#23201a" stroke-width="1.4"/>
+      <!-- liquid bottom 10cm (1/5 of height) front + right sliver -->
+      <rect x="120" y="188" width="80" height="32" fill="#bcd0ee"/>
+      <polygon points="200,188 236,164 236,196 200,220" fill="#a9c2e6"/>
+      <!-- terminals -->
+      <line x1="78" y1="140" x2="120" y2="140" stroke="#23201a" stroke-width="1.6"/><circle cx="74" cy="140" r="3.5" fill="none" stroke="#23201a" stroke-width="1.6"/>
+      <line x1="236" y1="116" x2="286" y2="116" stroke="#23201a" stroke-width="1.6"/><circle cx="290" cy="116" r="3.5" fill="none" stroke="#23201a" stroke-width="1.6"/>
+      <!-- dims -->
+      <line x1="250" y1="36" x2="250" y2="196" stroke="#23201a" stroke-width="1" marker-start="url(#a3)" marker-end="url(#a3)"/>
+      <text x="254" y="120" font-family="Space Mono" font-size="11" fill="#23201a">50 cm</text>
+      <text x="126" y="248" font-family="Space Mono" font-size="11" fill="#23201a">50 cm (width)</text>
+      <text x="204" y="238" font-family="Space Mono" font-size="10.5" fill="#635d50">5 cm gap</text>
+      <text x="126" y="210" font-family="Space Mono" font-size="10" fill="#2a4a8f">liquid 10 cm</text>
+      <!-- cross-section inset : parallel split -->
+      <g transform="translate(330,44)">
+        <text x="-6" y="-12" font-family="Space Mono" font-size="10.5" fill="#635d50">cross-section</text>
+        <rect x="0" y="0" width="30" height="150" fill="#fbf8f0" stroke="#23201a" stroke-width="1.4"/>
+        <rect x="0" y="120" width="30" height="30" fill="#bcd0ee"/>
+        <!-- plates -->
+        <line x1="0" y1="0" x2="0" y2="150" stroke="#23201a" stroke-width="3"/>
+        <line x1="30" y1="0" x2="30" y2="150" stroke="#23201a" stroke-width="3"/>
+        <!-- field lines horizontal -->
+        <g stroke="#bf6a1a" stroke-width="1.4">
+          <line x1="2" y1="30" x2="28" y2="30" marker-end="url(#a3f)"/>
+          <line x1="2" y1="75" x2="28" y2="75" marker-end="url(#a3f)"/>
+          <line x1="2" y1="132" x2="28" y2="132" marker-end="url(#a3f)"/>
+        </g>
+        <text x="38" y="60" font-family="Space Mono" font-size="9.5" fill="#635d50">air (&#949;=1)</text>
+        <text x="38" y="138" font-family="Space Mono" font-size="9.5" fill="#2a4a8f">liq (&#949;=3)</text>
+        <text x="-6" y="168" font-family="Space Mono" font-size="9" fill="#1f6b63">boundary &#8741; field</text>
+      </g>
+    </svg>
+    <div class="figcap">Fig 3 · Vertical plates (5 cm apart). Liquid fills the bottom 10 cm; the two regions sit in <b>parallel</b>.</div>
+  </div>
+
+  <div class="ladder">
+    <div class="card">
+      <div class="crow"><span class="tag">L1</span><span class="level">Easy</span><span class="rung"><i class="pip on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">Two conducting plates, each \(50\times50\,\text{cm}\), are \(5\,\text{cm}\) apart with vacuum between. Find the capacitance. (\(\varepsilon_0=9\times10^{-12}\))</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>\(A=0.25\,\text{m}^2\), \(d=0.05\,\text{m}\):</p>
+          <p>\[C=\frac{\varepsilon_0 A}{d}=\frac{(9\times10^{-12})(0.25)}{0.05}=45\,\text{pF}\]</p>
+          <span class="ans">\(C=45\,\text{pF}\)</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L2</span><span class="level">Warm-up</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">Now fill that whole gap with a dielectric \(\varepsilon_r=3\). Find the capacitance. (Watch — this is the tempting wrong answer to the full problem.)</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>\[C=\varepsilon_r\cdot 45\,\text{pF}=135\,\text{pF}\]</p>
+          <p>This is only true if the liquid fills the <b>entire</b> gap — it is the distractor (D). The real container is only partly filled.</p>
+          <span class="ans">\(C=135\,\text{pF}\) (full-fill; a trap)</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L3</span><span class="level">Core</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i></span></div>
+      <p class="qtext">The liquid (\(\varepsilon_r=3\)) fills the bottom \(10\,\text{cm}\) of height; air fills the top \(40\,\text{cm}\). Plates are vertical (gap \(5\,\text{cm}\)). Find the capacitance.</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>Boundary is parallel to the horizontal field &rarr; split by area, add in <b>parallel</b>. Widths both \(0.5\,\text{m}\), \(d=0.05\):</p>
+          <p>\[C_{\text{liq}}=\frac{\varepsilon_0(3)(0.5\times0.10)}{0.05}=27\,\text{pF},\quad C_{\text{air}}=\frac{\varepsilon_0(1)(0.5\times0.40)}{0.05}=36\,\text{pF}\]</p>
+          <p>\[C=27+36=63\,\text{pF}\]</p>
+          <span class="ans">\(C=63\,\text{pF}\)</span></div></details>
+    </div>
+
+    <div class="card">
+      <div class="crow"><span class="tag">L4</span><span class="level">Challenge</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i></span></div>
+      <p class="qtext">The container base is \(50\times5\,\text{cm}\) and it fills at \(250\,\text{cm}^3/\text{s}\). Find the liquid height after \(10\,\text{s}\).</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>Volume in \(10\,\text{s}=2500\,\text{cm}^3\). Base area \(=50\times5=250\,\text{cm}^2\).</p>
+          <p>\[h=\frac{2500}{250}=10\,\text{cm}\]</p>
+          <span class="ans">Liquid height \(=10\,\text{cm}\)</span></div></details>
+    </div>
+
+    <div class="card orig">
+      <div class="crow"><span class="tag">L5</span><span class="level">Original · JEE Adv 2023</span><span class="rung"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip top"></i></span></div>
+      <p class="qtext">Base \(50\times5\,\text{cm}\), height \(50\,\text{cm}\); two \(50\times50\,\text{cm}\) conducting walls. Filled with \(\varepsilon_r=3\) liquid at \(250\,\text{cm}^3/\text{s}\). Capacitance after \(10\,\text{s}\)? (A) 27 (B) 63 (C) 81 (D) 135 pF.</p>
+      <details class="sol"><summary><span class="chev">&#9656;</span> Solution</summary>
+        <div class="solbody"><p>Height after 10 s \(=10\,\text{cm}\) (L4). Parallel split (L3):</p>
+          <p>\[C=\underbrace{27\,\text{pF}}_{\text{liquid, }\varepsilon_r=3}+\underbrace{36\,\text{pF}}_{\text{air}}=63\,\text{pF}\]</p>
+          <span class="ans">Answer <span class="opt">(B)</span> &nbsp; \(63\,\text{pF}\)</span></div></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  PADIPUCAST · Allen Career Institute, Madurai (6251) · JEE Advanced 2023 — capacitor &amp; dielectric variation ladders.
+  Pair Topics 01 &amp; 03 to drill the series-vs-parallel decision. Use &ldquo;Reveal all&rdquo; then print for a worked key.
+</footer>
+
+</div>
+
+<script>
+let allOpen=false;
+function toggleAll(){
+  allOpen=!allOpen;
+  document.querySelectorAll('details.sol').forEach(d=>d.open=allOpen);
+  document.getElementById('toggleAll').textContent=allOpen?'Hide all solutions':'Reveal all solutions';
+}
+</script>
+</body>
+</html>
