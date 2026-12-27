@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PADIPUCAST &#183; Gravitation Part D &#183; Escape Velocity &amp; Kepler Ladders</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk_bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--border:#e8e6e0;--border2:#d4d1c8;
+  --text:#1a1916;--text2:#6b6760;--text3:#a09d97;--accent:#1a1916;
+  --tag-bg:#f0ede8;--correct-bg:#f0faf5;--correct:#1a7a4a;--correct-border:#b3e0c6;
+  --wrong-bg:#fff5f5;--wrong:#c0392b;--wrong-border:#f5c6c2;
+  --yt:#ff2d2d;--pill-active-bg:#1a1916;--pill-active-text:#f7f6f3;
+}
+html,body{width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;}
+#shell{max-width:760px;margin:0 auto;padding:0 24px 80px;}
+#topnav{display:flex;align-items:center;justify-content:space-between;padding:28px 0 32px;}
+.brand{font-family:'LemonMilk',sans-serif;font-size:11px;letter-spacing:0.18em;color:var(--text);text-transform:uppercase;}
+.brand span{color:var(--text3);}
+#back-btn{display:none;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.12em;color:var(--text2);text-transform:uppercase;padding:6px 0;transition:color 0.15s;}
+#back-btn:hover{color:var(--text);}
+#back-btn svg{transition:transform 0.15s;}
+#back-btn:hover svg{transform:translateX(-2px);}
+.screen{display:none;}
+.screen.active{display:block;}
+#home-heading{margin-bottom:8px;}
+#home-heading h1{font-family:'LemonMilk',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.04em;line-height:1.3;}
+#home-sub{font-size:14px;color:var(--text2);margin-bottom:20px;}
+.home-actions{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap;}
+.progress-summary{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);}
+.progress-summary span{color:var(--correct);font-weight:700;}
+#clear-all-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--wrong-border);border-radius:8px;padding:8px 16px;cursor:pointer;color:var(--wrong);transition:all 0.15s;display:flex;align-items:center;gap:6px;}
+#clear-all-btn:hover{background:var(--wrong-bg);border-color:var(--wrong);}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.topic-grid{grid-template-columns:1fr;}}
+.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;cursor:pointer;transition:border-color 0.18s,box-shadow 0.18s,transform 0.18s;text-align:left;position:relative;overflow:hidden;}
+.topic-card:hover{border-color:var(--border2);box-shadow:0 4px 20px rgba(0,0,0,0.07);transform:translateY(-2px);}
+.topic-card:active{transform:translateY(0);}
+.tc-num{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.15em;color:var(--text3);margin-bottom:8px;text-transform:uppercase;}
+.tc-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:10px;padding-right:20px;}
+.tc-bar{display:flex;align-items:center;gap:8px;}
+.tc-dots{display:flex;gap:3px;}
+.tc-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);}
+.tc-dot.done{background:var(--correct);}
+.tc-dot.wrong{background:var(--wrong);}
+.tc-count{font-size:12px;color:var(--text3);}
+.tc-arrow{position:absolute;right:18px;top:22px;color:var(--text3);transition:transform 0.18s,color 0.18s;}
+.topic-card:hover .tc-arrow{transform:translateX(3px);color:var(--text);}
+.topic-card.all-done{border-color:var(--correct-border);}
+.topic-card.all-done .tc-arrow{color:var(--correct);}
+#qscreen-header{margin-bottom:28px;}
+.qs-topic{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.18em;color:var(--text3);text-transform:uppercase;margin-bottom:10px;}
+.qs-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;}
+.q-selector{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;}
+.q-pill{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.05em;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+.q-pill:hover{border-color:var(--border2);color:var(--text);}
+.q-pill.active{background:var(--pill-active-bg);color:var(--pill-active-text);border-color:var(--pill-active-bg);}
+.q-pill.answered-c{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.q-pill.answered-w{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+#q-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;position:relative;}
+.q-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:14px;}
+.q-label .orig{color:#b45309;}
+.q-text{font-size:15.5px;line-height:1.75;color:var(--text);margin-bottom:16px;font-weight:400;}
+.q-text sup{font-size:0.75em;}
+.q-text sub{font-size:0.75em;}
+.q-diagram{margin-bottom:20px;display:flex;justify-content:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.q-diagram svg{max-width:100%;height:auto;}
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--text2);transition:all 0.15s;text-align:left;}
+.opt sup{font-size:0.75em;}.opt sub{font-size:0.75em;}
+.opt:hover:not(.locked){border-color:var(--border2);color:var(--text);background:var(--surface);}
+.opt-letter{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.05em;color:var(--text3);flex-shrink:0;transition:all 0.15s;background:var(--surface);}
+.opt:hover:not(.locked) .opt-letter{border-color:var(--text);color:var(--text);}
+.opt.is-correct{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-correct .opt-letter{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-wrong{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.is-wrong .opt-letter{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.reveal-correct{opacity:0.5;}
+.opt.locked{cursor:default;pointer-events:none;}
+#sol-wrap{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.4s ease,opacity 0.35s ease;}
+#sol-wrap.open{max-height:2400px;opacity:1;}
+#sol-box{border-left:2px solid var(--text3);padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.75;color:var(--text2);}
+#sol-box strong{color:var(--text);font-weight:600;}
+#sol-box sup{font-size:0.75em;}#sol-box sub{font-size:0.75em;}
+.act-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+#show-ans-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 16px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+#show-ans-btn:hover{border-color:var(--border2);color:var(--text);}
+.nav-btns{display:flex;gap:8px;}
+#prev-btn,#next-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;border-radius:8px;padding:9px 18px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.15s;border:1px solid var(--border);}
+#prev-btn{background:none;color:var(--text2);}
+#prev-btn:hover{border-color:var(--border2);color:var(--text);}
+#next-btn{background:var(--text);color:var(--bg);border-color:var(--text);}
+#next-btn:hover{opacity:0.85;}
+#next-btn:disabled,#prev-btn:disabled{opacity:0.3;cursor:default;pointer-events:none;}
+#feedback{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;border-radius:20px;opacity:0;transform:scale(0.85);transition:all 0.25s cubic-bezier(.34,1.56,.64,1);}
+#feedback.show{opacity:1;transform:scale(1);}
+#feedback.fb-c{background:var(--correct-bg);color:var(--correct);border:1px solid var(--correct-border);}
+#feedback.fb-w{background:var(--wrong-bg);color:var(--wrong);border:1px solid var(--wrong-border);}
+#yt-corner{position:fixed;bottom:28px;right:28px;width:300px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.1);overflow:hidden;z-index:200;display:none;animation:popUp 0.28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popUp{from{opacity:0;transform:translateY(12px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#yt-corner.visible{display:block;}
+.yt-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);}
+.yt-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.yt-label svg{color:var(--yt);}
+#yt-close{background:none;border:none;cursor:pointer;color:var(--text3);line-height:1;padding:2px;transition:color 0.15s;}
+#yt-close:hover{color:var(--text);}
+.yt-body{padding:14px;}
+.yt-hint{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5;}
+.yt-input-row{display:flex;gap:6px;}
+#yt-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:12.5px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);outline:none;transition:border-color 0.15s;}
+#yt-input:focus{border-color:var(--border2);}
+#yt-go{background:var(--yt);color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;transition:opacity 0.15s;white-space:nowrap;}
+#yt-go:hover{opacity:0.85;}
+#yt-embed{margin-top:12px;border-radius:8px;overflow:hidden;display:none;}
+#yt-embed iframe{width:100%;height:158px;border:none;display:block;}
+#yt-trigger{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--yt);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(255,45,45,0.35);transition:transform 0.2s,box-shadow 0.2s;z-index:199;}
+#yt-trigger.visible{display:flex;}
+#yt-trigger:hover{transform:scale(1.08);box-shadow:0 6px 22px rgba(255,45,45,0.45);}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.screen.active{animation:fadeSlideIn 0.3s ease forwards;}
+#q-card{animation:fadeSlideIn 0.25s ease forwards;}
+.score-strip{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.score-chip{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;border:1px solid var(--border);color:var(--text2);}
+.score-chip span{color:var(--text);font-weight:700;}
+#clear-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:500;align-items:center;justify-content:center;}
+#clear-modal.show{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;max-width:360px;width:90%;animation:popUp 0.25s cubic-bezier(.34,1.56,.64,1);}
+.modal-title{font-family:'LemonMilk',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;margin-bottom:10px;}
+.modal-body{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:24px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+.modal-cancel{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 18px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+.modal-cancel:hover{border-color:var(--border2);color:var(--text);}
+.modal-confirm{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:var(--wrong);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;transition:opacity 0.15s;}
+.modal-confirm:hover{opacity:0.85;}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity 0.3s,transform 0.3s;z-index:600;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.srctag{display:inline-block;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;background:var(--tag-bg);color:var(--text2);border:1px solid var(--border2);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle;}
+.modepill{display:inline-block;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;border-radius:5px;padding:3px 8px;margin-bottom:6px;}
+.mp-class{background:#1a1916;color:#f7f6f3;}
+.mp-hw{background:#f0ede8;color:#6b6760;border:1px solid #d4d1c8;}
+.q-label .kind{color:#1f5f8b;}
+.keynote{margin-top:10px;background:#fff7e6;border:1px solid #f0d9a8;border-radius:8px;padding:8px 10px;color:#7a4b00;font-size:12.5px;}
+.notebox{margin-top:10px;font-size:12.5px;color:var(--text2);border-left:2px solid var(--border2);padding-left:10px;}
+
+html[data-theme="dark"]{--bg:#14161a;--surface:#1d2026;--border:#2c3038;--border2:#3a3f49;--text:#ece9e2;--text2:#aaa69e;--text3:#7a766f;--accent:#ece9e2;--tag-bg:#262a31;--correct-bg:#12291f;--correct:#5fd39a;--correct-border:#2d5a44;--wrong-bg:#2e1715;--wrong:#ff7b6e;--wrong-border:#5c2a26;--pill-active-bg:#ece9e2;--pill-active-text:#14161a;color-scheme:dark;}
+html[data-theme="dark"] .q-diagram{background:#f7f6f3;border-color:#3a3f49;}
+html[data-theme="dark"] .q-label .orig{color:#f0a050;}
+html[data-theme="dark"] .q-label .kind{color:#7fb8e0;}
+html[data-theme="dark"] .mp-class{background:#ece9e2;color:#14161a;}
+html[data-theme="dark"] .keynote{background:#2b2210;border-color:#5a4520;color:#f3cf8a;}
+html[data-theme="dark"] .topic-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.45);}
+html,body{transition:background .25s,color .25s;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+#theme-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;background:var(--surface);color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:7px 13px;cursor:pointer;transition:all .15s;}
+#theme-btn:hover{color:var(--text);border-color:var(--border2);}
+</style>
+<script>(function(){var t='dark';try{var s=localStorage.getItem('padipucast_theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+<div id="shell">
+  <div id="topnav">
+    <div class="brand">PADIPUCAST <span>&#183;</span> Gravitation &#183; Part D</div>
+    <div class="nav-right">
+    <button id="back-btn" onclick="goHome()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      All Sets
+    </button>
+    <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch light or dark mode"></button>
+    </div>
+  </div>
+
+  <div id="home-screen" class="screen active">
+    <div id="home-heading"><h1>Gravitation &#183; Part D<br>Escape velocity &amp; Kepler&#8217;s laws (DPP-13 to 17)</h1></div>
+    <p id="home-sub">Every question of ALLEN Digital Gravitation DPP-13 to DPP-17, in DPP order: escape velocity, escape (binding) energy, and Kepler&#8217;s first, second and third laws.<br><br>Each DPP question is a <strong>ladder</strong>: <strong>2 core-concept rungs</strong>, then <strong>model rungs</strong>, then the <strong>DPP question &#9733;</strong> with its options in the printed order (1)&#8211;(4). The residual-velocity question (DPP-13 Q2) gets 3 model rungs. 25 ladders.</p>
+    <div class="home-actions">
+      <div class="progress-summary" id="home-progress">Loading...</div>
+      <button id="clear-all-btn" onclick="confirmClear()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        Clear All Progress
+      </button>
+    </div>
+    <div class="topic-grid" id="topic-grid"></div>
+  </div>
+
+  <div id="q-screen" class="screen">
+    <div id="qscreen-header">
+      <div class="qs-topic" id="qs-topic-label"></div>
+      <div class="qs-title" id="qs-title"></div>
+    </div>
+    <div class="score-strip">
+      <div class="score-chip">Score <span id="sc-score">0</span> / <span id="sc-total">5</span></div>
+      <div class="score-chip">Attempted <span id="sc-att">0</span></div>
+    </div>
+    <div class="q-selector" id="q-selector"></div>
+    <div id="q-card">
+      <div class="q-label" id="q-label">Rung 1 of 4</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-diagram" id="q-diagram" style="display:none"></div>
+      <div class="options" id="options"></div>
+      <div id="sol-wrap"><div id="sol-box"></div></div>
+      <div class="act-row">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="feedback"></div>
+          <button id="show-ans-btn" onclick="showAnswer()">Show Answer</button>
+        </div>
+        <div class="nav-btns">
+          <button id="prev-btn" onclick="moveQ(-1)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+            Prev
+          </button>
+          <button id="next-btn" onclick="moveQ(1)">
+            Next
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="yt-trigger" title="Watch solution video">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.83 4.83 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+</button>
+
+<div id="yt-corner">
+  <div class="yt-header">
+    <div class="yt-label">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.83 4.83 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+      Solution Video
+    </div>
+    <button id="yt-close" onclick="closeYT()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="yt-body">
+    <p class="yt-hint">Paste a YouTube link &#8212; timestamps supported:</p>
+    <div class="yt-input-row">
+      <input type="text" id="yt-input" placeholder="https://youtube.com/watch?v=..."/>
+      <button id="yt-go" onclick="loadYT()">Load</button>
+    </div>
+    <div id="yt-embed"></div>
+  </div>
+</div>
+
+<div id="clear-modal">
+  <div class="modal-box">
+    <div class="modal-title">Clear All Progress?</div>
+    <div class="modal-body">This will reset all your answers across every ladder. This action cannot be undone.</div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="cancelClear()">Cancel</button>
+      <button class="modal-confirm" onclick="executeClear()">Yes, Clear All</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ===============================================================================
+//  SVG DIAGRAM LIBRARY - Gravitation (ALLEN Digital DPP-01..20)  PADIPUCAST
+// ===============================================================================
+const AR = (id,c)=>`<marker id="${id}" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="${c}"/></marker>`;
+const FS = 'font-family="sans-serif"';
+const INK='#1a1916', GREY='#6b7280', RED='#c0392b', GRN='#1a7a4a', AMB='#b45309', BLU='#1f5f8b';
+const FILL_T='#e6f1f4', FILL_B='#c9e2e9', EARTH='#cfe6d8', SUN='#f6c453';
+let _uid = 0;
+function _nid(){ return 'm'+(++_uid); }
+function _vec(x0,y0,x1,y1,c,label,lx,ly,w){
+  const id=_nid();
+  return `<defs>${AR(id,c)}</defs><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="${w||2.2}" marker-end="url(#${id})"/>`+
+   (label?`<text x="${lx}" y="${ly}" font-size="11.5" text-anchor="middle" fill="${c}" ${FS} font-weight="700">${label}</text>`:'');
+}
+function _t(x,y,txt,c,size,anchor,weight){
+  return `<text x="${x}" y="${y}" font-size="${size||11}" text-anchor="${anchor||'middle'}" fill="${c||INK}" ${FS} font-weight="${weight||600}">${txt}</text>`;
+}
+function _dot(x,y,r,c,label,lx,ly){ return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c||INK}"/>`+(label?_t(lx,ly,label,INK,11.5,'middle',700):''); }
+function _svg(W,H,s){ return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`; }
+function _dim(x0,x1,y,label){ return `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${GREY}" stroke-width="1"/><line x1="${x0}" y1="${y-5}" x2="${x0}" y2="${y+5}" stroke="${GREY}"/><line x1="${x1}" y1="${y-5}" x2="${x1}" y2="${y+5}" stroke="${GREY}"/>`+_t((x0+x1)/2,y+15,label,GREY,11,'middle',700); }
+const RAD=Math.PI/180;
+
+const DIAGRAMS = {
+
+// two point masses on a line
+twoMasses:(o)=>{
+  let s='';
+  s+=`<circle cx="70" cy="60" r="${o.r1||16}" fill="${FILL_B}" stroke="${INK}" stroke-width="1.5"/>`+_t(70,64,o.m1,INK,11,'middle',700);
+  s+=`<circle cx="290" cy="60" r="${o.r2||13}" fill="${FILL_B}" stroke="${INK}" stroke-width="1.5"/>`+_t(290,64,o.m2,INK,11,'middle',700);
+  if(o.force){ s+=_vec(92,60,140,60,RED,'F',116,50)+_vec(270,60,222,60,RED,'F',246,50); }
+  s+=_dim(70,290,100,o.d);
+  if(o.mid) s+=_dot(180,60,4,GRN,'P',180,48);
+  return _svg(360,124,s);
+},
+
+// two equal masses on opposite ends of a circle
+binaryCircle:()=>{
+  const cx=170,cy=100,R=70;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${GREY}" stroke-dasharray="5 4"/>`;
+  s+=_dot(cx,cy,3,INK,'',0,0)+`<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="${GREY}"/>`;
+  s+=`<circle cx="${cx-R}" cy="${cy}" r="11" fill="${FILL_B}" stroke="${INK}"/>`+_t(cx-R,cy+4,'m');
+  s+=`<circle cx="${cx+R}" cy="${cy}" r="11" fill="${FILL_B}" stroke="${INK}"/>`+_t(cx+R,cy+4,'m');
+  s+=_vec(cx+R,cy-14,cx+R,cy-56,RED,'v',cx+R+12,cy-44)+_vec(cx-R,cy+14,cx-R,cy+56,RED,'v',cx-R-12,cy+52);
+  s+=_t(cx+R/2,cy+16,'R',BLU,12)+_t(cx,cy-12,'centre',GREY,10,'middle',400);
+  s+=_t(cx,cy+R+22,'distance between them = 2R',GREY,10.5,'middle',400);
+  return _svg(340,210,s);
+},
+
+// masses at the corners of a square, optional centre mass
+squareMasses:(o)=>{
+  const x0=110,y0=30,a=130;
+  let s=`<rect x="${x0}" y="${y0}" width="${a}" height="${a}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
+  [[x0,y0],[x0+a,y0],[x0,y0+a],[x0+a,y0+a]].forEach(([x,y],i)=>{ s+=_dot(x,y,8,BLU,'',0,0)+_t(x+(x<x0+1?-14:14),y+(y<y0+1?-6:16),o.m||'M',BLU,12,'middle',700); });
+  s+=_t(x0+a/2,y0-8,'a',GREY,12)+_t(x0-14,y0+a/2+4,'a',GREY,12);
+  if(o.centre){ s+=_dot(x0+a/2,y0+a/2,6,RED,'',0,0)+_t(x0+a/2+18,y0+a/2+4,o.centre,RED,11,'start',700); }
+  if(o.diag){ s+=`<line x1="${x0}" y1="${y0}" x2="${x0+a/2}" y2="${y0+a/2}" stroke="${GREY}" stroke-dasharray="4 3"/>`+_t(x0+a/4-10,y0+a/4+14,'a/&#8730;2',GREY,10.5); }
+  return _svg(350,190,s);
+},
+
+// three 2 kg masses at (0,0), (0,0.2), (0.2,0)
+xyMasses:()=>{
+  const ox=90,oy=170,k=500;
+  let s=_vec(ox,oy,310,oy,GREY,'x',306,oy+16,1.3)+_vec(ox,oy,ox,24,GREY,'y',ox-12,30,1.3);
+  s+=_dot(ox,oy,8,BLU)+_dot(ox,oy-0.2*k*1,8,BLU)+_dot(ox+0.2*k,oy,8,BLU);
+  s+=_t(ox-18,oy+16,'(0,0)',INK,10.5)+_t(ox-34,oy-100+4,'(0, 0.2)',INK,10.5)+_t(ox+100,oy+18,'(0.2, 0)',INK,10.5);
+  s+=_vec(ox+10,oy-10,ox+50,oy-10,RED,'F&#8321;',ox+60,oy-14)+_vec(ox+10,oy-10,ox+10,oy-52,RED,'F&#8322;',ox+28,oy-50);
+  s+=_t(230,60,'each mass = 2 kg',GREY,10.5,'middle',400);
+  return _svg(340,196,s);
+},
+
+// equilateral triangle with masses at vertices, mass at centroid
+triangleMasses:(o)=>{
+  const A=[170,26],B=[80,182],C=[260,182],G=[170,130];
+  let s=`<polygon points="${A} ${B} ${C}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
+  [[A,'A'],[B,'B'],[C,'C']].forEach(([p,l])=>{ s+=_dot(p[0],p[1],7,BLU)+_t(p[0]+(l==='B'?-18:l==='C'?18:16),p[1]+(l==='A'?2:16),l+' &#183; '+(o.m||'M'),BLU,11,'middle',700); });
+  s+=_dot(G[0],G[1],6,RED)+_t(G[0]+22,G[1]+4,o.centre||'2 kg',RED,11,'start',700);
+  [A,B,C].forEach(p=>{ s+=`<line x1="${G[0]}" y1="${G[1]}" x2="${p[0]}" y2="${p[1]}" stroke="${GREY}" stroke-dasharray="4 3"/>`; });
+  s+=_t(170,200,'side &#8467;, O = centroid',GREY,10.5,'middle',400);
+  return _svg(340,208,s);
+},
+
+// field of 2m at the origin, at A (a on x) and B (3a on y)
+fieldAB:()=>{
+  const ox=110,oy=170,k=40;
+  let s=_vec(ox-40,oy,320,oy,GREY,'x',316,oy+16,1.3)+_vec(ox,oy+20,ox,20,GREY,'y',ox-12,28,1.3);
+  s+=`<circle cx="${ox}" cy="${oy}" r="10" fill="${BLU}"/>`+_t(ox-22,oy+20,'2m',BLU,12,'middle',700);
+  s+=_dot(ox+3*k,oy,5,RED,'A',ox+3*k,oy-10)+_t(ox+1.5*k,oy+18,'a',GREY,12);
+  s+=_dot(ox,oy-3*k,5,RED,'B',ox+14,oy-3*k+4)+_t(ox-14,oy-1.5*k,'3a',GREY,12);
+  s+=_t(240,60,'field always points',GREY,10.5,'middle',400)+_t(240,74,'TOWARDS the mass',GREY,10.5,'middle',400);
+  return _svg(340,200,s);
+},
+
+// planet and satellite with neutral point
+planetSat:(o)=>{
+  let s=`<circle cx="70" cy="70" r="34" fill="${EARTH}" stroke="${INK}" stroke-width="1.4"/>`+_t(70,74,o.big||'M',INK,12,'middle',700);
+  s+=`<circle cx="300" cy="70" r="12" fill="${FILL_B}" stroke="${INK}" stroke-width="1.4"/>`+_t(300,74,o.small||'m',INK,11,'middle',700);
+  s+=_dot(o.px||250,70,5,GRN,'N',o.px||250,56);
+  s+=_dim(70,o.px||250,122,'x')+_dim(o.px||250,300,146,'D &#8722; x');
+  s+=_t(185,24,'neutral point: the two pulls cancel',GREY,10.5,'middle',400);
+  return _svg(360,170,s);
+},
+
+// cube with masses at all 8 corners
+cubeMasses:()=>{
+  const f=[[90,70],[210,70],[210,190],[90,190]], d=[50,-40];
+  const b=f.map(p=>[p[0]+d[0],p[1]+d[1]]);
+  let s='';
+  s+=`<polygon points="${b.join(' ')}" fill="none" stroke="${GREY}" stroke-dasharray="4 3"/>`;
+  for(let i=0;i<4;i++) s+=`<line x1="${f[i][0]}" y1="${f[i][1]}" x2="${b[i][0]}" y2="${b[i][1]}" stroke="${GREY}"/>`;
+  s+=`<polygon points="${f.join(' ')}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
+  f.concat(b).forEach(p=>{ s+=_dot(p[0],p[1],6,BLU); });
+  s+=_dot(175,110,5,RED)+_t(184,104,'body centre',RED,10.5,'start',700);
+  s+=_t(170,214,'mass m at each of the 8 corners',GREY,10.5,'middle',400);
+  return _svg(340,222,s);
+},
+
+// solid sphere with a spherical cavity, point P at 2R
+cavity:()=>{
+  const cx=110,cy=100,R=70;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${FILL_B}" stroke="${INK}" stroke-width="1.6"/>`;
+  s+=`<circle cx="${cx+R/2}" cy="${cy}" r="${R/2}" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`;
+  s+=_dot(cx,cy,3,INK)+_t(cx-8,cy-8,'O',INK,11)+_dot(cx+R/2,cy,3,RED)+_t(cx+R/2,cy-8,"O'",RED,11);
+  s+=_dot(cx+2*R,cy,6,GRN,'P',cx+2*R,cy-12);
+  s+=_dim(cx,cx+2*R,cy+R+14,'2R');
+  s+=_t(cx+R/2,cy+R/2+8,'cavity R/2',GREY,10,'middle',400);
+  return _svg(330,200,s);
+},
+
+// 2x2 option graphs. kind: Isolid | Ihollow | gR | Vsolid
+graphs4:(kind)=>{
+  const W=170,H=110;
+  const panels={
+    Isolid:[
+      {mid:1,c:[['lin',0,0,0.35,-0.8],['inv2',0.35,-0.8]]},
+      {mid:1,c:[['lin',0,0,0.35,0.8],['inv2',0.35,0.8]]},
+      {mid:1,c:[['bow',0,0,0.35,-0.8],['inv2',0.35,-0.8]]},
+      {mid:1,c:[['bow',0,0,0.35,0.8],['inv2',0.35,0.8]]}],
+    Ihollow:[
+      {mid:1,c:[['lin',0,0,0.35,-0.8],['inv2',0.35,-0.8]]},
+      {mid:1,c:[['lin',0,0,0.35,0.8],['inv2',0.35,0.8]]},
+      {mid:1,c:[['lin',0,0,0.35,0],['jump',0.35,0,-0.8],['inv2',0.35,-0.8]]},
+      {mid:1,c:[['lin',0,0.0,0.35,0.8],['inv2',0.35,0.8]]}],
+    gR:[
+      {mid:0,c:[['lin',0,0,0.35,0.85],['lin',0.35,0.85,0.95,0]]},
+      {mid:0,c:[['bow',0,0,0.35,0.85],['inv2',0.35,0.85]]},
+      {mid:0,c:[['lin',0,0.85,0.35,0.85],['inv2',0.35,0.85]]},
+      {mid:0,c:[['lin',0,0,0.35,0.85],['inv2',0.35,0.85]]}],
+    Vsolid:[
+      {mid:1,c:[['lin',0,0.6,0.35,0.6],['inv1',0.35,0.6]]},
+      {mid:1,c:[['para',0,-0.9,0.35,-0.6],['inv1',0.35,-0.6]]},
+      {mid:1,c:[['para2',0,-0.2,0.35,-0.9],['inv1',0.35,-0.9]]},
+      {mid:1,c:[['lin',0,-0.7,0.35,-0.7],['inv1',0.35,-0.7]]}]
+  }[kind];
+  const lab={Isolid:['I','r'],Ihollow:['I','r'],gR:['g','r'],Vsolid:['V','r']}[kind];
+  let s='';
+  panels.forEach((p,i)=>{
+    const px=6+(i%2)*(W+14), py=6+Math.floor(i/2)*(H+14);
+    const x0=px+22, x1=px+W-8, yt=py+14, yb=py+H-6;
+    const y0= p.mid ? (yt+yb)/2 : yb;
+    const X=u=>x0+(x1-x0)*u, Y=v=>y0-(p.mid?(yb-yt)/2:(yb-yt))*v*0.95;
+    const id=_nid();
+    s+=`<rect x="${px}" y="${py}" width="${W}" height="${H}" fill="#f7f6f3" stroke="${GREY}" stroke-width="0.6" rx="6"/>`;
+    s+=`<defs>${AR(id,GREY)}</defs><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="${GREY}" marker-end="url(#${id})"/><line x1="${x0}" y1="${yb}" x2="${x0}" y2="${yt-4}" stroke="${GREY}" marker-end="url(#${id})"/>`;
+    s+=_t(px+10,py+16,'('+(i+1)+')',INK,10.5,'middle',700)+_t(x0+10,yt+2,lab[0],GREY,10)+_t(x1-4,y0+(p.mid?14:-6),lab[1],GREY,10);
+    s+=`<line x1="${X(0.35)}" y1="${yt}" x2="${X(0.35)}" y2="${yb}" stroke="${RED}" stroke-width="0.8" stroke-dasharray="3 3"/>`+_t(X(0.35),yb+0,'R',RED,9,'middle',700);
+    let d='';
+    p.c.forEach(seg=>{
+      const t=seg[0];
+      if(t==='lin'){ d+=`M ${X(seg[1])} ${Y(seg[2])} L ${X(seg[3])} ${Y(seg[4])} `; }
+      if(t==='jump'){ d+=`M ${X(seg[1])} ${Y(seg[2])} L ${X(seg[1])} ${Y(seg[3])} `; }
+      if(t==='bow'||t==='para'||t==='para2'){ let pts=[]; for(let k=0;k<=16;k++){ const u=k/16; const x=seg[1]+(seg[3]-seg[1])*u; let y;
+          if(t==='bow') y=seg[2]+(seg[4]-seg[2])*u*u;
+          else if(t==='para') y=seg[2]+(seg[4]-seg[2])*u*u;
+          else y=seg[2]+(seg[4]-seg[2])*Math.sqrt(u);
+          pts.push(`${X(x).toFixed(1)} ${Y(y).toFixed(1)}`);} d+='M '+pts.join(' L ')+' '; }
+      if(t==='inv2'||t==='inv1'){ let pts=[]; for(let k=0;k<=20;k++){ const x=seg[1]+(0.98-seg[1])*k/20; const y=seg[2]*Math.pow(seg[1]/x,t==='inv2'?2:1); pts.push(`${X(x).toFixed(1)} ${Y(y).toFixed(1)}`);} d+='M '+pts.join(' L ')+' '; }
+    });
+    s+=`<path d="${d}" fill="none" stroke="${GRN}" stroke-width="2"/>`;
+  });
+  return _svg(2*W+26,2*H+26,s);
+},
+
+// hollow sphere with points O (centre), A, B inside, C outside
+hollowPoints:()=>{
+  const cx=130,cy=100,R=70;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${INK}" stroke-width="4"/>`;
+  s+=_dot(cx,cy,4,RED,'O',cx,cy-10)+_dot(cx+30,cy+24,4,RED,'A',cx+30,cy+40)+_dot(cx-34,cy-20,4,RED,'B',cx-34,cy-30)+_dot(cx+R+60,cy,4,RED,'C',cx+R+60,cy-10);
+  s+=_t(cx,cy+R+22,'thin hollow sphere (shell)',GREY,10.5,'middle',400);
+  return _svg(330,200,s);
+},
+
+// earth with a point at height h or depth d
+earthPoint:(o)=>{
+  const cx=120,cy=o.mode==='h'?150:120,R=80;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${EARTH}" stroke="${INK}" stroke-width="1.6"/>`+_dot(cx,cy,3,INK)+_t(cx-10,cy+16,'O',INK,11);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx-R*0.7}" y2="${cy+R*0.7}" stroke="${BLU}" stroke-dasharray="3 3"/>`+_t(cx-40,cy+50,'R',BLU,12);
+  if(o.mode==='h'){
+    s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R-44}" stroke="${GREY}" stroke-dasharray="4 3"/>`;
+    s+=_dot(cx,cy-R-44,6,RED)+_t(cx+12,cy-R-40,'m',RED,12,'start',700);
+    s+=`<line x1="${cx+22}" y1="${cy-R}" x2="${cx+22}" y2="${cy-R-44}" stroke="${AMB}" stroke-width="1.4"/>`+_t(cx+30,cy-R-18,'h',AMB,12,'start',700);
+    s+=_t(cx+112,cy-10,'distance from centre',GREY,10,'middle',400)+_t(cx+112,cy+4,'= R + h',GREY,10,'middle',700);
+  } else {
+    s+=_dot(cx,cy-R+34,6,RED)+_t(cx+12,cy-R+38,'m',RED,12,'start',700);
+    s+=`<line x1="${cx-18}" y1="${cy-R}" x2="${cx-18}" y2="${cy-R+34}" stroke="${AMB}" stroke-width="1.4"/>`+_t(cx-26,cy-R+22,'d',AMB,12,'end',700);
+    s+=_t(cx+150,cy-10,'distance from centre',GREY,10,'middle',400)+_t(cx+150,cy+4,'= R &#8722; d',GREY,10,'middle',700);
+  }
+  return _svg(330,o.mode==='h'?240:215,s);
+},
+
+// rotating earth, latitude
+latitude:(o)=>{
+  const cx=140,cy=110,R=80,l=(o&&o.lam?o.lam:40)*RAD;
+  const px=cx+R*Math.cos(l), py=cy-R*Math.sin(l);
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${EARTH}" stroke="${INK}" stroke-width="1.6"/>`;
+  s+=`<line x1="${cx}" y1="${cy-R-24}" x2="${cx}" y2="${cy+R+16}" stroke="${INK}" stroke-dasharray="5 4"/>`+_t(cx+10,cy-R-14,'&#969;',RED,13,'start',700);
+  s+=`<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="${GREY}"/>`+_t(cx+R+14,cy+4,'equator',GREY,10,'start',400);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="${BLU}" stroke-width="1.4"/>`+_t((cx+px)/2-4,(cy+py)/2-6,'R',BLU,12);
+  s+=`<line x1="${cx}" y1="${py}" x2="${px}" y2="${py}" stroke="${AMB}" stroke-width="1.6"/>`+_t((cx+px)/2-6,py+14,'R cos &#955;',AMB,10.5);
+  s+=_dot(px,py,6,RED);
+  s+=`<path d="M ${cx+26} ${cy} A 26 26 0 0 0 ${cx+26*Math.cos(l)} ${cy-26*Math.sin(l)}" fill="none" stroke="${RED}"/>`+_t(cx+36,cy-8,'&#955;',RED,12,'start',700);
+  s+=_vec(px,py,px+46,py,GRN,'',0,0)+_t(px+50,py-8,'m&#969;&#178;R cos &#955;',GRN,10.5,'start',700);
+  s+=_t(cx,cy+R+34,'the point moves in a circle of radius R cos &#955;',GREY,10.5,'middle',400);
+  return _svg(360,232,s);
+},
+
+// elliptical orbit with the sun at a focus
+ellipseOrbit:(o)=>{
+  const cx=180,cy=100,a=130,b=70,c=Math.sqrt(a*a-b*b);
+  const sx=cx-c;
+  let s=`<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="${b}" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+  s+=`<circle cx="${sx}" cy="${cy}" r="13" fill="${SUN}" stroke="${AMB}"/>`+_t(sx,cy+30,o.sunLabel||'Sun',AMB,10.5,'middle',700);
+  (o.points||[]).forEach(p=>{ const x=cx+a*Math.cos(p.t*RAD), y=cy-b*Math.sin(p.t*RAD); s+=_dot(x,y,5,RED)+_t(x+(p.dx||0),y+(p.dy||-10),p.l,RED,11.5,'middle',700); });
+  if(o.lines) o.lines.forEach(t=>{ const x=cx+a*Math.cos(t*RAD), y=cy-b*Math.sin(t*RAD); s+=`<line x1="${sx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${GREY}" stroke-dasharray="3 3"/>`; });
+  if(o.cross){ s+=`<line x1="${cx-a}" y1="${cy}" x2="${cx+a}" y2="${cy}" stroke="${GREY}" stroke-dasharray="4 4"/><line x1="${cx}" y1="${cy-b}" x2="${cx}" y2="${cy+b}" stroke="${GREY}" stroke-dasharray="4 4"/>`; }
+  if(o.note) s+=_t(cx,cy+b+24,o.note,GREY,10.5,'middle',400);
+  return _svg(360,o.note?204:186,s);
+},
+
+// KE and PE curves of a two-particle system
+energyCurves:()=>{
+  const x0=50,x1=330,y0=110;
+  let s=_vec(x0,y0,x1,y0,GREY,'',0,0,1.3)+_vec(x0,200,x0,16,GREY,'',0,0,1.3);
+  s+=_t(x1-4,y0+16,'distance',GREY,10,'end',400)+_t(x0-8,24,'E',GREY,11,'end',700);
+  let k='',p='';
+  const cl=v=>Math.max(18,Math.min(206,v));
+  for(let i=0;i<=30;i++){ const r=0.25+i*0.05; const x=x0+20+i*8.6; k+=(i?' L ':'M ')+x.toFixed(1)+' '+cl(y0-40/r).toFixed(1); p+=(i?' L ':'M ')+x.toFixed(1)+' '+cl(y0+56/(r*r)).toFixed(1); }
+  s+=`<path d="${k}" fill="none" stroke="${GRN}" stroke-width="2"/>`+_t(300,y0-34,'K.E.',GRN,11,'middle',700);
+  s+=`<path d="${p}" fill="none" stroke="${BLU}" stroke-width="2"/>`+_t(300,y0+36,'P.E.',BLU,11,'middle',700);
+  [['A',0.45],['B',0.75],['C',1.2],['D',1.65]].forEach(([l,r])=>{ const i=(r-0.25)/0.05, x=x0+20+i*8.6; s+=`<line x1="${x}" y1="${y0-4}" x2="${x}" y2="${y0+4}" stroke="${RED}" stroke-width="2"/>`+_t(x,y0-8,l,RED,11,'middle',700); });
+  s+=_t(190,216,'redrawn: |P.E.| &gt; K.E. at A, B, C; K.E. &gt; |P.E.| at D',GREY,9.5,'middle',400);
+  return _svg(360,224,s);
+},
+
+// satellite in a circular orbit
+satOrbit:(o)=>{
+  const cx=150,cy=110,R=40,r=88;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${GREY}" stroke-dasharray="5 4"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${EARTH}" stroke="${INK}" stroke-width="1.5"/>`+_t(cx,cy+4,'Earth M',INK,10.5,'middle',700);
+  s+=`<rect x="${cx+r-8}" y="${cy-8}" width="16" height="16" fill="${FILL_B}" stroke="${INK}"/>`+_t(cx+r+20,cy+20,o&&o.m?o.m:'m',INK,11,'middle',700);
+  s+=_vec(cx+r,cy-10,cx+r,cy-58,RED,'v&#8320;',cx+r+18,cy-48);
+  s+=_vec(cx+r-10,cy,cx+r-46,cy,GRN,'',0,0)+_t(cx+r-30,cy-8,'F',GRN,11,'middle',700);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx-r*0.7}" y2="${cy+r*0.7}" stroke="${BLU}"/>`+_t(cx-38,cy+48,'r',BLU,12);
+  return _svg(330,212,s);
+}
+
+};
+
+const TOPICS = [
+
+/* ======================= DPP-13 · Escape velocity ======================= */
+{
+ "pill":"DPP-13","name":"Q1 &#183; What escape velocity depends on",
+ "questions":[
+  {"q":"To just escape, a body&#8217;s KE must equal GMm/R. This gives",
+   "opts":["v<sub>e</sub> = &#8730;(2GM/R)","v<sub>e</sub> = &#8730;(GM/R)","v<sub>e</sub> = 2GM/R","v<sub>e</sub> = &#8730;(GM/2R)"],"ans":0,
+   "sol":"&#189;mv<sub>e</sub><sup>2</sup> = GMm/R &#8594; <strong>v<sub>e</sub> = &#8730;(2GM/R) = &#8730;(2gR)</strong>"},
+  {"q":"In v<sub>e</sub> = &#8730;(2GM/R), the mass of the body being launched",
+   "opts":["cancels out &#8212; v<sub>e</sub> does not depend on it","increases v<sub>e</sub>","decreases v<sub>e</sub>","must be squared"],"ans":0,
+   "sol":"m was on both sides and <strong>cancelled</strong>. A pebble and a rocket need the same speed."},
+  {"q":"<strong>Model 1.</strong> Ignoring air, does the direction of launch change the escape speed?",
+   "opts":["No &#8212; energy is a scalar, so any direction works","Yes, vertical is lower","Yes, horizontal is lower","Only at the poles"],"ans":0,
+   "sol":"The condition is about energy (KE + PE &#8805; 0), not direction. <strong>Same in every direction.</strong>"},
+  {"q":"<strong>Model 2.</strong> From height h above the surface, escape speed is",
+   "opts":["&#8730;(2GM/(R + h)) &#8212; smaller than from the surface","the same as from the surface","&#8730;(2GM/h)","larger than from the surface"],"ans":0,
+   "sol":"Start at r = R + h: v<sub>e</sub> = <strong>&#8730;(2GM/(R + h))</strong>. So it depends on the launch height."},
+  {"tag":"DPP-13 &#183; Q1","fixed":true,
+   "q":"&#9733; The escape velocity of a body from the earth depends on: (i) the mass of the body, (ii) the mass of the earth, (iii) the direction of projection, (iv) the height of the location from where the body is launched.",
+   "opts":["(i) and (ii)","(ii) and (iv)","(i) and (iii)","(iii) and (iv)"],"ans":1,
+   "sol":"Depends on the planet&#8217;s mass and the launch distance; not on the body&#8217;s mass or direction &#8594; <strong>(ii) and (iv)</strong> &#8594; option (2)"}
+ ]
+},
+{
+ "pill":"DPP-13","name":"Q2 &#183; Speed left over at infinity",
+ "questions":[
+  {"q":"A body is launched from the surface with speed v and reaches infinity with speed v<sub>&#8734;</sub>. Energy conservation:",
+   "opts":["&#189;mv<sup>2</sup> &#8722; GMm/R = &#189;mv<sub>&#8734;</sub><sup>2</sup>","&#189;mv<sup>2</sup> = &#189;mv<sub>&#8734;</sub><sup>2</sup>","&#189;mv<sup>2</sup> + GMm/R = &#189;mv<sub>&#8734;</sub><sup>2</sup>","v = v<sub>&#8734;</sub>"],"ans":0,
+   "sol":"At infinity PE = 0. <strong>&#189;mv<sup>2</sup> &#8722; GMm/R = &#189;mv<sub>&#8734;</sub><sup>2</sup></strong>"},
+  {"q":"Since v<sub>e</sub><sup>2</sup> = 2GM/R, the term 2GM/R can be written as",
+   "opts":["v<sub>e</sub><sup>2</sup>","v<sub>e</sub>","v<sub>e</sub><sup>2</sup>/2","2v<sub>e</sub><sup>2</sup>"],"ans":0,
+   "sol":"So the equation becomes <strong>v<sub>&#8734;</sub><sup>2</sup> = v<sup>2</sup> &#8722; v<sub>e</sub><sup>2</sup></strong>. Very handy."},
+  {"q":"<strong>Model 1.</strong> Launched with exactly v = v<sub>e</sub>. Speed at infinity is",
+   "opts":["zero","v<sub>e</sub>","&#8730;2 v<sub>e</sub>","infinite"],"ans":0,
+   "sol":"v<sub>e</sub><sup>2</sup> &#8722; v<sub>e</sub><sup>2</sup> = 0 &#8594; <strong>zero</strong>. Just reaches, nothing left."},
+  {"q":"<strong>Model 2.</strong> Launched with v = 2v<sub>e</sub>. Speed at infinity is",
+   "opts":["&#8730;3 v<sub>e</sub>","v<sub>e</sub>","2v<sub>e</sub>","3v<sub>e</sub>"],"ans":0,
+   "sol":"&#8730;(4v<sub>e</sub><sup>2</sup> &#8722; v<sub>e</sub><sup>2</sup>) = <strong>&#8730;3 v<sub>e</sub></strong>. Not 2v<sub>e</sub> &#8722; v<sub>e</sub>; speeds don&#8217;t subtract, squares do."},
+  {"q":"<strong>Model 3.</strong> What launch speed leaves exactly v<sub>e</sub> at infinity?",
+   "opts":["&#8730;2 v<sub>e</sub>","2v<sub>e</sub>","v<sub>e</sub>","3v<sub>e</sub>"],"ans":0,
+   "sol":"v<sub>e</sub><sup>2</sup> = v<sup>2</sup> &#8722; v<sub>e</sub><sup>2</sup> &#8594; v<sup>2</sup> = 2v<sub>e</sub><sup>2</sup> &#8594; <strong>v = &#8730;2 v<sub>e</sub></strong>"},
+  {"tag":"DPP-13 &#183; Q2","fixed":true,
+   "q":"&#9733; If the velocity given to an object from the surface of the earth is n times the escape velocity, what will be its residual velocity at infinity?",
+   "opts":["(&#8730;(n<sup>2</sup> &#8722; 1))v<sub>e</sub>","(&#8730;(v<sub>e</sub><sup>2</sup> &#8722; 1))n<sup>2</sup>","(&#8730;(n<sup>2</sup> + 1))v<sub>e</sub>","(&#8730;(n<sup>2</sup> &#8722; 1)) &#215; 1/v<sub>e</sub>"],"ans":0,
+   "sol":"v<sub>&#8734;</sub><sup>2</sup> = n<sup>2</sup>v<sub>e</sub><sup>2</sup> &#8722; v<sub>e</sub><sup>2</sup> &#8594; <strong>v<sub>&#8734;</sub> = &#8730;(n<sup>2</sup> &#8722; 1) v<sub>e</sub></strong> &#8594; option (1)<br>Check with Model 2: n = 2 &#8594; &#8730;3 v<sub>e</sub> &#10003;"}
+ ]
+},
+{
+ "pill":"DPP-13","name":"Q3 &#183; Total energy of a body that can&#8217;t escape",
+ "questions":[
+  {"q":"Total energy of a body (mass m) at the surface moving with speed v is",
+   "opts":["E = &#189;mv<sup>2</sup> &#8722; GMm/R","E = &#189;mv<sup>2</sup> + GMm/R","E = &#189;mv<sup>2</sup>","E = &#8722;GMm/R"],"ans":0,
+   "sol":"KE + PE = <strong>&#189;mv<sup>2</sup> &#8722; GMm/R</strong>"},
+  {"q":"To escape (reach infinity), total energy must be",
+   "opts":["&#8805; 0","&lt; 0","exactly &#8722;GMm/R","equal to KE"],"ans":0,
+   "sol":"At infinity PE = 0 and KE &#8805; 0, so <strong>E &#8805; 0</strong> is needed."},
+  {"q":"<strong>Model 1.</strong> Launched at exactly v<sub>e</sub>. Total energy is",
+   "opts":["zero","positive","negative","infinite"],"ans":0,
+   "sol":"&#189;mv<sub>e</sub><sup>2</sup> = GMm/R &#8594; E = <strong>0</strong>. The borderline case."},
+  {"q":"<strong>Model 2.</strong> Launched faster than v<sub>e</sub>. Total energy is",
+   "opts":["positive","zero","negative","depends on direction"],"ans":0,
+   "sol":"KE &gt; GMm/R &#8594; E <strong>&gt; 0</strong>. The extra is the KE left at infinity."},
+  {"tag":"DPP-13 &#183; Q3","fixed":true,
+   "q":"&#9733; A missile is launched with a velocity less than the escape velocity. The sum of its kinetic and potential energy is",
+   "opts":["Positive","Negative","Zero","May be positive or negative depending upon its initial velocity"],"ans":1,
+   "sol":"v &lt; v<sub>e</sub> &#8594; KE &lt; GMm/R &#8594; E <strong>negative</strong> &#8594; option (2). Negative energy = bound to Earth."}
+ ]
+},
+{
+ "pill":"DPP-13","name":"Q4 &#183; Escape velocity and the mass of the body",
+ "questions":[
+  {"q":"In &#189;mv<sub>e</sub><sup>2</sup> = GMm/R, the mass m of the body",
+   "opts":["appears on both sides and cancels","stays in the answer","is squared","is the planet&#8217;s mass"],"ans":0,
+   "sol":"<strong>Cancels</strong>. M (the planet&#8217;s mass) stays; m (the body&#8217;s mass) goes."},
+  {"q":"Using GM = gR<sup>2</sup>, v<sub>e</sub> =",
+   "opts":["&#8730;(2gR)","&#8730;(gR)","2gR","&#8730;(g/R)"],"ans":0,
+   "sol":"&#8730;(2gR<sup>2</sup>/R) = <strong>&#8730;(2gR)</strong>"},
+  {"q":"<strong>Model 1.</strong> A 1 kg ball and a 1000 kg rocket are launched from Earth. Their escape speeds are",
+   "opts":["the same","rocket needs more","ball needs more","1000 : 1"],"ans":0,
+   "sol":"No m in &#8730;(2gR) &#8594; <strong>the same</strong>. (The rocket needs more <em>energy</em>, not more speed.)"},
+  {"q":"<strong>Model 2.</strong> With g = 10 m/s<sup>2</sup>, R = 6.4 &#215; 10<sup>6</sup> m, v<sub>e</sub> is about",
+   "opts":["11.3 km/s","8 km/s","3.1 km/s","22.6 km/s"],"ans":0,
+   "sol":"&#8730;(2 &#215; 10 &#215; 6.4 &#215; 10<sup>6</sup>) = &#8730;(1.28 &#215; 10<sup>8</sup>) &#8776; 1.13 &#215; 10<sup>4</sup> m/s = <strong>11.3 km/s</strong>"},
+  {"tag":"DPP-13 &#183; Q4","fixed":true,
+   "q":"&#9733; The escape velocity of a particle of mass m varies as",
+   "opts":["m<sup>2</sup>","m","m<sup>&#8722;1</sup>","m<sup>0</sup>"],"ans":3,
+   "sol":"Independent of m &#8594; <strong>m<sup>0</sup></strong> &#8594; option (4)"}
+ ]
+},
+{
+ "pill":"DPP-13","name":"Q5 &#183; Escape velocity of a planet with the same density",
+ "questions":[
+  {"q":"v<sub>e</sub> = &#8730;(2GM/R). For the same mass, a bigger radius gives",
+   "opts":["smaller v<sub>e</sub>","bigger v<sub>e</sub>","same v<sub>e</sub>","zero"],"ans":0,
+   "sol":"R in the denominator &#8594; <strong>smaller</strong>."},
+  {"q":"Put M = (4/3)&#960;R<sup>3</sup>&#961;. Then v<sub>e</sub> =",
+   "opts":["R&#8730;(8&#960;G&#961;/3), so v<sub>e</sub> &#8733; R for the same density","&#8730;(8&#960;G&#961;/3R)","R<sup>2</sup>&#8730;(G&#961;)","independent of R"],"ans":0,
+   "sol":"&#8730;(2G(4/3)&#960;R<sup>3</sup>&#961;/R) = <strong>R&#8730;(8&#960;G&#961;/3)</strong>. Same &#961; &#8594; v<sub>e</sub> &#8733; R."},
+  {"q":"<strong>Model 1.</strong> Same <strong>mass</strong>, radius 4 times. v<sub>e</sub> becomes",
+   "opts":["half","4 times","double","one-fourth"],"ans":0,
+   "sol":"v<sub>e</sub> &#8733; 1/&#8730;R &#8594; 1/&#8730;4 = <strong>half</strong>."},
+  {"q":"<strong>Model 2.</strong> Same <strong>density</strong>, radius half. Earth&#8217;s v<sub>e</sub> = 11.2 km/s. New v<sub>e</sub> =",
+   "opts":["5.6 km/s","22.4 km/s","7.9 km/s","11.2 km/s"],"ans":0,
+   "sol":"v<sub>e</sub> &#8733; R &#8594; <strong>5.6 km/s</strong>"},
+  {"tag":"DPP-13 &#183; Q5","fixed":true,
+   "q":"&#9733; The escape velocity from the earth is about 11 km/s. The escape velocity from a planet having twice the radius and the same mean density as the earth is",
+   "opts":["22.4 km/s","11 km/s","5.5 km/s","15.5 km/s"],"ans":0,
+   "sol":"Same density &#8594; v<sub>e</sub> &#8733; R &#8594; doubles &#8594; <strong>22.4 km/s</strong> &#8594; option (1).<br><em>(The question says 11, so strictly 22 km/s; the option uses 11.2. Same idea.)</em>"}
+ ]
+},
+
+/* ======================= DPP-14 · Escape energy / binding energy ======================= */
+{
+ "pill":"DPP-14","name":"Q1 &#183; KE needed to send a body to infinity",
+ "questions":[
+  {"q":"PE of mass m on the Earth&#8217;s surface is &#8722;GMm/R. To bring total energy up to zero, the KE needed is",
+   "opts":["GMm/R","2GMm/R","GMm/2R","zero"],"ans":0,
+   "sol":"KE &#8722; GMm/R = 0 &#8594; <strong>KE = GMm/R</strong>. This is the escape (binding) energy."},
+  {"q":"Writing GM = gR<sup>2</sup>, GMm/R =",
+   "opts":["mgR","mg/R","mgR<sup>2</sup>","mgR/2"],"ans":0,
+   "sol":"gR<sup>2</sup>m/R = <strong>mgR</strong>"},
+  {"q":"<strong>Model 1.</strong> Check with speed: &#189;mv<sub>e</sub><sup>2</sup> with v<sub>e</sub> = &#8730;(2gR) equals",
+   "opts":["mgR","2mgR","mgR/2","4mgR"],"ans":0,
+   "sol":"&#189;m(2gR) = <strong>mgR</strong> &#10003; Same answer two ways."},
+  {"q":"<strong>Model 2.</strong> Escape energy for a 2 kg body (gR = 6.4 &#215; 10<sup>7</sup> m<sup>2</sup>/s<sup>2</sup>) is",
+   "opts":["1.28 &#215; 10<sup>8</sup> J","6.4 &#215; 10<sup>7</sup> J","3.2 &#215; 10<sup>7</sup> J","2.56 &#215; 10<sup>8</sup> J"],"ans":0,
+   "sol":"mgR = 2 &#215; 6.4 &#215; 10<sup>7</sup> = <strong>1.28 &#215; 10<sup>8</sup> J</strong>"},
+  {"tag":"DPP-14 &#183; Q1","fixed":true,
+   "q":"&#9733; The kinetic energy needed to project a body of mass m from the surface of the earth (radius R) to infinity is",
+   "opts":["mgR/2","2mgR","mgR","mgR/4"],"ans":2,
+   "sol":"<strong>mgR</strong> &#8594; option (3)"}
+ ]
+},
+{
+ "pill":"DPP-14","name":"Q2 &#183; Escape energy from a height above Earth",
+ "questions":[
+  {"q":"A body at distance r from Earth&#8217;s centre needs extra energy to escape equal to",
+   "opts":["GMm/r","GMm/R","mgR","GMm/r<sup>2</sup>"],"ans":0,
+   "sol":"Its PE is &#8722;GMm/r. Bring it to zero &#8594; <strong>GMm/r</strong>."},
+  {"q":"&#8220;Height 4R<sub>e</sub> above the surface&#8221; means distance from the centre r =",
+   "opts":["5R<sub>e</sub>","4R<sub>e</sub>","3R<sub>e</sub>","R<sub>e</sub>"],"ans":0,
+   "sol":"r = R + h = <strong>5R<sub>e</sub></strong>"},
+  {"q":"<strong>Model 1.</strong> At height R<sub>e</sub> (r = 2R<sub>e</sub>), the escape energy is",
+   "opts":["mgR<sub>e</sub>/2","mgR<sub>e</sub>","mgR<sub>e</sub>/4","2mgR<sub>e</sub>"],"ans":0,
+   "sol":"GMm/2R = gR<sup>2</sup>m/2R = <strong>mgR/2</strong>"},
+  {"q":"<strong>Model 2.</strong> At height 2R<sub>e</sub>, the escape energy is",
+   "opts":["mgR<sub>e</sub>/3","mgR<sub>e</sub>/2","mgR<sub>e</sub>/9","mgR<sub>e</sub>/4"],"ans":0,
+   "sol":"r = 3R &#8594; <strong>mgR/3</strong>. Energy goes as 1/r (not 1/r<sup>2</sup>)."},
+  {"tag":"DPP-14 &#183; Q2","fixed":true,
+   "q":"&#9733; A body of mass m is at a distance 4R<sub>e</sub> above the earth&#8217;s surface. How much minimum energy should be given to it so that it may escape?",
+   "opts":["mgR<sub>e</sub>","2mgR<sub>e</sub>","mgR<sub>e</sub>/5","mgR<sub>e</sub>/16"],"ans":2,
+   "sol":"r = 5R<sub>e</sub> &#8594; GMm/5R<sub>e</sub> = <strong>mgR<sub>e</sub>/5</strong> &#8594; option (3)<br><br>mgR<sub>e</sub>/16 squares the distance by mistake; mgR<sub>e</sub>/4 forgets to add R."}
+ ]
+},
+{
+ "pill":"DPP-14","name":"Q3 &#183; KE more than the escape energy",
+ "questions":[
+  {"q":"Escape energy is",
+   "opts":["exactly enough KE to reach infinity and stop there","enough to reach the Moon","less than the binding energy","always 11.2 J"],"ans":0,
+   "sol":"With exactly the escape energy, the body reaches infinity with <strong>zero speed</strong>."},
+  {"q":"If KE is <strong>less</strong> than the escape energy, the body",
+   "opts":["rises, stops and falls back (or orbits)","escapes slowly","stops at infinity","moves with constant speed"],"ans":0,
+   "sol":"Total energy negative &#8594; bound &#8594; it <strong>comes back</strong>."},
+  {"q":"<strong>Model 1.</strong> KE exactly equal to the escape energy. At infinity the body",
+   "opts":["just reaches with zero speed","returns","has speed v<sub>e</sub>","never leaves"],"ans":0,
+   "sol":"E = 0 &#8594; <strong>zero speed at infinity</strong>."},
+  {"q":"<strong>Model 2.</strong> KE = 2 &#215; escape energy. KE left at infinity is",
+   "opts":["equal to the escape energy","zero","2 &#215; escape energy","half the escape energy"],"ans":0,
+   "sol":"Spend one &#8220;escape energy&#8221; climbing out, one is left &#8594; <strong>equal to the escape energy</strong>."},
+  {"tag":"DPP-14 &#183; Q3","fixed":true,
+   "q":"&#9733; If the kinetic energy of a body is greater than the escape energy, then",
+   "opts":["Body returns to earth surface","Body comes to rest at infinity","Body has residual velocity at infinity","None of these"],"ans":2,
+   "sol":"Extra KE stays as motion &#8594; <strong>residual velocity at infinity</strong> &#8594; option (3)"}
+ ]
+},
+{
+ "pill":"DPP-14","name":"Q4 &#183; Escape energy &#8212; number work",
+ "questions":[
+  {"q":"Escape energy from the surface =",
+   "opts":["mgR","mg/R","mgR<sup>2</sup>","&#189;mgR"],"ans":0,
+   "sol":"<strong>mgR</strong> (DPP-14 Q1)."},
+  {"q":"Its SI unit is",
+   "opts":["joule (kg m<sup>2</sup>/s<sup>2</sup>)","newton","watt","m/s"],"ans":0,
+   "sol":"kg &#215; m/s<sup>2</sup> &#215; m = kg m<sup>2</sup>/s<sup>2</sup> = <strong>J</strong>"},
+  {"q":"<strong>Model 1.</strong> For 1 kg (g = 9.8, R = 6.4 &#215; 10<sup>6</sup> m):",
+   "opts":["6.27 &#215; 10<sup>7</sup> J","6.27 &#215; 10<sup>6</sup> J","9.8 J","6.4 &#215; 10<sup>6</sup> J"],"ans":0,
+   "sol":"9.8 &#215; 6.4 &#215; 10<sup>6</sup> = 62.7 &#215; 10<sup>6</sup> = <strong>6.27 &#215; 10<sup>7</sup> J</strong>"},
+  {"q":"<strong>Model 2.</strong> For 100 kg:",
+   "opts":["6.27 &#215; 10<sup>9</sup> J","6.27 &#215; 10<sup>8</sup> J","6.27 &#215; 10<sup>10</sup> J","9.8 &#215; 10<sup>2</sup> J"],"ans":0,
+   "sol":"100 &#215; 6.27 &#215; 10<sup>7</sup> = <strong>6.27 &#215; 10<sup>9</sup> J</strong>"},
+  {"tag":"DPP-14 &#183; Q4","fixed":true,
+   "q":"&#9733; How much energy is needed to make a body of 500 kg escape from the earth? (g = 9.8 m/s<sup>2</sup>, radius of earth = 6.4 &#215; 10<sup>6</sup> m)",
+   "opts":["9.8 &#215; 10<sup>6</sup> J","6.4 &#215; 10<sup>8</sup> J","3.2 &#215; 10<sup>10</sup> J","27.4 &#215; 10<sup>12</sup> J"],"ans":2,
+   "sol":"500 &#215; 6.27 &#215; 10<sup>7</sup> = 3.14 &#215; 10<sup>10</sup> &#8776; <strong>3.2 &#215; 10<sup>10</sup> J</strong> &#8594; option (3)"}
+ ]
+},
+{
+ "pill":"DPP-14","name":"Q5 &#183; Barometer on the Moon",
+ "questions":[
+  {"q":"A barometer measures",
+   "opts":["the pressure of the air above it","gravity","temperature","the Moon&#8217;s mass"],"ans":0,
+   "sol":"Barometer = <strong>air pressure</strong>. No air, no pressure."},
+  {"q":"The Moon has no atmosphere because",
+   "opts":["its escape speed is low, so gas molecules escaped long ago","it has no gravity at all","it is too hot","sunlight pushes air away"],"ans":0,
+   "sol":"Moon&#8217;s v<sub>e</sub> &#8776; 2.4 km/s. Fast gas molecules exceeded it and <strong>escaped</strong>."},
+  {"q":"<strong>Model 1.</strong> A barometer inside a perfect vacuum chamber reads",
+   "opts":["zero","76 cm of Hg","more than 76 cm","cannot work"],"ans":0,
+   "sol":"No air pressing &#8594; <strong>zero</strong>."},
+  {"q":"<strong>Model 2.</strong> Why can Earth hold air but the Moon cannot?",
+   "opts":["Earth&#8217;s escape speed (11.2 km/s) is much higher than typical gas speeds; the Moon&#8217;s (2.4 km/s) is not","Earth is closer to the Sun","the Moon has no magnetic field only","Earth rotates faster"],"ans":0,
+   "sol":"It is all about <strong>escape speed vs molecular speed</strong> (links to DPP-01 Q4)."},
+  {"tag":"DPP-14 &#183; Q5","fixed":true,
+   "q":"&#9733; The reading of a barometer on the moon would be",
+   "opts":["zero","more than earth&#8217;s pressure","less than earth&#8217;s pressure","None of these"],"ans":0,
+   "sol":"No atmosphere &#8594; <strong>zero</strong> &#8594; option (1)"}
+ ]
+},
+
+/* ======================= DPP-15 · Kepler's first law ======================= */
+{
+ "pill":"DPP-15","name":"Q1 &#183; Shape of a planet&#8217;s orbit",
+ "questions":[
+  {"q":"An ellipse has",
+   "opts":["two foci; the sum of distances from any point to the two foci is constant","one centre and no foci","one focus","no fixed points"],"ans":0,
+   "sol":"Ellipse: <strong>two foci</strong>. A circle is an ellipse where both foci sit at the centre."},
+  {"q":"A circle is",
+   "opts":["a special ellipse with both foci at the centre","not related to an ellipse","a parabola","a hyperbola"],"ans":0,
+   "sol":"<strong>Special ellipse</strong> (eccentricity 0)."},
+  {"q":"<strong>Model 1.</strong> Kepler&#8217;s first law says every planet moves in",
+   "opts":["an ellipse with the Sun at one focus","a circle with the Sun at the centre","a straight line","a parabola"],"ans":0,
+   "sol":"<strong>Ellipse, Sun at one focus</strong>."},
+  {"q":"<strong>Model 2.</strong> Is the Sun at the centre of the ellipse?",
+   "diagram":DIAGRAMS.ellipseOrbit({points:[]}),
+   "opts":["No &#8212; it is at a focus, off-centre","Yes","Only for Earth","Only at aphelion"],"ans":0,
+   "sol":"<strong>At a focus</strong>, not the centre. That is why the distance changes during the year."},
+  {"tag":"DPP-15 &#183; Q1","fixed":true,
+   "q":"&#9733; The orbit of a planet around a star is",
+   "opts":["A circle","An ellipse","A parabola","A straight line"],"ans":1,
+   "sol":"<strong>An ellipse</strong> &#8594; option (2)"}
+ ]
+},
+{
+ "pill":"DPP-15","name":"Q2 &#183; What Kepler discovered",
+ "questions":[
+  {"q":"Kepler built his laws using",
+   "opts":["Tycho Brahe&#8217;s careful observations of planets","Newton&#8217;s laws","experiments in a lab","Einstein&#8217;s theory"],"ans":0,
+   "sol":"From <strong>Tycho Brahe&#8217;s</strong> data. Kepler&#8217;s laws were found from observation, not derived."},
+  {"q":"The laws of motion (F = ma, etc.) were given by",
+   "opts":["Newton","Kepler","Galileo","Brahe"],"ans":0,
+   "sol":"<strong>Newton</strong>. Later, Newton&#8217;s law of gravitation explained Kepler&#8217;s laws."},
+  {"q":"<strong>Model 1.</strong> How many laws did Kepler give?",
+   "opts":["3","2","4","1"],"ans":0,
+   "sol":"<strong>Three</strong>: orbits, areas, periods."},
+  {"q":"<strong>Model 2.</strong> Kepler&#8217;s laws describe",
+   "opts":["how planets move around the Sun","how bodies fall","how heat flows","how light bends"],"ans":0,
+   "sol":"<strong>Planetary motion</strong>."},
+  {"tag":"DPP-15 &#183; Q2","fixed":true,
+   "q":"&#9733; Kepler discovered",
+   "opts":["Laws of motion","Laws of rotational motion","Laws of planetary motion","Laws of curvilinear motion"],"ans":2,
+   "sol":"<strong>Laws of planetary motion</strong> &#8594; option (3)"}
+ ]
+},
+{
+ "pill":"DPP-15","name":"Q3 &#183; Names of Kepler&#8217;s laws",
+ "questions":[
+  {"q":"Kepler&#8217;s second law is called",
+   "opts":["the law of areas","the law of orbits","the law of periods","the law of gravity"],"ans":0,
+   "sol":"2nd = <strong>law of areas</strong> (equal areas in equal times)."},
+  {"q":"Kepler&#8217;s third law is called",
+   "opts":["the law of periods","the law of areas","the law of orbits","the law of inertia"],"ans":0,
+   "sol":"3rd = <strong>law of periods</strong> (T<sup>2</sup> &#8733; a<sup>3</sup>)."},
+  {"q":"<strong>Model 1.</strong> &#8220;T<sup>2</sup> &#8733; a<sup>3</sup>&#8221; is which law?",
+   "opts":["law of periods (3rd)","law of areas","law of orbits","law of gravity"],"ans":0,
+   "sol":"<strong>3rd law, periods</strong>."},
+  {"q":"<strong>Model 2.</strong> &#8220;The line from the Sun to a planet sweeps equal areas in equal times&#8221; is",
+   "opts":["the law of areas (2nd)","the law of orbits","the law of periods","Newton&#8217;s 2nd law"],"ans":0,
+   "sol":"<strong>2nd law, areas</strong>."},
+  {"tag":"DPP-15 &#183; Q3","fixed":true,
+   "q":"&#9733; Kepler&#8217;s first law is known as",
+   "opts":["The law of gravity","The law of areas","The law of periods","The law of orbits"],"ans":3,
+   "sol":"1st = <strong>law of orbits</strong> &#8594; option (4)"}
+ ]
+},
+{
+ "pill":"DPP-15","name":"Q4 &#183; The Sun sits at a focus",
+ "questions":[
+  {"q":"Perihelion and aphelion are",
+   "opts":["the nearest and farthest points of the orbit from the Sun","two foci","the centre and the Sun","the top and bottom of the ellipse"],"ans":0,
+   "sol":"<strong>Perihelion = nearest, aphelion = farthest.</strong>"},
+  {"q":"In a planet&#8217;s orbit, one focus is occupied by",
+   "opts":["the Sun","the planet","nothing","the Moon"],"ans":0,
+   "sol":"<strong>The Sun</strong>. The other focus is empty."},
+  {"q":"<strong>Model 1.</strong> The second focus of a planet&#8217;s orbit contains",
+   "opts":["nothing &#8212; it is an empty point","another star","the planet","the centre of mass of the galaxy"],"ans":0,
+   "sol":"<strong>Empty</strong>. It is only a geometric point."},
+  {"q":"<strong>Model 2.</strong> Perihelion lies",
+   "opts":["at the end of the major axis on the Sun&#8217;s side","at the centre","at the empty focus","on the minor axis"],"ans":0,
+   "sol":"<strong>End of the major axis nearest the Sun</strong>."},
+  {"tag":"DPP-15 &#183; Q4","fixed":true,
+   "q":"&#9733; When a planet orbits the sun, one of the foci of the elliptical orbit is",
+   "opts":["The axis","The perihelion","The center","The sun"],"ans":3,
+   "sol":"<strong>The sun</strong> &#8594; option (4)"}
+ ]
+},
+
+/* ======================= DPP-16 · Kepler's second law ======================= */
+{
+ "pill":"DPP-16","name":"Q1 &#183; Where is the planet&#8217;s KE maximum?",
+ "questions":[
+  {"q":"At the nearest and farthest points, velocity is perpendicular to the radius. Conservation of angular momentum gives",
+   "opts":["v<sub>p</sub>r<sub>p</sub> = v<sub>a</sub>r<sub>a</sub>","v<sub>p</sub>/r<sub>p</sub> = v<sub>a</sub>/r<sub>a</sub>","v<sub>p</sub> = v<sub>a</sub>","v<sub>p</sub>r<sub>p</sub><sup>2</sup> = v<sub>a</sub>r<sub>a</sub><sup>2</sup>"],"ans":0,
+   "sol":"L = mvr there &#8594; <strong>v<sub>p</sub>r<sub>p</sub> = v<sub>a</sub>r<sub>a</sub></strong>"},
+  {"q":"So the planet moves fastest",
+   "opts":["where it is closest to the Sun","where it is farthest","at the same speed everywhere","at the ends of the minor axis"],"ans":0,
+   "sol":"v &#8733; 1/r at these points &#8594; <strong>fastest when closest</strong>."},
+  {"q":"<strong>Model 1.</strong> r<sub>a</sub> = 3r<sub>p</sub>. Then v<sub>p</sub>/v<sub>a</sub> =",
+   "opts":["3","1/3","9","1"],"ans":0,
+   "sol":"v<sub>p</sub>/v<sub>a</sub> = r<sub>a</sub>/r<sub>p</sub> = <strong>3</strong>"},
+  {"q":"<strong>Model 2.</strong> Same orbit. KE<sub>p</sub>/KE<sub>a</sub> =",
+   "opts":["9","3","1/9","1"],"ans":0,
+   "sol":"KE &#8733; v<sup>2</sup> &#8594; 3<sup>2</sup> = <strong>9</strong>"},
+  {"tag":"DPP-16 &#183; Q1","fixed":true,
+   "q":"&#9733; The figure shows a planet in an elliptical orbit around the sun S. Where is the kinetic energy maximum?",
+   "diagram":DIAGRAMS.ellipseOrbit({sunLabel:'S',points:[{t:105,l:'P&#8321;'},{t:-40,l:'P&#8322;',dy:20},{t:0,l:'P&#8323;',dx:16,dy:4},{t:180,l:'P&#8324;',dx:-16,dy:4}]}),
+   "opts":["P<sub>1</sub>","P<sub>2</sub>","P<sub>3</sub>","P<sub>4</sub>"],"ans":3,
+   "sol":"P<sub>4</sub> is closest to S &#8594; fastest &#8594; KE maximum &#8594; <strong>P<sub>4</sub></strong> &#8594; option (4)"}
+ ]
+},
+{
+ "pill":"DPP-16","name":"Q2 &#183; Why the planet&#8217;s speed changes",
+ "questions":[
+  {"q":"Gravity on a planet always points towards the Sun. Its torque about the Sun is",
+   "opts":["zero (force passes through the Sun)","maximum","equal to GMm/r","changing direction"],"ans":0,
+   "sol":"Central force &#8594; line of action through the Sun &#8594; <strong>&#964; = 0</strong>."},
+  {"q":"If the torque is zero,",
+   "opts":["angular momentum stays constant","linear momentum stays constant","speed stays constant","KE stays constant"],"ans":0,
+   "sol":"&#964; = dL/dt = 0 &#8594; <strong>L constant</strong>."},
+  {"q":"<strong>Model 1.</strong> Is the planet&#8217;s linear momentum conserved?",
+   "opts":["No &#8212; gravity acts on it, so its velocity keeps changing","Yes","Only at perihelion","Only in a circle"],"ans":0,
+   "sol":"Net force &#8800; 0 &#8594; <strong>p changes</strong> (direction always, size too in an ellipse)."},
+  {"q":"<strong>Model 2.</strong> Because L = mvr<sub>&#8869;</sub> is fixed, when r gets smaller v must",
+   "opts":["increase","decrease","stay the same","become zero"],"ans":0,
+   "sol":"Product fixed &#8594; <strong>v increases</strong> as r decreases."},
+  {"tag":"DPP-16 &#183; Q2","fixed":true,
+   "q":"&#9733; The variation in the speed of a planet in its orbit about the sun can be explained on the basis of the conservation of",
+   "opts":["Angular kinetic energy","Linear momentum","Angular momentum","None of these"],"ans":2,
+   "sol":"<strong>Angular momentum</strong> &#8594; option (3)"}
+ ]
+},
+{
+ "pill":"DPP-16","name":"Q3 &#183; Angular momentum at aphelion and perihelion (vectors)",
+ "questions":[
+  {"q":"For a planet, angular momentum about the Sun is conserved",
+   "opts":["in size and in direction (it is a constant vector)","only in size","only in direction","not at all"],"ans":0,
+   "sol":"Zero torque &#8594; dL&#8407;/dt = 0 &#8594; the <strong>whole vector</strong> stays fixed."},
+  {"q":"The direction of L&#8407; for an orbiting planet is",
+   "opts":["perpendicular to the plane of the orbit, the same all the way round","along the velocity","towards the Sun","changing every moment"],"ans":0,
+   "sol":"r&#8407; &#215; p&#8407; is <strong>perpendicular to the orbit plane</strong>; the planet keeps going round the same way, so it never flips."},
+  {"q":"<strong>Model 1.</strong> Is L&#8407;<sub>a</sub> = &#8722;L&#8407;<sub>p</sub>?",
+   "opts":["No &#8212; they are equal, not opposite","Yes","Only in a circle","Only if the orbit is flat"],"ans":0,
+   "sol":"Both point the same way &#8594; L&#8407;<sub>a</sub> = +L&#8407;<sub>p</sub>. <strong>Not opposite.</strong>"},
+  {"q":"<strong>Model 2.</strong> r&#8407;<sub>a</sub> and r&#8407;<sub>p</sub> point in opposite directions. With L&#8407; the same, is r&#8407;<sub>a</sub> &#215; L&#8407;<sub>a</sub> = r&#8407;<sub>p</sub> &#215; L&#8407;<sub>p</sub>?",
+   "diagram":DIAGRAMS.ellipseOrbit({sunLabel:'Earth',points:[{t:180,l:'P',dx:-12,dy:4},{t:0,l:'A',dx:12,dy:4}],lines:[180,0]}),
+   "opts":["No &#8212; they point in opposite directions (and differ in size)","Yes, always","Only at perihelion","Only for circles"],"ans":0,
+   "sol":"Opposite r&#8407; with the same L&#8407; &#8594; the cross products point <strong>opposite ways</strong>. So (iii) is false."},
+  {"tag":"DPP-16 &#183; Q3","fixed":true,
+   "q":"&#9733; A satellite orbits the Earth as shown. L<sub>a</sub> and L<sub>p</sub> are its angular momenta about the Earth at aphelion and perihelion. Which relations are true? (i) L&#8407;<sub>a</sub> = L&#8407;<sub>p</sub> (ii) L&#8407;<sub>a</sub> = &#8722;L&#8407;<sub>p</sub> (iii) r&#8407;<sub>a</sub> &#215; L&#8407;<sub>a</sub> = r&#8407;<sub>p</sub> &#215; L&#8407;<sub>p</sub>",
+   "opts":["(i) only","(ii) only","(iii) only","(i) and (iii)"],"ans":0,
+   "sol":"(i) true, (ii) false (Model 1), (iii) false (Model 2) &#8594; <strong>(i) only</strong> &#8594; option (1)"}
+ ]
+},
+{
+ "pill":"DPP-16","name":"Q4 &#183; Angular velocity at the farthest point",
+ "questions":[
+  {"q":"At the nearest and farthest points (v &#8869; r), angular momentum is",
+   "opts":["L = mr<sup>2</sup>&#969;","L = mr&#969;","L = m&#969;/r","L = mr<sup>2</sup>/&#969;"],"ans":0,
+   "sol":"v = r&#969; &#8594; L = m(r&#969;)r = <strong>mr<sup>2</sup>&#969;</strong>"},
+  {"q":"L constant means",
+   "opts":["&#969; &#8733; 1/r<sup>2</sup>","&#969; &#8733; 1/r","&#969; &#8733; r","&#969; constant"],"ans":0,
+   "sol":"r<sup>2</sup>&#969; fixed &#8594; <strong>&#969; &#8733; 1/r<sup>2</sup></strong>. (Speed v goes as 1/r; angular speed as 1/r<sup>2</sup>.)"},
+  {"q":"<strong>Model 1.</strong> r<sub>max</sub> = 2r<sub>min</sub>. The speed at the farthest point is",
+   "opts":["half the nearest speed","one-fourth","double","the same"],"ans":0,
+   "sol":"v &#8733; 1/r &#8594; <strong>half</strong>"},
+  {"q":"<strong>Model 2.</strong> Same orbit. The angular velocity at the farthest point is",
+   "opts":["&#969;/4","&#969;/2","4&#969;","2&#969;"],"ans":0,
+   "sol":"&#969; &#8733; 1/r<sup>2</sup> &#8594; (1/2)<sup>2</sup> = <strong>&#969;/4</strong>"},
+  {"tag":"DPP-16 &#183; Q4","fixed":true,
+   "q":"&#9733; A planet revolves round the sun in an elliptical orbit. Its closest distance is r<sub>min</sub> and farthest is r<sub>max</sub>. If the orbital angular velocity when nearest is &#969;, the angular velocity at the farthest point is",
+   "opts":["&#8730;(r<sub>min</sub>/r<sub>max</sub>) &#969;","&#8730;(r<sub>max</sub>/r<sub>min</sub>) &#969;","(r<sub>max</sub>/r<sub>min</sub>)<sup>2</sup> &#969;","(r<sub>min</sub>/r<sub>max</sub>)<sup>2</sup> &#969;"],"ans":3,
+   "sol":"r<sub>min</sub><sup>2</sup>&#969; = r<sub>max</sub><sup>2</sup>&#969;&#8242; &#8594; <strong>&#969;&#8242; = (r<sub>min</sub>/r<sub>max</sub>)<sup>2</sup>&#969;</strong> &#8594; option (4)"}
+ ]
+},
+{
+ "pill":"DPP-16","name":"Q5 &#183; Time taken on the near half vs the far half",
+ "questions":[
+  {"q":"Kepler&#8217;s 2nd law: areal velocity is constant. So the time to sweep an area is",
+   "opts":["proportional to that area","the same for every arc","proportional to arc length","proportional to speed"],"ans":0,
+   "sol":"Equal areas in equal times &#8594; <strong>time &#8733; area swept</strong>."},
+  {"q":"Near the Sun, the planet moves",
+   "opts":["faster","slower","at the same speed","backwards"],"ans":0,
+   "sol":"<strong>Faster</strong> (DPP-16 Q1)."},
+  {"q":"<strong>Model 1.</strong> The line through the Sun cuts the ellipse into two parts. The part on the Sun&#8217;s side sweeps",
+   "opts":["less area, so it takes less time","more area","equal area","no area"],"ans":0,
+   "sol":"The Sun is off-centre, so the Sun-side part is the <strong>smaller area &#8594; less time</strong>."},
+  {"q":"<strong>Model 2.</strong> Two arcs sweep equal areas. The times taken are",
+   "opts":["equal","more for the near arc","more for the far arc","depends on the arc length"],"ans":0,
+   "sol":"Equal areas &#8594; <strong>equal times</strong>, even though the arc lengths differ."},
+  {"tag":"DPP-16 &#183; Q5","fixed":true,
+   "q":"&#9733; A planet revolves around the sun in the elliptical path shown (sun S near A). The correct option is",
+   "diagram":DIAGRAMS.ellipseOrbit({sunLabel:'S',cross:true,points:[{t:180,l:'A',dx:-12,dy:4},{t:90,l:'B'},{t:0,l:'C',dx:12,dy:4},{t:270,l:'D',dy:18}]}),
+   "opts":["The time taken in travelling DAB is less than that for BCD","The time taken in travelling DAB is greater than that for BCD","The time taken in travelling CDA is less than that for ABC","The time taken in travelling CDA is greater than that for ABC"],"ans":0,
+   "sol":"DAB is the half near S: smaller area swept, faster speed &#8594; <strong>less time</strong> &#8594; option (1).<br>CDA and ABC are symmetric about the major axis &#8594; equal times, so (3) and (4) are false."}
+ ]
+},
+{
+ "pill":"DPP-16","name":"Q6 &#183; What stays constant in an elliptical orbit",
+ "questions":[
+  {"q":"Areal velocity of a planet is",
+   "opts":["dA/dt = L/2m","dA/dt = v/r","dA/dt = &#969;r","dA/dt = mv"],"ans":0,
+   "sol":"Small triangle area = &#189; r &#215; (v dt) sin&#952; &#8594; <strong>dA/dt = L/2m</strong>."},
+  {"q":"Since L is conserved, dA/dt is",
+   "opts":["constant","increasing","decreasing","zero"],"ans":0,
+   "sol":"L and m fixed &#8594; <strong>constant</strong>. This is the 2nd law."},
+  {"q":"<strong>Model 1.</strong> Is the planet&#8217;s speed constant in an ellipse?",
+   "opts":["No","Yes","Only at the ends","Only near the Sun"],"ans":0,
+   "sol":"<strong>No</strong> &#8212; fast near, slow far."},
+  {"q":"<strong>Model 2.</strong> Is the angular velocity constant in an ellipse?",
+   "opts":["No &#8212; &#969; &#8733; 1/r<sup>2</sup>","Yes","Only at perihelion","Only for circles"],"ans":0,
+   "sol":"<strong>No</strong>. Only in a circle (r fixed) would &#969; be constant."},
+  {"tag":"DPP-16 &#183; Q6","fixed":true,
+   "q":"&#9733; In an elliptical orbit under gravitational force, in general,",
+   "opts":["Tangential velocity is constant","Angular velocity is constant","Radial velocity is constant","Areal velocity is constant"],"ans":3,
+   "sol":"<strong>Areal velocity</strong> &#8594; option (4)"}
+ ]
+},
+
+/* ======================= DPP-17 · Kepler's third law ======================= */
+{
+ "pill":"DPP-17","name":"Q1 &#183; Ratio of periods from ratio of radii",
+ "questions":[
+  {"q":"Kepler&#8217;s third law:",
+   "opts":["T<sup>2</sup> &#8733; r<sup>3</sup>","T &#8733; r","T<sup>3</sup> &#8733; r<sup>2</sup>","T &#8733; r<sup>2</sup>"],"ans":0,
+   "sol":"<strong>T<sup>2</sup> &#8733; r<sup>3</sup></strong> (r = mean radius / semi-major axis)."},
+  {"q":"Taking the square root,",
+   "opts":["T &#8733; r<sup>3/2</sup>","T &#8733; r<sup>2/3</sup>","T &#8733; r<sup>1/2</sup>","T &#8733; r<sup>3</sup>"],"ans":0,
+   "sol":"<strong>T &#8733; r<sup>3/2</sup></strong>"},
+  {"q":"<strong>Model 1.</strong> Orbit radius made 4 times. Period becomes",
+   "opts":["8 times","4 times","16 times","2 times"],"ans":0,
+   "sol":"4<sup>3/2</sup> = (&#8730;4)<sup>3</sup> = 2<sup>3</sup> = <strong>8</strong>"},
+  {"q":"<strong>Model 2.</strong> Orbit radius made 9 times. Period becomes",
+   "opts":["27 times","9 times","81 times","3 times"],"ans":0,
+   "sol":"9<sup>3/2</sup> = 3<sup>3</sup> = <strong>27</strong>"},
+  {"tag":"DPP-17 &#183; Q1","fixed":true,
+   "q":"&#9733; Two planets move around the sun. Their periods are T<sub>1</sub>, T<sub>2</sub> and mean orbit radii r<sub>1</sub>, r<sub>2</sub>. The ratio T<sub>1</sub>/T<sub>2</sub> is",
+   "opts":["(r<sub>1</sub>/r<sub>2</sub>)<sup>1/2</sup>","r<sub>1</sub>/r<sub>2</sub>","(r<sub>1</sub>/r<sub>2</sub>)<sup>2/3</sup>","(r<sub>1</sub>/r<sub>2</sub>)<sup>3/2</sup>"],"ans":3,
+   "sol":"<strong>(r<sub>1</sub>/r<sub>2</sub>)<sup>3/2</sup></strong> &#8594; option (4)"}
+ ]
+},
+{
+ "pill":"DPP-17","name":"Q2 &#183; Slope of the T<sup>2</sup>&#8211;r<sup>3</sup> graph",
+ "questions":[
+  {"q":"For a satellite in a circular orbit, gravity gives the centripetal force:",
+   "opts":["GMm/r<sup>2</sup> = m&#969;<sup>2</sup>r","GMm/r = m&#969;<sup>2</sup>r","GMm/r<sup>2</sup> = m&#969;r","GM/r = &#969;<sup>2</sup>"],"ans":0,
+   "sol":"<strong>GMm/r<sup>2</sup> = m&#969;<sup>2</sup>r</strong>"},
+  {"q":"Put &#969; = 2&#960;/T. Then",
+   "opts":["T<sup>2</sup> = (4&#960;<sup>2</sup>/GM) r<sup>3</sup>","T<sup>2</sup> = (GM/4&#960;<sup>2</sup>) r<sup>3</sup>","T = 2&#960;r/GM","T<sup>2</sup> = 4&#960;<sup>2</sup>GMr<sup>3</sup>"],"ans":0,
+   "sol":"GM/r<sup>3</sup> = 4&#960;<sup>2</sup>/T<sup>2</sup> &#8594; <strong>T<sup>2</sup> = (4&#960;<sup>2</sup>/GM) r<sup>3</sup></strong>"},
+  {"q":"<strong>Model 1.</strong> Does the slope depend on the satellite&#8217;s mass?",
+   "opts":["No &#8212; only on M, the mass of the central body","Yes","Only for heavy satellites","Only for light satellites"],"ans":0,
+   "sol":"m cancelled. Slope = 4&#960;<sup>2</sup>/GM &#8594; <strong>only M</strong>."},
+  {"q":"<strong>Model 2.</strong> For satellites of a planet 4 times heavier than Earth, the slope of T<sup>2</sup> vs r<sup>3</sup> is",
+   "opts":["1/4 of Earth&#8217;s","4 times","16 times","the same"],"ans":0,
+   "sol":"Slope &#8733; 1/M &#8594; <strong>1/4</strong>"},
+  {"tag":"DPP-17 &#183; Q2","fixed":true,
+   "q":"&#9733; If a graph is plotted between T<sup>2</sup> and r<sup>3</sup> for a satellite, the coefficient of r<sup>3</sup> will be",
+   "opts":["4&#960;<sup>2</sup>/GM","GM/4&#960;<sup>2</sup>","4&#960;GM","Zero"],"ans":0,
+   "sol":"<strong>4&#960;<sup>2</sup>/GM</strong> &#8594; option (1)"}
+ ]
+},
+{
+ "pill":"DPP-17","name":"Q3 &#183; Length of a year on another planet",
+ "questions":[
+  {"q":"For two planets of the same Sun, T<sub>2</sub>/T<sub>1</sub> =",
+   "opts":["(r<sub>2</sub>/r<sub>1</sub>)<sup>3/2</sup>","(r<sub>2</sub>/r<sub>1</sub>)<sup>2</sup>","r<sub>2</sub>/r<sub>1</sub>","(r<sub>1</sub>/r<sub>2</sub>)<sup>3/2</sup>"],"ans":0,
+   "sol":"<strong>(r<sub>2</sub>/r<sub>1</sub>)<sup>3/2</sup></strong>"},
+  {"q":"2<sup>3/2</sup> is about",
+   "opts":["2.83","3","1.41","8"],"ans":0,
+   "sol":"2<sup>3/2</sup> = 2&#8730;2 = 2 &#215; 1.414 &#8776; <strong>2.83</strong>"},
+  {"q":"<strong>Model 1.</strong> A planet&#8217;s orbit radius is 4 times Earth&#8217;s. Its year is",
+   "opts":["8 years","4 years","16 years","2 years"],"ans":0,
+   "sol":"4<sup>3/2</sup> = <strong>8 years</strong>"},
+  {"q":"<strong>Model 2.</strong> A planet&#8217;s orbit radius is 1/4 of Earth&#8217;s. Its year is",
+   "opts":["1/8 year","1/4 year","1/16 year","1/2 year"],"ans":0,
+   "sol":"(1/4)<sup>3/2</sup> = <strong>1/8 year</strong>"},
+  {"tag":"DPP-17 &#183; Q3","fixed":true,
+   "q":"&#9733; The mean radius of Earth&#8217;s orbit around the sun is 6 &#215; 10<sup>10</sup> m and the mean radius of Mercury&#8217;s is 1.2 &#215; 10<sup>11</sup> m. Calculate the length of a year of Mercury.",
+   "opts":["2.35 years","1.85 years","2.82 years","2.75 years"],"ans":2,
+   "sol":"Ratio = 1.2 &#215; 10<sup>11</sup>/6 &#215; 10<sup>10</sup> = 2 &#8594; 2<sup>3/2</sup> &#8776; <strong>2.82 years</strong> &#8594; option (3)<br><em>(The numbers are made up &#8212; real Mercury is closer to the Sun than Earth. Use the data as given.)</em>"}
+ ]
+},
+{
+ "pill":"DPP-17","name":"Q4 &#183; Kepler&#8217;s third law with frequency",
+ "questions":[
+  {"q":"Frequency of revolution n and period T are related by",
+   "opts":["n = 1/T","n = T","n = 2&#960;T","n = T<sup>2</sup>"],"ans":0,
+   "sol":"<strong>n = 1/T</strong> (rounds per unit time)."},
+  {"q":"From T<sup>2</sup>/d<sup>3</sup> = constant, with T = 1/n, which is constant?",
+   "opts":["n<sup>2</sup>d<sup>3</sup>","n<sup>2</sup>/d<sup>3</sup>","nd<sup>3</sup>","n<sup>3</sup>d<sup>2</sup>"],"ans":0,
+   "sol":"(1/n<sup>2</sup>)/d<sup>3</sup> = const &#8594; <strong>n<sup>2</sup>d<sup>3</sup> = const</strong>"},
+  {"q":"<strong>Model 1.</strong> Distance from the Sun made 4 times. Frequency becomes",
+   "opts":["1/8","1/4","8 times","1/16"],"ans":0,
+   "sol":"n &#8733; d<sup>&#8722;3/2</sup> &#8594; 4<sup>&#8722;3/2</sup> = <strong>1/8</strong>"},
+  {"q":"<strong>Model 2.</strong> Planet A: n<sub>A</sub>, d. Planet B: d<sub>B</sub> = 9d. Then n<sub>B</sub> =",
+   "opts":["n<sub>A</sub>/27","n<sub>A</sub>/9","27n<sub>A</sub>","n<sub>A</sub>/3"],"ans":0,
+   "sol":"9<sup>&#8722;3/2</sup> = 1/27 &#8594; <strong>n<sub>A</sub>/27</strong>"},
+  {"tag":"DPP-17 &#183; Q4","fixed":true,
+   "q":"&#9733; Two planets are at mean distances d<sub>1</sub> and d<sub>2</sub> from the sun and their frequencies are n<sub>1</sub> and n<sub>2</sub>. Then",
+   "opts":["n<sub>1</sub><sup>2</sup>d<sub>1</sub><sup>2</sup> = n<sub>2</sub><sup>2</sup>d<sub>2</sub><sup>2</sup>","n<sub>2</sub><sup>2</sup>d<sub>2</sub><sup>3</sup> = n<sub>1</sub><sup>2</sup>d<sub>1</sub><sup>3</sup>","n<sub>1</sub>d<sub>1</sub><sup>2</sup> = n<sub>2</sub>d<sub>2</sub><sup>2</sup>","n<sub>1</sub><sup>2</sup>d<sub>1</sub> = n<sub>2</sub><sup>2</sup>d<sub>2</sub>"],"ans":1,
+   "sol":"n<sup>2</sup>d<sup>3</sup> is the same for both &#8594; <strong>option (2)</strong>"}
+ ]
+},
+{
+ "pill":"DPP-17","name":"Q5 &#183; Period of a new planet in Earth days",
+ "questions":[
+  {"q":"Earth&#8217;s period is",
+   "opts":["365 days","24 hours","30 days","27 days"],"ans":0,
+   "sol":"Earth&#8217;s year = <strong>365 days</strong>. Use it as T<sub>1</sub>."},
+  {"q":"T<sub>new</sub> = 365 &#215; (r<sub>new</sub>/r<sub>E</sub>)<sup>3/2</sup>. This works because",
+   "opts":["both planets go round the same Sun","both planets have the same mass","both orbits are equal","the formula works for any two bodies"],"ans":0,
+   "sol":"T<sup>2</sup>/r<sup>3</sup> = 4&#960;<sup>2</sup>/GM<sub>Sun</sub> &#8212; <strong>same Sun</strong>, same constant."},
+  {"q":"<strong>Model 1.</strong> A planet at 4 times Earth&#8217;s orbital radius has a period of",
+   "opts":["2920 days","1460 days","5840 days","730 days"],"ans":0,
+   "sol":"8 &#215; 365 = <strong>2920 days</strong>"},
+  {"q":"<strong>Model 2.</strong> A planet at 1/4 Earth&#8217;s orbital radius has a period of about",
+   "opts":["46 days","91 days","23 days","183 days"],"ans":0,
+   "sol":"365/8 &#8776; <strong>46 days</strong>"},
+  {"tag":"DPP-17 &#183; Q5","fixed":true,
+   "q":"&#9733; A new planet is discovered rotating around the sun with orbital radius double that of Earth. What will be its time period (in Earth&#8217;s days)?",
+   "opts":["1032","1023","1024","1043"],"ans":0,
+   "sol":"2<sup>3/2</sup> &#215; 365 = 2.828 &#215; 365 &#8776; <strong>1032 days</strong> &#8594; option (1)"}
+ ]
+}
+
+];
+
+
+const STORAGE_KEY = 'padipucast_gravitation_partD_ladder_v1';
+
+function loadAnswers(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed) && parsed.length === TOPICS.length) return parsed;
+    }
+  }catch(e){}
+  return TOPICS.map(t=>Array(t.questions.length).fill(null));
+}
+function saveAnswers(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); }catch(e){} }
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+const TOPICS_SHUFFLED = TOPICS.map((t,ti)=>({
+  ...t, topicIdx:ti,
+  questions:t.questions.map((raw)=>{
+    const indexed = raw.opts.map((o,i)=>({text:o, isCorrect:i===raw.ans}));
+    if(!raw.fixed) shuffle(indexed);
+    return{fixed:!!raw.fixed, q:raw.q, diagram:raw.diagram||null, opts:indexed.map(o=>o.text), ans:indexed.findIndex(o=>o.isCorrect), sol:raw.sol, tag:raw.tag||'', note:raw.note||'', yt:raw.yt||''};
+  })
+}));
+
+let answers = loadAnswers();
+let curTopic = null, curQ = 0;
+
+const homeScreen=document.getElementById('home-screen');
+const qScreen=document.getElementById('q-screen');
+const backBtn=document.getElementById('back-btn');
+const topicGrid=document.getElementById('topic-grid');
+const qsTopicLbl=document.getElementById('qs-topic-label');
+const qsTitle=document.getElementById('qs-title');
+const qSelector=document.getElementById('q-selector');
+const qLabel=document.getElementById('q-label');
+const qText=document.getElementById('q-text');
+const qDiagram=document.getElementById('q-diagram');
+const optionsDiv=document.getElementById('options');
+const solWrap=document.getElementById('sol-wrap');
+const solBox=document.getElementById('sol-box');
+const feedbackEl=document.getElementById('feedback');
+const showAnsBtn=document.getElementById('show-ans-btn');
+const prevBtn=document.getElementById('prev-btn');
+const nextBtn=document.getElementById('next-btn');
+const scScore=document.getElementById('sc-score');
+const scTotal=document.getElementById('sc-total');
+const scAtt=document.getElementById('sc-att');
+const ytTrigger=document.getElementById('yt-trigger');
+const ytCorner=document.getElementById('yt-corner');
+const ytInput=document.getElementById('yt-input');
+const ytEmbed=document.getElementById('yt-embed');
+const clearModal=document.getElementById('clear-modal');
+const homeProgress=document.getElementById('home-progress');
+const toastEl=document.getElementById('toast');
+
+function totalQuestions(){ return TOPICS.reduce((s,t)=>s+t.questions.length,0); }
+
+function buildHome(){
+  topicGrid.innerHTML='';
+  let totalCorrect=0;
+  TOPICS_SHUFFLED.forEach((topic,ti)=>{
+    const ans=answers[ti]; const n=topic.questions.length;
+    const done=ans.filter(a=>a!==null&&a.correct).length;
+    const att=ans.filter(a=>a!==null).length;
+    totalCorrect+=done;
+    const card=document.createElement('button');
+    card.className='topic-card'+(att===n&&done===n?' all-done':'');
+    const dots=Array(n).fill(0).map((_,i)=>{
+      const d=answers[ti][i];
+      return `<span class="tc-dot${d===null?'':d.correct?' done':' wrong'}"></span>`;
+    }).join('');
+    card.innerHTML=`<div class="tc-num">Ladder ${String(ti+1).padStart(2,'0')} <span class="modepill mp-class">${topic.pill}</span></div>
+      <div class="tc-name">${topic.name}</div>
+      <div class="tc-bar"><div class="tc-dots">${dots}</div><span class="tc-count">${att}/${n} climbed</span></div>
+      <svg class="tc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+    card.onclick=()=>openTopic(ti);
+    topicGrid.appendChild(card);
+  });
+  homeProgress.innerHTML=`<span>${totalCorrect}</span> / ${totalQuestions()} correct`;
+}
+
+function openTopic(ti){
+  curTopic=TOPICS_SHUFFLED[ti]; curQ=0;
+  homeScreen.classList.remove('active');
+  qScreen.classList.add('active');
+  backBtn.style.display='flex';
+  const first=answers[ti].findIndex(a=>a===null);
+  if(first!==-1) curQ=first;
+  renderQScreen();
+}
+
+function goHome(){
+  qScreen.classList.remove('active');
+  homeScreen.classList.add('active');
+  backBtn.style.display='none';
+  hideYT(); buildHome();
+}
+
+function renderQScreen(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const n=curTopic.questions.length;
+  qsTopicLbl.innerHTML=`Ladder ${String(ti+1).padStart(2,'0')} <span class="modepill mp-class">${curTopic.pill}</span>`;
+  qsTitle.innerHTML=curTopic.name;
+  const topicAns=answers[ti];
+  scScore.textContent=topicAns.filter(a=>a&&a.correct).length;
+  scTotal.textContent=n;
+  scAtt.textContent=topicAns.filter(a=>a!==null).length;
+  qSelector.innerHTML='';
+  curTopic.questions.forEach((_,i)=>{
+    const a=answers[ti][i];
+    const pill=document.createElement('button');
+    pill.className='q-pill'+(i===curQ?' active':'')+(a?a.correct?' answered-c':' answered-w':'');
+    pill.innerHTML=(i===n-1)?'&#9733;':(i+1);
+    pill.onclick=()=>{curQ=i;renderQScreen();};
+    qSelector.appendChild(pill);
+  });
+  renderQuestion();
+  updateYTVisibility();
+}
+
+function renderQuestion(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const n=curTopic.questions.length;
+  const q=curTopic.questions[curQ];
+  const a=answers[ti][curQ];
+  const kind = curQ<2 ? 'Core concept' : 'Model '+(curQ-1);
+  qLabel.innerHTML=(curQ===n-1)
+    ? `Rung ${n} of ${n} &#183; <span class="orig">&#9733; DPP question</span>`+(q.tag?`<span class="srctag">${q.tag}</span>`:'')
+    : `Rung ${curQ+1} of ${n} &#183; <span class="kind">${kind}</span>`;
+  qText.innerHTML=q.q+(q.note?`<div class="notebox">${q.note}</div>`:'');
+  if(q.diagram){
+    qDiagram.style.display='flex';
+    qDiagram.innerHTML=q.diagram;
+  } else { qDiagram.style.display='none'; qDiagram.innerHTML=''; }
+  solWrap.classList.remove('open');
+  solBox.innerHTML='';
+  feedbackEl.className=''; feedbackEl.textContent='';
+  const card=document.getElementById('q-card');
+  card.style.animation='none'; card.offsetHeight; card.style.animation='';
+  optionsDiv.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(a?' locked':'');
+    btn.innerHTML=`<span class="opt-letter">${q.fixed?(i+1):['A','B','C','D','E'][i]}</span><span>${opt}</span>`;
+    if(a!==null){
+      if(i===q.ans) btn.classList.add('is-correct');
+      else if(i===a.chosen&&!a.correct) btn.classList.add('is-wrong');
+      else btn.classList.add('reveal-correct');
+    } else { btn.onclick=()=>choose(i); }
+    optionsDiv.appendChild(btn);
+  });
+  if(a!==null){
+    solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+    solWrap.classList.add('open');
+    showFeedback(a.correct);
+    showAnsBtn.style.display='none';
+  } else { showAnsBtn.style.display='inline-block'; }
+  prevBtn.disabled=curQ===0;
+  nextBtn.disabled=false;
+  if(curQ===n-1){
+    nextBtn.innerHTML=`Done <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+  } else {
+    nextBtn.innerHTML=`Next <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  }
+  updateYTVisibility();
+}
+
+function choose(chosen){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const q=curTopic.questions[curQ];
+  const correct=chosen===q.ans;
+  answers[ti][curQ]={chosen,correct};
+  saveAnswers();
+  const opts=optionsDiv.querySelectorAll('.opt');
+  opts.forEach((btn,i)=>{
+    btn.classList.add('locked'); btn.onclick=null;
+    if(i===q.ans) btn.classList.add('is-correct');
+    else if(i===chosen&&!correct) btn.classList.add('is-wrong');
+    else btn.classList.add('reveal-correct');
+  });
+  solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+  solWrap.classList.add('open');
+  showFeedback(correct);
+  showAnsBtn.style.display='none';
+  const pills=qSelector.querySelectorAll('.q-pill');
+  pills[curQ].classList.remove('active');
+  pills[curQ].classList.add(correct?'answered-c':'answered-w');
+  pills[curQ].classList.add('active');
+  const topicAns=answers[ti];
+  scScore.textContent=topicAns.filter(a=>a&&a.correct).length;
+  scAtt.textContent=topicAns.filter(a=>a!==null).length;
+}
+
+function showFeedback(correct){
+  feedbackEl.className=''; feedbackEl.offsetHeight;
+  feedbackEl.textContent=correct?'Correct \u2713':'Incorrect \u2717';
+  feedbackEl.className=(correct?'fb-c':'fb-w')+' show';
+}
+
+function showAnswer(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const q=curTopic.questions[curQ];
+  answers[ti][curQ]={chosen:-1,correct:false};
+  saveAnswers();
+  const opts=optionsDiv.querySelectorAll('.opt');
+  opts.forEach((btn,i)=>{
+    btn.classList.add('locked'); btn.onclick=null;
+    if(i===q.ans) btn.classList.add('is-correct');
+    else btn.classList.add('reveal-correct');
+  });
+  solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+  solWrap.classList.add('open');
+  feedbackEl.className='fb-w show';
+  feedbackEl.textContent='Answer shown';
+  showAnsBtn.style.display='none';
+  const pills=qSelector.querySelectorAll('.q-pill');
+  pills[curQ].classList.add('answered-w');
+  scAtt.textContent=answers[ti].filter(a=>a!==null).length;
+}
+
+function moveQ(dir){
+  const n=curTopic.questions.length;
+  const newQ=curQ+dir;
+  if(newQ<0) return;
+  if(newQ>n-1){ goHome(); return; }
+  curQ=newQ; renderQScreen();
+}
+
+function confirmClear(){ clearModal.classList.add('show'); }
+function cancelClear(){ clearModal.classList.remove('show'); }
+function executeClear(){
+  answers=TOPICS.map(t=>Array(t.questions.length).fill(null));
+  saveAnswers();
+  clearModal.classList.remove('show');
+  buildHome();
+  showToast('All progress cleared');
+}
+function showToast(msg){
+  toastEl.textContent=msg; toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'), 2400);
+}
+
+function updateYTVisibility(){
+  if(qScreen.classList.contains('active')){ ytTrigger.classList.add('visible'); }
+  else { ytTrigger.classList.remove('visible'); hideYT(); }
+}
+ytTrigger.onclick=()=>{ ytCorner.classList.add('visible'); ytTrigger.classList.remove('visible'); };
+function closeYT(){
+  ytCorner.classList.remove('visible');
+  if(qScreen.classList.contains('active')) ytTrigger.classList.add('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function hideYT(){
+  ytCorner.classList.remove('visible'); ytTrigger.classList.remove('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function parseYTTime(s){
+  if(!s)return 0; if(/^\d+$/.test(s))return parseInt(s);
+  let t=0;
+  const h=s.match(/(\d+)h/);if(h)t+=parseInt(h[1])*3600;
+  const m=s.match(/(\d+)m/);if(m)t+=parseInt(m[1])*60;
+  const sc=s.match(/(\d+)s/);if(sc)t+=parseInt(sc[1]);
+  return t;
+}
+function extractYTData(url){
+  if(!url)return null;
+  let id='',start=0;
+  const idM=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+  if(idM)id=idM[1];else{const bM=url.match(/^([a-zA-Z0-9_-]{11})$/);if(bM)id=bM[1];}
+  if(!id)return null;
+  const tM=url.match(/[?&]t=([^&\s]+)/);if(tM)start=parseYTTime(tM[1]);
+  return{id,start};
+}
+function loadYT(){
+  const val=ytInput.value.trim();if(!val)return;
+  const ytd=extractYTData(val);
+  if(!ytd){ytEmbed.style.display='block';ytEmbed.innerHTML=`<p style="font-size:12px;color:var(--wrong);padding:6px 0;">Couldn't find a valid YouTube URL.</p>`;return;}
+  const embedUrl='https://www.youtube.com/embed/'+ytd.id+'?autoplay=0&rel=0'+(ytd.start?'&start='+ytd.start:'');
+  ytEmbed.style.display='block';
+  ytEmbed.innerHTML=`<iframe src="${embedUrl}" allowfullscreen></iframe>`;
+}
+ytInput.addEventListener('keydown',e=>{if(e.key==='Enter')loadYT();});
+clearModal.addEventListener('click',e=>{if(e.target===clearModal)cancelClear();});
+
+function paintThemeBtn(){var d=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('theme-btn').textContent=d?'\u2600 Light':'\u263E Dark';}
+function toggleTheme(){var d=document.documentElement.getAttribute('data-theme')==='dark';var t=d?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('padipucast_theme',t);}catch(e){}paintThemeBtn();}
+paintThemeBtn();
+buildHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PADIPUCAST &#183; Gravitation Part B &#183; Variation of g Ladders</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'LemonMilk';src:url('https://cdn.jsdelivr.net/gh/nicholasgasior/lemon-milk@main/lemon_milk_bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--border:#e8e6e0;--border2:#d4d1c8;
+  --text:#1a1916;--text2:#6b6760;--text3:#a09d97;--accent:#1a1916;
+  --tag-bg:#f0ede8;--correct-bg:#f0faf5;--correct:#1a7a4a;--correct-border:#b3e0c6;
+  --wrong-bg:#fff5f5;--wrong:#c0392b;--wrong-border:#f5c6c2;
+  --yt:#ff2d2d;--pill-active-bg:#1a1916;--pill-active-text:#f7f6f3;
+}
+html,body{width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;}
+#shell{max-width:760px;margin:0 auto;padding:0 24px 80px;}
+#topnav{display:flex;align-items:center;justify-content:space-between;padding:28px 0 32px;}
+.brand{font-family:'LemonMilk',sans-serif;font-size:11px;letter-spacing:0.18em;color:var(--text);text-transform:uppercase;}
+.brand span{color:var(--text3);}
+#back-btn{display:none;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.12em;color:var(--text2);text-transform:uppercase;padding:6px 0;transition:color 0.15s;}
+#back-btn:hover{color:var(--text);}
+#back-btn svg{transition:transform 0.15s;}
+#back-btn:hover svg{transform:translateX(-2px);}
+.screen{display:none;}
+.screen.active{display:block;}
+#home-heading{margin-bottom:8px;}
+#home-heading h1{font-family:'LemonMilk',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.04em;line-height:1.3;}
+#home-sub{font-size:14px;color:var(--text2);margin-bottom:20px;}
+.home-actions{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap;}
+.progress-summary{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);}
+.progress-summary span{color:var(--correct);font-weight:700;}
+#clear-all-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--wrong-border);border-radius:8px;padding:8px 16px;cursor:pointer;color:var(--wrong);transition:all 0.15s;display:flex;align-items:center;gap:6px;}
+#clear-all-btn:hover{background:var(--wrong-bg);border-color:var(--wrong);}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.topic-grid{grid-template-columns:1fr;}}
+.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;cursor:pointer;transition:border-color 0.18s,box-shadow 0.18s,transform 0.18s;text-align:left;position:relative;overflow:hidden;}
+.topic-card:hover{border-color:var(--border2);box-shadow:0 4px 20px rgba(0,0,0,0.07);transform:translateY(-2px);}
+.topic-card:active{transform:translateY(0);}
+.tc-num{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.15em;color:var(--text3);margin-bottom:8px;text-transform:uppercase;}
+.tc-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:10px;padding-right:20px;}
+.tc-bar{display:flex;align-items:center;gap:8px;}
+.tc-dots{display:flex;gap:3px;}
+.tc-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);}
+.tc-dot.done{background:var(--correct);}
+.tc-dot.wrong{background:var(--wrong);}
+.tc-count{font-size:12px;color:var(--text3);}
+.tc-arrow{position:absolute;right:18px;top:22px;color:var(--text3);transition:transform 0.18s,color 0.18s;}
+.topic-card:hover .tc-arrow{transform:translateX(3px);color:var(--text);}
+.topic-card.all-done{border-color:var(--correct-border);}
+.topic-card.all-done .tc-arrow{color:var(--correct);}
+#qscreen-header{margin-bottom:28px;}
+.qs-topic{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.18em;color:var(--text3);text-transform:uppercase;margin-bottom:10px;}
+.qs-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;}
+.q-selector{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;}
+.q-pill{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.05em;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;}
+.q-pill:hover{border-color:var(--border2);color:var(--text);}
+.q-pill.active{background:var(--pill-active-bg);color:var(--pill-active-text);border-color:var(--pill-active-bg);}
+.q-pill.answered-c{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.q-pill.answered-w{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+#q-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;position:relative;}
+.q-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:14px;}
+.q-label .orig{color:#b45309;}
+.q-text{font-size:15.5px;line-height:1.75;color:var(--text);margin-bottom:16px;font-weight:400;}
+.q-text sup{font-size:0.75em;}
+.q-text sub{font-size:0.75em;}
+.q-diagram{margin-bottom:20px;display:flex;justify-content:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.q-diagram svg{max-width:100%;height:auto;}
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--text2);transition:all 0.15s;text-align:left;}
+.opt sup{font-size:0.75em;}.opt sub{font-size:0.75em;}
+.opt:hover:not(.locked){border-color:var(--border2);color:var(--text);background:var(--surface);}
+.opt-letter{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.05em;color:var(--text3);flex-shrink:0;transition:all 0.15s;background:var(--surface);}
+.opt:hover:not(.locked) .opt-letter{border-color:var(--text);color:var(--text);}
+.opt.is-correct{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-correct .opt-letter{background:var(--correct-bg);border-color:var(--correct-border);color:var(--correct);}
+.opt.is-wrong{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.is-wrong .opt-letter{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong);}
+.opt.reveal-correct{opacity:0.5;}
+.opt.locked{cursor:default;pointer-events:none;}
+#sol-wrap{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.4s ease,opacity 0.35s ease;}
+#sol-wrap.open{max-height:2400px;opacity:1;}
+#sol-box{border-left:2px solid var(--text3);padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.75;color:var(--text2);}
+#sol-box strong{color:var(--text);font-weight:600;}
+#sol-box sup{font-size:0.75em;}#sol-box sub{font-size:0.75em;}
+.act-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+#show-ans-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 16px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+#show-ans-btn:hover{border-color:var(--border2);color:var(--text);}
+.nav-btns{display:flex;gap:8px;}
+#prev-btn,#next-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;border-radius:8px;padding:9px 18px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.15s;border:1px solid var(--border);}
+#prev-btn{background:none;color:var(--text2);}
+#prev-btn:hover{border-color:var(--border2);color:var(--text);}
+#next-btn{background:var(--text);color:var(--bg);border-color:var(--text);}
+#next-btn:hover{opacity:0.85;}
+#next-btn:disabled,#prev-btn:disabled{opacity:0.3;cursor:default;pointer-events:none;}
+#feedback{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;border-radius:20px;opacity:0;transform:scale(0.85);transition:all 0.25s cubic-bezier(.34,1.56,.64,1);}
+#feedback.show{opacity:1;transform:scale(1);}
+#feedback.fb-c{background:var(--correct-bg);color:var(--correct);border:1px solid var(--correct-border);}
+#feedback.fb-w{background:var(--wrong-bg);color:var(--wrong);border:1px solid var(--wrong-border);}
+#yt-corner{position:fixed;bottom:28px;right:28px;width:300px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.1);overflow:hidden;z-index:200;display:none;animation:popUp 0.28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popUp{from{opacity:0;transform:translateY(12px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#yt-corner.visible{display:block;}
+.yt-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);}
+.yt-label{font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.yt-label svg{color:var(--yt);}
+#yt-close{background:none;border:none;cursor:pointer;color:var(--text3);line-height:1;padding:2px;transition:color 0.15s;}
+#yt-close:hover{color:var(--text);}
+.yt-body{padding:14px;}
+.yt-hint{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5;}
+.yt-input-row{display:flex;gap:6px;}
+#yt-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:12.5px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);outline:none;transition:border-color 0.15s;}
+#yt-input:focus{border-color:var(--border2);}
+#yt-go{background:var(--yt);color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;transition:opacity 0.15s;white-space:nowrap;}
+#yt-go:hover{opacity:0.85;}
+#yt-embed{margin-top:12px;border-radius:8px;overflow:hidden;display:none;}
+#yt-embed iframe{width:100%;height:158px;border:none;display:block;}
+#yt-trigger{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--yt);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(255,45,45,0.35);transition:transform 0.2s,box-shadow 0.2s;z-index:199;}
+#yt-trigger.visible{display:flex;}
+#yt-trigger:hover{transform:scale(1.08);box-shadow:0 6px 22px rgba(255,45,45,0.45);}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.screen.active{animation:fadeSlideIn 0.3s ease forwards;}
+#q-card{animation:fadeSlideIn 0.25s ease forwards;}
+.score-strip{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.score-chip{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;border:1px solid var(--border);color:var(--text2);}
+.score-chip span{color:var(--text);font-weight:700;}
+#clear-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:500;align-items:center;justify-content:center;}
+#clear-modal.show{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 28px 24px;max-width:360px;width:90%;animation:popUp 0.25s cubic-bezier(.34,1.56,.64,1);}
+.modal-title{font-family:'LemonMilk',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;margin-bottom:10px;}
+.modal-body{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:24px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+.modal-cancel{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:8px;padding:9px 18px;cursor:pointer;color:var(--text2);transition:all 0.15s;}
+.modal-cancel:hover{border-color:var(--border2);color:var(--text);}
+.modal-confirm{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:var(--wrong);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;transition:opacity 0.15s;}
+.modal-confirm:hover{opacity:0.85;}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity 0.3s,transform 0.3s;z-index:600;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.srctag{display:inline-block;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;background:var(--tag-bg);color:var(--text2);border:1px solid var(--border2);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle;}
+.modepill{display:inline-block;font-family:'LemonMilk',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;border-radius:5px;padding:3px 8px;margin-bottom:6px;}
+.mp-class{background:#1a1916;color:#f7f6f3;}
+.mp-hw{background:#f0ede8;color:#6b6760;border:1px solid #d4d1c8;}
+.q-label .kind{color:#1f5f8b;}
+.keynote{margin-top:10px;background:#fff7e6;border:1px solid #f0d9a8;border-radius:8px;padding:8px 10px;color:#7a4b00;font-size:12.5px;}
+.notebox{margin-top:10px;font-size:12.5px;color:var(--text2);border-left:2px solid var(--border2);padding-left:10px;}
+
+html[data-theme="dark"]{--bg:#14161a;--surface:#1d2026;--border:#2c3038;--border2:#3a3f49;--text:#ece9e2;--text2:#aaa69e;--text3:#7a766f;--accent:#ece9e2;--tag-bg:#262a31;--correct-bg:#12291f;--correct:#5fd39a;--correct-border:#2d5a44;--wrong-bg:#2e1715;--wrong:#ff7b6e;--wrong-border:#5c2a26;--pill-active-bg:#ece9e2;--pill-active-text:#14161a;color-scheme:dark;}
+html[data-theme="dark"] .q-diagram{background:#f7f6f3;border-color:#3a3f49;}
+html[data-theme="dark"] .q-label .orig{color:#f0a050;}
+html[data-theme="dark"] .q-label .kind{color:#7fb8e0;}
+html[data-theme="dark"] .mp-class{background:#ece9e2;color:#14161a;}
+html[data-theme="dark"] .keynote{background:#2b2210;border-color:#5a4520;color:#f3cf8a;}
+html[data-theme="dark"] .topic-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.45);}
+html,body{transition:background .25s,color .25s;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+#theme-btn{font-family:'LemonMilk',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;background:var(--surface);color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:7px 13px;cursor:pointer;transition:all .15s;}
+#theme-btn:hover{color:var(--text);border-color:var(--border2);}
+</style>
+<script>(function(){var t='dark';try{var s=localStorage.getItem('padipucast_theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+<div id="shell">
+  <div id="topnav">
+    <div class="brand">PADIPUCAST <span>&#183;</span> Gravitation &#183; Part B</div>
+    <div class="nav-right">
+    <button id="back-btn" onclick="goHome()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      All Sets
+    </button>
+    <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch light or dark mode"></button>
+    </div>
+  </div>
+
+  <div id="home-screen" class="screen active">
+    <div id="home-heading"><h1>Gravitation &#183; Part B<br>Variation of g (DPP-06 to 09)</h1></div>
+    <p id="home-sub">Every question of ALLEN Digital Gravitation DPP-06 to DPP-09, in DPP order: g from mass, radius and density, g at a height, g at a depth, and the effect of Earth&#8217;s rotation and shape.<br><br>Each DPP question is a <strong>ladder</strong>: <strong>2 core-concept rungs</strong>, then <strong>model rungs</strong>, then the <strong>DPP question &#9733;</strong> with its options in the printed order (1)&#8211;(4). The latitude question (DPP-09 Q6) gets 3 model rungs. 20 ladders. R = 6400 km, g = 10 m/s<sup>2</sup> unless the question says otherwise.</p>
+    <div class="home-actions">
+      <div class="progress-summary" id="home-progress">Loading...</div>
+      <button id="clear-all-btn" onclick="confirmClear()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        Clear All Progress
+      </button>
+    </div>
+    <div class="topic-grid" id="topic-grid"></div>
+  </div>
+
+  <div id="q-screen" class="screen">
+    <div id="qscreen-header">
+      <div class="qs-topic" id="qs-topic-label"></div>
+      <div class="qs-title" id="qs-title"></div>
+    </div>
+    <div class="score-strip">
+      <div class="score-chip">Score <span id="sc-score">0</span> / <span id="sc-total">5</span></div>
+      <div class="score-chip">Attempted <span id="sc-att">0</span></div>
+    </div>
+    <div class="q-selector" id="q-selector"></div>
+    <div id="q-card">
+      <div class="q-label" id="q-label">Rung 1 of 4</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-diagram" id="q-diagram" style="display:none"></div>
+      <div class="options" id="options"></div>
+      <div id="sol-wrap"><div id="sol-box"></div></div>
+      <div class="act-row">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="feedback"></div>
+          <button id="show-ans-btn" onclick="showAnswer()">Show Answer</button>
+        </div>
+        <div class="nav-btns">
+          <button id="prev-btn" onclick="moveQ(-1)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+            Prev
+          </button>
+          <button id="next-btn" onclick="moveQ(1)">
+            Next
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="yt-trigger" title="Watch solution video">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.83 4.83 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+</button>
+
+<div id="yt-corner">
+  <div class="yt-header">
+    <div class="yt-label">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.64 12.64 0 0 0-8.07 0A4.83 4.83 0 0 1 4.41 6.69C3.14 9.14 3 12 3 12s.14 2.86 1.41 5.31a4.83 4.83 0 0 1 3.77 2.75 12.64 12.64 0 0 0 8.07 0 4.83 4.83 0 0 1 3.77-2.75C20.86 14.86 21 12 21 12s-.14-2.86-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+      Solution Video
+    </div>
+    <button id="yt-close" onclick="closeYT()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="yt-body">
+    <p class="yt-hint">Paste a YouTube link &#8212; timestamps supported:</p>
+    <div class="yt-input-row">
+      <input type="text" id="yt-input" placeholder="https://youtube.com/watch?v=..."/>
+      <button id="yt-go" onclick="loadYT()">Load</button>
+    </div>
+    <div id="yt-embed"></div>
+  </div>
+</div>
+
+<div id="clear-modal">
+  <div class="modal-box">
+    <div class="modal-title">Clear All Progress?</div>
+    <div class="modal-body">This will reset all your answers across every ladder. This action cannot be undone.</div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="cancelClear()">Cancel</button>
+      <button class="modal-confirm" onclick="executeClear()">Yes, Clear All</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ===============================================================================
+//  SVG DIAGRAM LIBRARY - Gravitation (ALLEN Digital DPP-01..20)  PADIPUCAST
+// ===============================================================================
+const AR = (id,c)=>`<marker id="${id}" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="${c}"/></marker>`;
+const FS = 'font-family="sans-serif"';
+const INK='#1a1916', GREY='#6b7280', RED='#c0392b', GRN='#1a7a4a', AMB='#b45309', BLU='#1f5f8b';
+const FILL_T='#e6f1f4', FILL_B='#c9e2e9', EARTH='#cfe6d8', SUN='#f6c453';
+let _uid = 0;
+function _nid(){ return 'm'+(++_uid); }
+function _vec(x0,y0,x1,y1,c,label,lx,ly,w){
+  const id=_nid();
+  return `<defs>${AR(id,c)}</defs><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="${w||2.2}" marker-end="url(#${id})"/>`+
+   (label?`<text x="${lx}" y="${ly}" font-size="11.5" text-anchor="middle" fill="${c}" ${FS} font-weight="700">${label}</text>`:'');
+}
+function _t(x,y,txt,c,size,anchor,weight){
+  return `<text x="${x}" y="${y}" font-size="${size||11}" text-anchor="${anchor||'middle'}" fill="${c||INK}" ${FS} font-weight="${weight||600}">${txt}</text>`;
+}
+function _dot(x,y,r,c,label,lx,ly){ return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c||INK}"/>`+(label?_t(lx,ly,label,INK,11.5,'middle',700):''); }
+function _svg(W,H,s){ return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`; }
+function _dim(x0,x1,y,label){ return `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${GREY}" stroke-width="1"/><line x1="${x0}" y1="${y-5}" x2="${x0}" y2="${y+5}" stroke="${GREY}"/><line x1="${x1}" y1="${y-5}" x2="${x1}" y2="${y+5}" stroke="${GREY}"/>`+_t((x0+x1)/2,y+15,label,GREY,11,'middle',700); }
+const RAD=Math.PI/180;
+
+const DIAGRAMS = {
+
+// two point masses on a line
+twoMasses:(o)=>{
+  let s='';
+  s+=`<circle cx="70" cy="60" r="${o.r1||16}" fill="${FILL_B}" stroke="${INK}" stroke-width="1.5"/>`+_t(70,64,o.m1,INK,11,'middle',700);
+  s+=`<circle cx="290" cy="60" r="${o.r2||13}" fill="${FILL_B}" stroke="${INK}" stroke-width="1.5"/>`+_t(290,64,o.m2,INK,11,'middle',700);
+  if(o.force){ s+=_vec(92,60,140,60,RED,'F',116,50)+_vec(270,60,222,60,RED,'F',246,50); }
+  s+=_dim(70,290,100,o.d);
+  if(o.mid) s+=_dot(180,60,4,GRN,'P',180,48);
+  return _svg(360,124,s);
+},
+
+// two equal masses on opposite ends of a circle
+binaryCircle:()=>{
+  const cx=170,cy=100,R=70;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${GREY}" stroke-dasharray="5 4"/>`;
+  s+=_dot(cx,cy,3,INK,'',0,0)+`<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="${GREY}"/>`;
+  s+=`<circle cx="${cx-R}" cy="${cy}" r="11" fill="${FILL_B}" stroke="${INK}"/>`+_t(cx-R,cy+4,'m');
+  s+=`<circle cx="${cx+R}" cy="${cy}" r="11" fill="${FILL_B}" stroke="${INK}"/>`+_t(cx+R,cy+4,'m');
+  s+=_vec(cx+R,cy-14,cx+R,cy-56,RED,'v',cx+R+12,cy-44)+_vec(cx-R,cy+14,cx-R,cy+56,RED,'v',cx-R-12,cy+52);
+  s+=_t(cx+R/2,cy+16,'R',BLU,12)+_t(cx,cy-12,'centre',GREY,10,'middle',400);
+  s+=_t(cx,cy+R+22,'distance between them = 2R',GREY,10.5,'middle',400);
+  return _svg(340,210,s);
+},
+
+// masses at the corners of a square, optional centre mass
+squareMasses:(o)=>{
+  const x0=110,y0=30,a=130;
+  let s=`<rect x="${x0}" y="${y0}" width="${a}" height="${a}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
+  [[x0,y0],[x0+a,y0],[x0,y0+a],[x0+a,y0+a]].forEach(([x,y],i)=>{ s+=_dot(x,y,8,BLU,'',0,0)+_t(x+(x<x0+1?-14:14),y+(y<y0+1?-6:16),o.m||'M',BLU,12,'middle',700); });
+  s+=_t(x0+a/2,y0-8,'a',GREY,12)+_t(x0-14,y0+a/2+4,'a',GREY,12);
+  if(o.centre){ s+=_dot(x0+a/2,y0+a/2,6,RED,'',0,0)+_t(x0+a/2+18,y0+a/2+4,o.centre,RED,11,'start',700); }
+  if(o.diag){ s+=`<line x1="${x0}" y1="${y0}" x2="${x0+a/2}" y2="${y0+a/2}" stroke="${GREY}" stroke-dasharray="4 3"/>`+_t(x0+a/4-10,y0+a/4+14,'a/&#8730;2',GREY,10.5); }
+  return _svg(350,190,s);
+},
+
+// three 2 kg masses at (0,0), (0,0.2), (0.2,0)
+xyMasses:()=>{
+  const ox=90,oy=170,k=500;
+  let s=_vec(ox,oy,310,oy,GREY,'x',306,oy+16,1.3)+_vec(ox,oy,ox,24,GREY,'y',ox-12,30,1.3);
+  s+=_dot(ox,oy,8,BLU)+_dot(ox,oy-0.2*k*1,8,BLU)+_dot(ox+0.2*k,oy,8,BLU);
+  s+=_t(ox-18,oy+16,'(0,0)',INK,10.5)+_t(ox-34,oy-100+4,'(0, 0.2)',INK,10.5)+_t(ox+100,oy+18,'(0.2, 0)',INK,10.5);
+  s+=_vec(ox+10,oy-10,ox+50,oy-10,RED,'F&#8321;',ox+60,oy-14)+_vec(ox+10,oy-10,ox+10,oy-52,RED,'F&#8322;',ox+28,oy-50);
+  s+=_t(230,60,'each mass = 2 kg',GREY,10.5,'middle',400);
+  return _svg(340,196,s);
+},
+
+// equilateral triangle with masses at vertices, mass at centroid
+triangleMasses:(o)=>{
+  const A=[170,26],B=[80,182],C=[260,182],G=[170,130];
+  let s=`<polygon points="${A} ${B} ${C}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
+  [[A,'A'],[B,'B'],[C,'C']].forEach(([p,l])=>{ s+=_dot(p[0],p[1],7,BLU)+_t(p[0]+(l==='B'?-18:l==='C'?18:16),p[1]+(l==='A'?2:16),l+' &#183; '+(o.m||'M'),BLU,11,'middle',700); });
+  s+=_dot(G[0],G[1],6,RED)+_t(G[0]+22,G[1]+4,o.centre||'2 kg',RED,11,'start',700);
+  [A,B,C].forEach(p=>{ s+=`<line x1="${G[0]}" y1="${G[1]}" x2="${p[0]}" y2="${p[1]}" stroke="${GREY}" stroke-dasharray="4 3"/>`; });
+  s+=_t(170,200,'side &#8467;, O = centroid',GREY,10.5,'middle',400);
+  return _svg(340,208,s);
+},
+
+// field of 2m at the origin, at A (a on x) and B (3a on y)
+fieldAB:()=>{
+  const ox=110,oy=170,k=40;
+  let s=_vec(ox-40,oy,320,oy,GREY,'x',316,oy+16,1.3)+_vec(ox,oy+20,ox,20,GREY,'y',ox-12,28,1.3);
+  s+=`<circle cx="${ox}" cy="${oy}" r="10" fill="${BLU}"/>`+_t(ox-22,oy+20,'2m',BLU,12,'middle',700);
+  s+=_dot(ox+3*k,oy,5,RED,'A',ox+3*k,oy-10)+_t(ox+1.5*k,oy+18,'a',GREY,12);
+  s+=_dot(ox,oy-3*k,5,RED,'B',ox+14,oy-3*k+4)+_t(ox-14,oy-1.5*k,'3a',GREY,12);
+  s+=_t(240,60,'field always points',GREY,10.5,'middle',400)+_t(240,74,'TOWARDS the mass',GREY,10.5,'middle',400);
+  return _svg(340,200,s);
+},
+
+// planet and satellite with neutral point
+planetSat:(o)=>{
+  let s=`<circle cx="70" cy="70" r="34" fill="${EARTH}" stroke="${INK}" stroke-width="1.4"/>`+_t(70,74,o.big||'M',INK,12,'middle',700);
+  s+=`<circle cx="300" cy="70" r="12" fill="${FILL_B}" stroke="${INK}" stroke-width="1.4"/>`+_t(300,74,o.small||'m',INK,11,'middle',700);
+  s+=_dot(o.px||250,70,5,GRN,'N',o.px||250,56);
+  s+=_dim(70,o.px||250,122,'x')+_dim(o.px||250,300,146,'D &#8722; x');
+  s+=_t(185,24,'neutral point: the two pulls cancel',GREY,10.5,'middle',400);
+  return _svg(360,170,s);
+},
+
+// cube with masses at all 8 corners
+cubeMasses:()=>{
+  const f=[[90,70],[210,70],[210,190],[90,190]], d=[50,-40];
+  const b=f.map(p=>[p[0]+d[0],p[1]+d[1]]);
+  let s='';
+  s+=`<polygon points="${b.join(' ')}" fill="none" stroke="${GREY}" stroke-dasharray="4 3"/>`;
+  for(let i=0;i<4;i++) s+=`<line x1="${f[i][0]}" y1="${f[i][1]}" x2="${b[i][0]}" y2="${b[i][1]}" stroke="${GREY}"/>`;
+  s+=`<polygon points="${f.join(' ')}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
+  f.concat(b).forEach(p=>{ s+=_dot(p[0],p[1],6,BLU); });
+  s+=_dot(175,110,5,RED)+_t(184,104,'body centre',RED,10.5,'start',700);
+  s+=_t(170,214,'mass m at each of the 8 corners',GREY,10.5,'middle',400);
+  return _svg(340,222,s);
+},
+
+// solid sphere with a spherical cavity, point P at 2R
+cavity:()=>{
+  const cx=110,cy=100,R=70;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${FILL_B}" stroke="${INK}" stroke-width="1.6"/>`;
+  s+=`<circle cx="${cx+R/2}" cy="${cy}" r="${R/2}" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`;
+  s+=_dot(cx,cy,3,INK)+_t(cx-8,cy-8,'O',INK,11)+_dot(cx+R/2,cy,3,RED)+_t(cx+R/2,cy-8,"O'",RED,11);
+  s+=_dot(cx+2*R,cy,6,GRN,'P',cx+2*R,cy-12);
+  s+=_dim(cx,cx+2*R,cy+R+14,'2R');
+  s+=_t(cx+R/2,cy+R/2+8,'cavity R/2',GREY,10,'middle',400);
+  return _svg(330,200,s);
+},
+
+// 2x2 option graphs. kind: Isolid | Ihollow | gR | Vsolid
+graphs4:(kind)=>{
+  const W=170,H=110;
+  const panels={
+    Isolid:[
+      {mid:1,c:[['lin',0,0,0.35,-0.8],['inv2',0.35,-0.8]]},
+      {mid:1,c:[['lin',0,0,0.35,0.8],['inv2',0.35,0.8]]},
+      {mid:1,c:[['bow',0,0,0.35,-0.8],['inv2',0.35,-0.8]]},
+      {mid:1,c:[['bow',0,0,0.35,0.8],['inv2',0.35,0.8]]}],
+    Ihollow:[
+      {mid:1,c:[['lin',0,0,0.35,-0.8],['inv2',0.35,-0.8]]},
+      {mid:1,c:[['lin',0,0,0.35,0.8],['inv2',0.35,0.8]]},
+      {mid:1,c:[['lin',0,0,0.35,0],['jump',0.35,0,-0.8],['inv2',0.35,-0.8]]},
+      {mid:1,c:[['lin',0,0.0,0.35,0.8],['inv2',0.35,0.8]]}],
+    gR:[
+      {mid:0,c:[['lin',0,0,0.35,0.85],['lin',0.35,0.85,0.95,0]]},
+      {mid:0,c:[['bow',0,0,0.35,0.85],['inv2',0.35,0.85]]},
+      {mid:0,c:[['lin',0,0.85,0.35,0.85],['inv2',0.35,0.85]]},
+      {mid:0,c:[['lin',0,0,0.35,0.85],['inv2',0.35,0.85]]}],
+    Vsolid:[
+      {mid:1,c:[['lin',0,0.6,0.35,0.6],['inv1',0.35,0.6]]},
+      {mid:1,c:[['para',0,-0.9,0.35,-0.6],['inv1',0.35,-0.6]]},
+      {mid:1,c:[['para2',0,-0.2,0.35,-0.9],['inv1',0.35,-0.9]]},
+      {mid:1,c:[['lin',0,-0.7,0.35,-0.7],['inv1',0.35,-0.7]]}]
+  }[kind];
+  const lab={Isolid:['I','r'],Ihollow:['I','r'],gR:['g','r'],Vsolid:['V','r']}[kind];
+  let s='';
+  panels.forEach((p,i)=>{
+    const px=6+(i%2)*(W+14), py=6+Math.floor(i/2)*(H+14);
+    const x0=px+22, x1=px+W-8, yt=py+14, yb=py+H-6;
+    const y0= p.mid ? (yt+yb)/2 : yb;
+    const X=u=>x0+(x1-x0)*u, Y=v=>y0-(p.mid?(yb-yt)/2:(yb-yt))*v*0.95;
+    const id=_nid();
+    s+=`<rect x="${px}" y="${py}" width="${W}" height="${H}" fill="#f7f6f3" stroke="${GREY}" stroke-width="0.6" rx="6"/>`;
+    s+=`<defs>${AR(id,GREY)}</defs><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="${GREY}" marker-end="url(#${id})"/><line x1="${x0}" y1="${yb}" x2="${x0}" y2="${yt-4}" stroke="${GREY}" marker-end="url(#${id})"/>`;
+    s+=_t(px+10,py+16,'('+(i+1)+')',INK,10.5,'middle',700)+_t(x0+10,yt+2,lab[0],GREY,10)+_t(x1-4,y0+(p.mid?14:-6),lab[1],GREY,10);
+    s+=`<line x1="${X(0.35)}" y1="${yt}" x2="${X(0.35)}" y2="${yb}" stroke="${RED}" stroke-width="0.8" stroke-dasharray="3 3"/>`+_t(X(0.35),yb+0,'R',RED,9,'middle',700);
+    let d='';
+    p.c.forEach(seg=>{
+      const t=seg[0];
+      if(t==='lin'){ d+=`M ${X(seg[1])} ${Y(seg[2])} L ${X(seg[3])} ${Y(seg[4])} `; }
+      if(t==='jump'){ d+=`M ${X(seg[1])} ${Y(seg[2])} L ${X(seg[1])} ${Y(seg[3])} `; }
+      if(t==='bow'||t==='para'||t==='para2'){ let pts=[]; for(let k=0;k<=16;k++){ const u=k/16; const x=seg[1]+(seg[3]-seg[1])*u; let y;
+          if(t==='bow') y=seg[2]+(seg[4]-seg[2])*u*u;
+          else if(t==='para') y=seg[2]+(seg[4]-seg[2])*u*u;
+          else y=seg[2]+(seg[4]-seg[2])*Math.sqrt(u);
+          pts.push(`${X(x).toFixed(1)} ${Y(y).toFixed(1)}`);} d+='M '+pts.join(' L ')+' '; }
+      if(t==='inv2'||t==='inv1'){ let pts=[]; for(let k=0;k<=20;k++){ const x=seg[1]+(0.98-seg[1])*k/20; const y=seg[2]*Math.pow(seg[1]/x,t==='inv2'?2:1); pts.push(`${X(x).toFixed(1)} ${Y(y).toFixed(1)}`);} d+='M '+pts.join(' L ')+' '; }
+    });
+    s+=`<path d="${d}" fill="none" stroke="${GRN}" stroke-width="2"/>`;
+  });
+  return _svg(2*W+26,2*H+26,s);
+},
+
+// hollow sphere with points O (centre), A, B inside, C outside
+hollowPoints:()=>{
+  const cx=130,cy=100,R=70;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${INK}" stroke-width="4"/>`;
+  s+=_dot(cx,cy,4,RED,'O',cx,cy-10)+_dot(cx+30,cy+24,4,RED,'A',cx+30,cy+40)+_dot(cx-34,cy-20,4,RED,'B',cx-34,cy-30)+_dot(cx+R+60,cy,4,RED,'C',cx+R+60,cy-10);
+  s+=_t(cx,cy+R+22,'thin hollow sphere (shell)',GREY,10.5,'middle',400);
+  return _svg(330,200,s);
+},
+
+// earth with a point at height h or depth d
+earthPoint:(o)=>{
+  const cx=120,cy=o.mode==='h'?150:120,R=80;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${EARTH}" stroke="${INK}" stroke-width="1.6"/>`+_dot(cx,cy,3,INK)+_t(cx-10,cy+16,'O',INK,11);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx-R*0.7}" y2="${cy+R*0.7}" stroke="${BLU}" stroke-dasharray="3 3"/>`+_t(cx-40,cy+50,'R',BLU,12);
+  if(o.mode==='h'){
+    s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R-44}" stroke="${GREY}" stroke-dasharray="4 3"/>`;
+    s+=_dot(cx,cy-R-44,6,RED)+_t(cx+12,cy-R-40,'m',RED,12,'start',700);
+    s+=`<line x1="${cx+22}" y1="${cy-R}" x2="${cx+22}" y2="${cy-R-44}" stroke="${AMB}" stroke-width="1.4"/>`+_t(cx+30,cy-R-18,'h',AMB,12,'start',700);
+    s+=_t(cx+112,cy-10,'distance from centre',GREY,10,'middle',400)+_t(cx+112,cy+4,'= R + h',GREY,10,'middle',700);
+  } else {
+    s+=_dot(cx,cy-R+34,6,RED)+_t(cx+12,cy-R+38,'m',RED,12,'start',700);
+    s+=`<line x1="${cx-18}" y1="${cy-R}" x2="${cx-18}" y2="${cy-R+34}" stroke="${AMB}" stroke-width="1.4"/>`+_t(cx-26,cy-R+22,'d',AMB,12,'end',700);
+    s+=_t(cx+150,cy-10,'distance from centre',GREY,10,'middle',400)+_t(cx+150,cy+4,'= R &#8722; d',GREY,10,'middle',700);
+  }
+  return _svg(330,o.mode==='h'?240:215,s);
+},
+
+// rotating earth, latitude
+latitude:(o)=>{
+  const cx=140,cy=110,R=80,l=(o&&o.lam?o.lam:40)*RAD;
+  const px=cx+R*Math.cos(l), py=cy-R*Math.sin(l);
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${EARTH}" stroke="${INK}" stroke-width="1.6"/>`;
+  s+=`<line x1="${cx}" y1="${cy-R-24}" x2="${cx}" y2="${cy+R+16}" stroke="${INK}" stroke-dasharray="5 4"/>`+_t(cx+10,cy-R-14,'&#969;',RED,13,'start',700);
+  s+=`<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="${GREY}"/>`+_t(cx+R+14,cy+4,'equator',GREY,10,'start',400);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="${BLU}" stroke-width="1.4"/>`+_t((cx+px)/2-4,(cy+py)/2-6,'R',BLU,12);
+  s+=`<line x1="${cx}" y1="${py}" x2="${px}" y2="${py}" stroke="${AMB}" stroke-width="1.6"/>`+_t((cx+px)/2-6,py+14,'R cos &#955;',AMB,10.5);
+  s+=_dot(px,py,6,RED);
+  s+=`<path d="M ${cx+26} ${cy} A 26 26 0 0 0 ${cx+26*Math.cos(l)} ${cy-26*Math.sin(l)}" fill="none" stroke="${RED}"/>`+_t(cx+36,cy-8,'&#955;',RED,12,'start',700);
+  s+=_vec(px,py,px+46,py,GRN,'',0,0)+_t(px+50,py-8,'m&#969;&#178;R cos &#955;',GRN,10.5,'start',700);
+  s+=_t(cx,cy+R+34,'the point moves in a circle of radius R cos &#955;',GREY,10.5,'middle',400);
+  return _svg(360,232,s);
+},
+
+// elliptical orbit with the sun at a focus
+ellipseOrbit:(o)=>{
+  const cx=180,cy=100,a=130,b=70,c=Math.sqrt(a*a-b*b);
+  const sx=cx-c;
+  let s=`<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="${b}" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+  s+=`<circle cx="${sx}" cy="${cy}" r="13" fill="${SUN}" stroke="${AMB}"/>`+_t(sx,cy+30,o.sunLabel||'Sun',AMB,10.5,'middle',700);
+  (o.points||[]).forEach(p=>{ const x=cx+a*Math.cos(p.t*RAD), y=cy-b*Math.sin(p.t*RAD); s+=_dot(x,y,5,RED)+_t(x+(p.dx||0),y+(p.dy||-10),p.l,RED,11.5,'middle',700); });
+  if(o.lines) o.lines.forEach(t=>{ const x=cx+a*Math.cos(t*RAD), y=cy-b*Math.sin(t*RAD); s+=`<line x1="${sx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${GREY}" stroke-dasharray="3 3"/>`; });
+  if(o.cross){ s+=`<line x1="${cx-a}" y1="${cy}" x2="${cx+a}" y2="${cy}" stroke="${GREY}" stroke-dasharray="4 4"/><line x1="${cx}" y1="${cy-b}" x2="${cx}" y2="${cy+b}" stroke="${GREY}" stroke-dasharray="4 4"/>`; }
+  if(o.note) s+=_t(cx,cy+b+24,o.note,GREY,10.5,'middle',400);
+  return _svg(360,o.note?204:186,s);
+},
+
+// KE and PE curves of a two-particle system
+energyCurves:()=>{
+  const x0=50,x1=330,y0=110;
+  let s=_vec(x0,y0,x1,y0,GREY,'',0,0,1.3)+_vec(x0,200,x0,16,GREY,'',0,0,1.3);
+  s+=_t(x1-4,y0+16,'distance',GREY,10,'end',400)+_t(x0-8,24,'E',GREY,11,'end',700);
+  let k='',p='';
+  const cl=v=>Math.max(18,Math.min(206,v));
+  for(let i=0;i<=30;i++){ const r=0.25+i*0.05; const x=x0+20+i*8.6; k+=(i?' L ':'M ')+x.toFixed(1)+' '+cl(y0-40/r).toFixed(1); p+=(i?' L ':'M ')+x.toFixed(1)+' '+cl(y0+56/(r*r)).toFixed(1); }
+  s+=`<path d="${k}" fill="none" stroke="${GRN}" stroke-width="2"/>`+_t(300,y0-34,'K.E.',GRN,11,'middle',700);
+  s+=`<path d="${p}" fill="none" stroke="${BLU}" stroke-width="2"/>`+_t(300,y0+36,'P.E.',BLU,11,'middle',700);
+  [['A',0.45],['B',0.75],['C',1.2],['D',1.65]].forEach(([l,r])=>{ const i=(r-0.25)/0.05, x=x0+20+i*8.6; s+=`<line x1="${x}" y1="${y0-4}" x2="${x}" y2="${y0+4}" stroke="${RED}" stroke-width="2"/>`+_t(x,y0-8,l,RED,11,'middle',700); });
+  s+=_t(190,216,'redrawn: |P.E.| &gt; K.E. at A, B, C; K.E. &gt; |P.E.| at D',GREY,9.5,'middle',400);
+  return _svg(360,224,s);
+},
+
+// satellite in a circular orbit
+satOrbit:(o)=>{
+  const cx=150,cy=110,R=40,r=88;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${GREY}" stroke-dasharray="5 4"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${EARTH}" stroke="${INK}" stroke-width="1.5"/>`+_t(cx,cy+4,'Earth M',INK,10.5,'middle',700);
+  s+=`<rect x="${cx+r-8}" y="${cy-8}" width="16" height="16" fill="${FILL_B}" stroke="${INK}"/>`+_t(cx+r+20,cy+20,o&&o.m?o.m:'m',INK,11,'middle',700);
+  s+=_vec(cx+r,cy-10,cx+r,cy-58,RED,'v&#8320;',cx+r+18,cy-48);
+  s+=_vec(cx+r-10,cy,cx+r-46,cy,GRN,'',0,0)+_t(cx+r-30,cy-8,'F',GRN,11,'middle',700);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx-r*0.7}" y2="${cy+r*0.7}" stroke="${BLU}"/>`+_t(cx-38,cy+48,'r',BLU,12);
+  return _svg(330,212,s);
+}
+
+};
+
+const TOPICS = [
+
+/* ======================= DPP-06 · Acceleration due to gravity ======================= */
+{
+ "pill":"DPP-06","name":"Q1 &#183; g from density and radius",
+ "questions":[
+  {"q":"On the surface of a planet of mass M and radius R, g equals",
+   "opts":["GM/R<sup>2</sup>","GM/R","GMR","GM<sup>2</sup>/R"],"ans":0,
+   "sol":"mg = GMm/R<sup>2</sup> &#8594; <strong>g = GM/R<sup>2</sup></strong>. The falling body&#8217;s own mass cancels."},
+  {"q":"Put M = (4/3)&#960;R<sup>3</sup>&#961; into g = GM/R<sup>2</sup>. You get",
+   "opts":["g = (4/3)&#960;G&#961;R, so g &#8733; &#961;R","g = (4/3)&#960;G&#961;/R","g &#8733; &#961;/R<sup>2</sup>","g &#8733; &#961;R<sup>3</sup>"],"ans":0,
+   "sol":"G(4/3)&#960;R<sup>3</sup>&#961;/R<sup>2</sup> = <strong>(4/3)&#960;G&#961;R</strong>.<br>So g &#8733; &#961;R &#8212; use this when the question gives density."},
+  {"q":"<strong>Model 1.</strong> A planet has the same density as Earth but twice the radius. Its g is",
+   "opts":["2g","4g","g/2","8g"],"ans":0,
+   "sol":"g &#8733; &#961;R &#8594; &#961; same, R &#215; 2 &#8594; <strong>2g</strong>."},
+  {"q":"<strong>Model 2.</strong> A planet has twice Earth&#8217;s density and half its radius. Its g is",
+   "opts":["g (same)","4g","g/4","2g"],"ans":0,
+   "sol":"&#961;R &#8594; 2 &#215; (1/2) = 1 &#8594; <strong>same g</strong>."},
+  {"tag":"DPP-06 &#183; Q1","fixed":true,
+   "q":"&#9733; The density of a planet is four times the density of Earth and its radius is 2 times that of Earth. The acceleration due to gravity on the surface of the planet will be",
+   "opts":["2 times that on the surface of Earth","8 times that on the surface of Earth","4 times that on the surface of Earth","1/2 times that on the surface of Earth"],"ans":1,
+   "sol":"g &#8733; &#961;R &#8594; 4 &#215; 2 = <strong>8 times</strong> &#8594; option (2)"}
+ ]
+},
+{
+ "pill":"DPP-06","name":"Q2 &#183; Mean density of the Earth from g and R",
+ "questions":[
+  {"q":"From g = GM/R<sup>2</sup>, the mass of the Earth is",
+   "opts":["M = gR<sup>2</sup>/G","M = GR<sup>2</sup>/g","M = g/GR<sup>2</sup>","M = gR/G"],"ans":0,
+   "sol":"Multiply both sides by R<sup>2</sup>/G: <strong>M = gR<sup>2</sup>/G</strong>."},
+  {"q":"Mean density is",
+   "opts":["mass &#247; volume = M &#247; (4/3)&#960;R<sup>3</sup>","mass &#215; volume","mass &#247; area","volume &#247; mass"],"ans":0,
+   "sol":"<strong>&#961; = M/V</strong>, with V = (4/3)&#960;R<sup>3</sup> for a sphere."},
+  {"q":"<strong>Model 1.</strong> With g = 10 m/s<sup>2</sup>, R = 6.4 &#215; 10<sup>6</sup> m, G = 6.67 &#215; 10<sup>&#8722;11</sup>, the Earth&#8217;s mass is about",
+   "opts":["6 &#215; 10<sup>24</sup> kg","6 &#215; 10<sup>20</sup> kg","6 &#215; 10<sup>30</sup> kg","6 &#215; 10<sup>12</sup> kg"],"ans":0,
+   "sol":"M = 10 &#215; (6.4 &#215; 10<sup>6</sup>)<sup>2</sup>/(6.67 &#215; 10<sup>&#8722;11</sup>) = 4.1 &#215; 10<sup>14</sup>/6.67 &#215; 10<sup>&#8722;11</sup> &#8776; <strong>6 &#215; 10<sup>24</sup> kg</strong>"},
+  {"q":"<strong>Model 2.</strong> Planet X has g&#8242; = g/2 and radius R&#8242; = R/2. Its mean density compared to Earth is",
+   "opts":["the same","double","half","four times"],"ans":0,
+   "sol":"From g = (4/3)&#960;G&#961;R: &#961; &#8733; g/R. (1/2)/(1/2) = 1 &#8594; <strong>same density</strong>."},
+  {"tag":"DPP-06 &#183; Q2","fixed":true,
+   "q":"&#9733; If R is the radius of the Earth and g the acceleration due to gravity on the Earth&#8217;s surface, the mean density of the Earth is",
+   "opts":["4&#960;G/3gR","4&#960;R/4gG","3g/4&#960;RG","&#960;RG/12G"],"ans":2,
+   "sol":"&#961; = (gR<sup>2</sup>/G) &#247; ((4/3)&#960;R<sup>3</sup>) = <strong>3g/4&#960;RG</strong> &#8594; option (3)"}
+ ]
+},
+{
+ "pill":"DPP-06","name":"Q3 &#183; Percentage change in g",
+ "questions":[
+  {"q":"g = GM/R<sup>2</sup>. For small changes, the percentage change in g is",
+   "opts":["%&#916;g = %&#916;M &#8722; 2 %&#916;R","%&#916;g = %&#916;M + 2 %&#916;R","%&#916;g = %&#916;M &#8722; %&#916;R","%&#916;g = 2 %&#916;M &#8722; %&#916;R"],"ans":0,
+   "sol":"Powers become multipliers: M<sup>1</sup> &#8594; &#215;1, R<sup>&#8722;2</sup> &#8594; &#215;(&#8722;2).<br><strong>%&#916;g = %&#916;M &#8722; 2 %&#916;R</strong>"},
+  {"q":"The radius <strong>decreases</strong> by 2%. In the formula you put %&#916;R =",
+   "opts":["&#8722;2","+2","&#8722;4","0.02"],"ans":0,
+   "sol":"Decrease = negative: <strong>%&#916;R = &#8722;2</strong>. Keep the sign &#8212; that is where students lose marks."},
+  {"q":"<strong>Model 1.</strong> Mass same, radius increases by 1%. g changes by",
+   "opts":["&#8722;2%","+2%","&#8722;1%","+1%"],"ans":0,
+   "sol":"0 &#8722; 2(+1) = <strong>&#8722;2%</strong> (g decreases)."},
+  {"q":"<strong>Model 2.</strong> Mass increases by 2% and radius increases by 1%. g changes by",
+   "opts":["0%","+4%","+1%","&#8722;2%"],"ans":0,
+   "sol":"2 &#8722; 2(1) = <strong>0%</strong>. The two changes cancel."},
+  {"tag":"DPP-06 &#183; Q3","fixed":true,
+   "q":"&#9733; If the mass of the earth increased by 3% and the radius of the earth decreased by 2%, find the % change in g.",
+   "opts":["&#8722;7%","7%","5%","&#8722;5%"],"ans":1,
+   "sol":"%&#916;g = 3 &#8722; 2(&#8722;2) = 3 + 4 = <strong>+7%</strong> &#8594; option (2)<br><br><em>Watch out:</em> &#8722;7% or 5% come from losing the minus sign of the radius."}
+ ]
+},
+{
+ "pill":"DPP-06","name":"Q4 &#183; Same density, bigger planet",
+ "questions":[
+  {"q":"In terms of density, g on a planet&#8217;s surface is",
+   "opts":["(4/3)&#960;G&#961;R","GM/R","(4/3)&#960;G&#961;/R<sup>2</sup>","G&#961;/R"],"ans":0,
+   "sol":"<strong>g = (4/3)&#960;G&#961;R</strong>"},
+  {"q":"If the density is the same, g is proportional to",
+   "opts":["R","1/R<sup>2</sup>","R<sup>3</sup>","1/R"],"ans":0,
+   "sol":"&#961; fixed &#8594; <strong>g &#8733; R</strong>. A bigger planet of the same material has more g."},
+  {"q":"<strong>Model 1.</strong> Same density, radius doubled. g becomes",
+   "opts":["2g","4g","g/4","8g"],"ans":0,
+   "sol":"g &#8733; R &#8594; <strong>2g</strong>"},
+  {"q":"<strong>Model 2.</strong> Contrast: <strong>same mass</strong>, radius made 3 times. g becomes",
+   "opts":["g/9","3g","9g","g/3"],"ans":0,
+   "sol":"Same mass &#8594; g = GM/R<sup>2</sup> &#8733; 1/R<sup>2</sup> &#8594; <strong>g/9</strong>.<br><br>Read carefully: &#8220;same density&#8221; and &#8220;same mass&#8221; give opposite answers."},
+  {"tag":"DPP-06 &#183; Q4","fixed":true,
+   "q":"&#9733; Imagine a new planet having the same density as that of Earth but its radius is 3 times bigger. If g is the acceleration due to gravity on Earth and g&#8242; on the new planet, then",
+   "opts":["g&#8242; = 9g","g&#8242; = g/9","g&#8242; = 27g","g&#8242; = 3g"],"ans":3,
+   "sol":"Same density &#8594; g &#8733; R &#8594; <strong>g&#8242; = 3g</strong> &#8594; option (4).<br><br>g/9 is the &#8220;same mass&#8221; trap from Model 2."}
+ ]
+},
+
+/* ======================= DPP-07 · g with height ======================= */
+{
+ "pill":"DPP-07","name":"Q1 &#183; g at height R/2",
+ "questions":[
+  {"q":"At distance r from Earth&#8217;s centre (r &#8805; R), g&#8242; equals",
+   "opts":["gR<sup>2</sup>/r<sup>2</sup>","g r/R","g R/r","g"],"ans":0,
+   "sol":"g&#8242; = GM/r<sup>2</sup> and g = GM/R<sup>2</sup> &#8594; <strong>g&#8242; = g(R/r)<sup>2</sup></strong>."},
+  {"q":"At height h above the surface, the distance from the centre is",
+   "diagram":DIAGRAMS.earthPoint({mode:'h'}),
+   "opts":["R + h","h","R &#8722; h","R"],"ans":0,
+   "sol":"<strong>r = R + h</strong>. So g<sub>h</sub> = g/(1 + h/R)<sup>2</sup>."},
+  {"q":"<strong>Model 1.</strong> At height h = R (g = 10 m/s<sup>2</sup> on the surface), g is",
+   "opts":["2.5 m/s<sup>2</sup>","5 m/s<sup>2</sup>","10 m/s<sup>2</sup>","1.1 m/s<sup>2</sup>"],"ans":0,
+   "sol":"r = 2R &#8594; g/4 = <strong>2.5 m/s<sup>2</sup></strong>"},
+  {"q":"<strong>Model 2.</strong> At height h = 2R, g is",
+   "opts":["g/9","g/4","g/3","g/2"],"ans":0,
+   "sol":"r = 3R &#8594; <strong>g/9</strong>. Height 2R does <em>not</em> mean g/4."},
+  {"tag":"DPP-07 &#183; Q1","fixed":true,
+   "q":"&#9733; What is the value of acceleration due to gravity at a height equal to half the radius of Earth from the surface of Earth? (g = 10 m/s<sup>2</sup> at the surface)",
+   "opts":["10 m/s<sup>2</sup>","4.44 m/s<sup>2</sup>","2.22 m/s<sup>2</sup>","1/6 m/s<sup>2</sup>"],"ans":1,
+   "sol":"r = 3R/2 &#8594; g(2/3)<sup>2</sup> = 4g/9 = 40/9 = <strong>4.44 m/s<sup>2</sup></strong> &#8594; option (2)"}
+ ]
+},
+{
+ "pill":"DPP-07","name":"Q2 &#183; &#8220;From the centre&#8221; vs &#8220;from the surface&#8221;",
+ "questions":[
+  {"q":"A point is at distance 3R/2 <strong>from the centre</strong> of Earth. Its height above the surface is",
+   "opts":["R/2","3R/2","5R/2","R"],"ans":0,
+   "sol":"h = r &#8722; R = 3R/2 &#8722; R = <strong>R/2</strong>."},
+  {"q":"g at distance r from the centre (outside Earth) is",
+   "opts":["g(R/r)<sup>2</sup>","g(r/R)<sup>2</sup>","g(R/r)","g"],"ans":0,
+   "sol":"<strong>g(R/r)<sup>2</sup></strong>. If you are given r, use it directly &#8212; no need to find h."},
+  {"q":"<strong>Model 1.</strong> At distance 2R from the centre, g is",
+   "opts":["g/4","g/9","g/2","4g"],"ans":0,
+   "sol":"(R/2R)<sup>2</sup> = <strong>g/4</strong>"},
+  {"q":"<strong>Model 2.</strong> At distance 4R/3 from the centre, g is",
+   "opts":["9g/16","16g/9","3g/4","g/16"],"ans":0,
+   "sol":"(3/4)<sup>2</sup> = <strong>9g/16</strong>"},
+  {"tag":"DPP-07 &#183; Q2","fixed":true,
+   "q":"&#9733; The value of acceleration due to gravity at a distance 3R/2 from the centre of Earth is (g is the acceleration due to gravity at the surface)",
+   "opts":["9g/4","4g/49","4g/9","g/4"],"ans":2,
+   "sol":"g(R/r)<sup>2</sup> = g(2/3)<sup>2</sup> = <strong>4g/9</strong> &#8594; option (3)<br><br>9g/4 is the ratio upside down."}
+ ]
+},
+{
+ "pill":"DPP-07","name":"Q3 &#183; Weight at a height",
+ "questions":[
+  {"q":"A body is taken up from the Earth&#8217;s surface. Its mass",
+   "opts":["stays the same; only weight (mg) changes","decreases","increases","becomes zero"],"ans":0,
+   "sol":"Mass is the amount of matter. <strong>It does not change.</strong> Weight = mg changes because g changes."},
+  {"q":"So the weight at height h is",
+   "opts":["W &#215; (g<sub>h</sub>/g)","W &#215; (g/g<sub>h</sub>)","W","W &#215; h/R"],"ans":0,
+   "sol":"W<sub>h</sub> = mg<sub>h</sub> = <strong>W(g<sub>h</sub>/g)</strong>. Same ratio as g."},
+  {"q":"<strong>Model 1.</strong> A body weighs 72 N on the surface. At height R its weight is",
+   "opts":["18 N","36 N","72 N","8 N"],"ans":0,
+   "sol":"g<sub>h</sub> = g/4 &#8594; 72/4 = <strong>18 N</strong>"},
+  {"q":"<strong>Model 2.</strong> A body weighs 100 N on the surface. At height R/4 its weight is",
+   "opts":["64 N","80 N","75 N","25 N"],"ans":0,
+   "sol":"r = 5R/4 &#8594; (4/5)<sup>2</sup> = 16/25 &#8594; 100 &#215; 16/25 = <strong>64 N</strong>"},
+  {"tag":"DPP-07 &#183; Q3","fixed":true,
+   "q":"&#9733; A body weighs 36 N on the surface of Earth. When it is taken to a height R/2 from the surface, its weight would be",
+   "opts":["16 N","28 N","32 N","72 N"],"ans":0,
+   "sol":"g<sub>h</sub> = 4g/9 &#8594; 36 &#215; 4/9 = <strong>16 N</strong> &#8594; option (1)"}
+ ]
+},
+{
+ "pill":"DPP-07","name":"Q4 &#183; Small height &#8212; % decrease in weight",
+ "questions":[
+  {"q":"For a small height (h &#8810; R), g<sub>h</sub> &#8776;",
+   "opts":["g(1 &#8722; 2h/R)","g(1 &#8722; h/R)","g(1 + 2h/R)","g(1 &#8722; h/2R)"],"ans":0,
+   "sol":"(1 + h/R)<sup>&#8722;2</sup> &#8776; 1 &#8722; 2h/R (binomial). So <strong>g<sub>h</sub> &#8776; g(1 &#8722; 2h/R)</strong>.<br>Fractional decrease = 2h/R."},
+  {"q":"When can you use this short formula?",
+   "opts":["when h is very small compared to R (a few percent of R or less)","only when h = R","for any height","only inside the Earth"],"ans":0,
+   "sol":"Only for <strong>h &#8810; R</strong>. For h = R/2 or R you must use the full formula (DPP-07 Q1)."},
+  {"q":"<strong>Model 1.</strong> At height 32 km (R = 6400 km), g decreases by",
+   "opts":["1%","0.5%","2%","0.25%"],"ans":0,
+   "sol":"2h/R = 64/6400 = 0.01 = <strong>1%</strong>"},
+  {"q":"<strong>Model 2.</strong> At height 64 km, weight decreases by",
+   "opts":["2%","1%","4%","0.5%"],"ans":0,
+   "sol":"2 &#215; 64/6400 = 0.02 = <strong>2%</strong>. Weight follows g."},
+  {"tag":"DPP-07 &#183; Q4","fixed":true,
+   "q":"&#9733; Find the percentage decrease in the weight of a body when taken to a height of 16 km above the surface of Earth (radius of Earth 6400 km).",
+   "opts":["0.5%","0.25%","1%","0.75%"],"ans":0,
+   "sol":"2h/R &#215; 100 = 2 &#215; 16/6400 &#215; 100 = <strong>0.5%</strong> &#8594; option (1)<br><br>0.25% forgets the factor 2."}
+ ]
+},
+{
+ "pill":"DPP-07","name":"Q5 &#183; Height where g drops by 1%",
+ "questions":[
+  {"q":"Reverse the short formula: if g falls by a fraction f, the height is",
+   "opts":["h = fR/2","h = fR","h = 2fR","h = R/f"],"ans":0,
+   "sol":"f = 2h/R &#8594; <strong>h = fR/2</strong>"},
+  {"q":"1% written as a fraction is",
+   "opts":["0.01","0.1","1","100"],"ans":0,
+   "sol":"1% = 1/100 = <strong>0.01</strong>"},
+  {"q":"<strong>Model 1.</strong> At what height does g fall by 2%? (R = 6400 km)",
+   "opts":["64 km","128 km","32 km","16 km"],"ans":0,
+   "sol":"h = 0.02 &#215; 6400/2 = <strong>64 km</strong>"},
+  {"q":"<strong>Model 2.</strong> At what height does g fall by 0.5%?",
+   "opts":["16 km","32 km","8 km","64 km"],"ans":0,
+   "sol":"h = 0.005 &#215; 6400/2 = <strong>16 km</strong>"},
+  {"tag":"DPP-07 &#183; Q5","fixed":true,
+   "q":"&#9733; At what height from the Earth&#8217;s surface is the acceleration due to gravity decreased by 1%?",
+   "opts":["64 km","16 km","32 km","128 km"],"ans":2,
+   "sol":"h = 0.01 &#215; 6400/2 = <strong>32 km</strong> &#8594; option (3)<br><br>64 km is the answer for <em>depth</em> (DPP-08 Q4). Height needs half."}
+ ]
+},
+
+/* ======================= DPP-08 · g with depth ======================= */
+{
+ "pill":"DPP-08","name":"Q1 &#183; g at depth R/2",
+ "questions":[
+  {"q":"Inside the Earth at depth d, g<sub>d</sub> =",
+   "diagram":DIAGRAMS.earthPoint({mode:'d'}),
+   "opts":["g(1 &#8722; d/R)","g(1 &#8722; 2d/R)","g/(1 + d/R)<sup>2</sup>","g"],"ans":0,
+   "sol":"Only the mass inside radius (R &#8722; d) pulls, and g &#8733; r inside.<br><strong>g<sub>d</sub> = g(1 &#8722; d/R)</strong>. This is exact &#8212; not an approximation."},
+  {"q":"At the centre of the Earth (d = R), g is",
+   "opts":["zero","g","g/2","infinite"],"ans":0,
+   "sol":"g(1 &#8722; 1) = <strong>zero</strong>. Pulls from all sides cancel."},
+  {"q":"<strong>Model 1.</strong> At depth R/4, g is",
+   "opts":["3g/4","g/4","g/2","9g/16"],"ans":0,
+   "sol":"g(1 &#8722; 1/4) = <strong>3g/4</strong>"},
+  {"q":"<strong>Model 2.</strong> At depth 3R/4, g is",
+   "opts":["g/4","3g/4","g/16","zero"],"ans":0,
+   "sol":"g(1 &#8722; 3/4) = <strong>g/4</strong>"},
+  {"tag":"DPP-08 &#183; Q1","fixed":true,
+   "q":"&#9733; The value of acceleration due to gravity at depth R/2 from the surface of Earth is",
+   "opts":["g/2","2g/3","g/4","g/9"],"ans":0,
+   "sol":"g(1 &#8722; 1/2) = <strong>g/2</strong> &#8594; option (1)<br><br>Compare: at <em>height</em> R/2 it is 4g/9. Depth and height are different formulas."}
+ ]
+},
+{
+ "pill":"DPP-08","name":"Q2 &#183; g at a distance from the centre (inside)",
+ "questions":[
+  {"q":"Inside the Earth, at distance r from the centre, g is",
+   "opts":["g r/R","g R/r","g(R/r)<sup>2</sup>","g"],"ans":0,
+   "sol":"<strong>g<sub>r</sub> = g r/R</strong> &#8212; a straight line, zero at the centre, g at the surface."},
+  {"q":"&#8220;Distance r from the centre&#8221; and &#8220;depth d&#8221; are linked by",
+   "opts":["d = R &#8722; r","d = r","d = R + r","d = r &#8722; R"],"ans":0,
+   "sol":"<strong>d = R &#8722; r</strong>. Read which one the question gives."},
+  {"q":"<strong>Model 1.</strong> g at distance R/2 from the centre is",
+   "opts":["g/2","g/4","4g","2g"],"ans":0,
+   "sol":"g(R/2)/R = <strong>g/2</strong>"},
+  {"q":"<strong>Model 2.</strong> g at depth 2R/3 is",
+   "opts":["g/3","2g/3","g/9","4g/9"],"ans":0,
+   "sol":"r = R &#8722; 2R/3 = R/3 &#8594; g/3. Or g(1 &#8722; 2/3) = <strong>g/3</strong>. Both ways agree."},
+  {"tag":"DPP-08 &#183; Q2","fixed":true,
+   "q":"&#9733; The value of acceleration due to gravity at a distance R/6 from the centre of Earth is",
+   "opts":["g/2","g/6","5g/6","g/9"],"ans":1,
+   "sol":"g r/R = g(R/6)/R = <strong>g/6</strong> &#8594; option (2)<br><br><em>Trap:</em> 5g/6 comes from treating R/6 as the depth."}
+ ]
+},
+{
+ "pill":"DPP-08","name":"Q3 &#183; Weight inside the Earth",
+ "questions":[
+  {"q":"A body&#8217;s weight at depth d is",
+   "opts":["W(1 &#8722; d/R)","W(1 &#8722; 2d/R)","W","W(1 + d/R)"],"ans":0,
+   "sol":"Mass same, g changes &#8594; <strong>W<sub>d</sub> = W(1 &#8722; d/R)</strong>"},
+  {"q":"A body&#8217;s weight at the Earth&#8217;s centre is",
+   "opts":["zero","maximum","same as on the surface","infinite"],"ans":0,
+   "sol":"g = 0 at the centre &#8594; weight = <strong>zero</strong>. Mass is still the same."},
+  {"q":"<strong>Model 1.</strong> A body weighs 60 N on the surface. At depth R/2 it weighs",
+   "opts":["30 N","15 N","45 N","60 N"],"ans":0,
+   "sol":"60 &#215; (1 &#8722; 1/2) = <strong>30 N</strong>"},
+  {"q":"<strong>Model 2.</strong> 80 N on the surface. At depth 3R/4 it weighs",
+   "opts":["20 N","60 N","45 N","5 N"],"ans":0,
+   "sol":"80 &#215; 1/4 = <strong>20 N</strong>"},
+  {"tag":"DPP-08 &#183; Q3","fixed":true,
+   "q":"&#9733; A body weighs 36 N on the surface of the Earth. When it is taken to depth R/4 from the surface, its weight would be",
+   "opts":["36 N","27 N","9 N","18 N"],"ans":1,
+   "sol":"36 &#215; (1 &#8722; 1/4) = <strong>27 N</strong> &#8594; option (2)"}
+ ]
+},
+{
+ "pill":"DPP-08","name":"Q4 &#183; Depth where g drops by 1%",
+ "questions":[
+  {"q":"From g<sub>d</sub> = g(1 &#8722; d/R), the fractional decrease in g at depth d is",
+   "opts":["d/R","2d/R","d/2R","(d/R)<sup>2</sup>"],"ans":0,
+   "sol":"(g &#8722; g<sub>d</sub>)/g = <strong>d/R</strong>"},
+  {"q":"For the same decrease in g, compared with going up (height), you must go down",
+   "opts":["twice as far","half as far","the same distance","four times as far"],"ans":0,
+   "sol":"Height: 2h/R. Depth: d/R. Same decrease &#8594; d = 2h, so <strong>twice as far</strong>."},
+  {"q":"<strong>Model 1.</strong> At depth 32 km (R = 6400 km), g decreases by",
+   "opts":["0.5%","1%","2%","0.25%"],"ans":0,
+   "sol":"32/6400 = 0.005 = <strong>0.5%</strong>. (At <em>height</em> 32 km it was 1%.)"},
+  {"q":"<strong>Model 2.</strong> At what depth does g fall by 2%?",
+   "opts":["128 km","64 km","32 km","256 km"],"ans":0,
+   "sol":"d = 0.02 &#215; 6400 = <strong>128 km</strong>"},
+  {"tag":"DPP-08 &#183; Q4","fixed":true,
+   "q":"&#9733; At what depth from the Earth&#8217;s surface is the acceleration due to gravity decreased by 1%?",
+   "opts":["128 km","32 km","64 km","16 km"],"ans":2,
+   "sol":"d = 0.01 &#215; 6400 = <strong>64 km</strong> &#8594; option (3)<br><br>32 km is the height answer &#8212; don&#8217;t mix them up."}
+ ]
+},
+{
+ "pill":"DPP-08","name":"Q5 &#183; Graph of g vs distance from centre",
+ "questions":[
+  {"q":"Inside the Earth (r &lt; R), g varies as",
+   "opts":["g &#8733; r (straight line from zero)","g &#8733; 1/r<sup>2</sup>","g constant","g &#8733; r<sup>2</sup>"],"ans":0,
+   "sol":"g<sub>r</sub> = g r/R &#8594; <strong>straight line through the origin</strong>."},
+  {"q":"Outside the Earth (r &gt; R), g varies as",
+   "opts":["1/r<sup>2</sup>","r","1/r","constant"],"ans":0,
+   "sol":"g(R/r)<sup>2</sup> &#8594; <strong>1/r<sup>2</sup></strong>, a falling curve (not a straight line)."},
+  {"q":"<strong>Model 1.</strong> Where is g maximum?",
+   "opts":["on the surface","at the centre","at height R","at infinity"],"ans":0,
+   "sol":"It rises inside and falls outside. Peak at the <strong>surface</strong>."},
+  {"q":"<strong>Model 2.</strong> The g&#8211;r graph outside the Earth should",
+   "opts":["fall as a curve and approach zero, never touching it","fall in a straight line to zero","stay flat","rise"],"ans":0,
+   "sol":"1/r<sup>2</sup> &#8594; <strong>smooth curve approaching zero</strong> as r &#8594; &#8734;. A straight line hitting zero is wrong."},
+  {"tag":"DPP-08 &#183; Q5","fixed":true,
+   "q":"&#9733; Choose the correct graph between acceleration due to gravity (g) and distance from the centre of the Earth (r). (Graphs redrawn from the DPP.)",
+   "diagram":DIAGRAMS.graphs4('gR'),
+   "opts":["(1): straight rise to R, then straight fall to zero","(2): curved rise to R, then curved fall","(3): flat up to R, then curved fall","(4): straight rise to R, then curved (1/r<sup>2</sup>) fall"],"ans":3,
+   "sol":"Inside: straight line. Outside: 1/r<sup>2</sup> curve. &#8594; <strong>graph (4)</strong> &#8594; option (4)."}
+ ]
+},
+
+/* ======================= DPP-09 · Rotation and shape of Earth ======================= */
+{
+ "pill":"DPP-09","name":"Q1 &#183; Where is effective g more &#8212; pole or equator?",
+ "questions":[
+  {"q":"Due to Earth&#8217;s rotation, the effective g at latitude &#955; is",
+   "diagram":DIAGRAMS.latitude({lam:40}),
+   "opts":["g&#8242; = g &#8722; &#969;<sup>2</sup>R cos<sup>2</sup>&#955;","g&#8242; = g + &#969;<sup>2</sup>R cos<sup>2</sup>&#955;","g&#8242; = g &#8722; &#969;<sup>2</sup>R sin<sup>2</sup>&#955;","g&#8242; = g"],"ans":0,
+   "sol":"Part of gravity is used up to keep you moving in a circle. <strong>g&#8242; = g &#8722; &#969;<sup>2</sup>R cos<sup>2</sup>&#955;</strong>."},
+  {"q":"At the pole (&#955; = 90&#176;) and the equator (&#955; = 0&#176;), g&#8242; is",
+   "opts":["pole: g; equator: g &#8722; &#969;<sup>2</sup>R","pole: g &#8722; &#969;<sup>2</sup>R; equator: g","both g","both g &#8722; &#969;<sup>2</sup>R"],"ans":0,
+   "sol":"cos 90&#176; = 0 &#8594; no change at the <strong>pole</strong>. cos 0&#176; = 1 &#8594; biggest drop at the <strong>equator</strong>."},
+  {"q":"<strong>Model 1.</strong> At the equator the drop is &#969;<sup>2</sup>R. With &#969; = 7.3 &#215; 10<sup>&#8722;5</sup> rad/s and R = 6.4 &#215; 10<sup>6</sup> m, this is about",
+   "opts":["0.034 m/s<sup>2</sup>","3.4 m/s<sup>2</sup>","0.34 m/s<sup>2</sup>","34 m/s<sup>2</sup>"],"ans":0,
+   "sol":"(7.3 &#215; 10<sup>&#8722;5</sup>)<sup>2</sup> &#215; 6.4 &#215; 10<sup>6</sup> &#8776; 5.3 &#215; 10<sup>&#8722;9</sup> &#215; 6.4 &#215; 10<sup>6</sup> &#8776; <strong>0.034 m/s<sup>2</sup></strong>. Small, but real."},
+  {"q":"<strong>Model 2.</strong> At latitude 45&#176;, g&#8242; is",
+   "opts":["g &#8722; &#969;<sup>2</sup>R/2","g &#8722; &#969;<sup>2</sup>R","g","g &#8722; &#969;<sup>2</sup>R/4"],"ans":0,
+   "sol":"cos<sup>2</sup>45&#176; = 1/2 &#8594; <strong>g &#8722; &#969;<sup>2</sup>R/2</strong>"},
+  {"tag":"DPP-09 &#183; Q1","fixed":true,
+   "q":"&#9733; Due to rotation of Earth, the effective value of acceleration due to gravity is more at",
+   "opts":["Equator","Pole","Same everywhere","None of these"],"ans":1,
+   "sol":"No reduction at the pole &#8594; g&#8242; is largest at the <strong>pole</strong> &#8594; option (2)."}
+ ]
+},
+{
+ "pill":"DPP-09","name":"Q2 &#183; How fast must Earth spin to cut weight at the equator?",
+ "questions":[
+  {"q":"At the equator, the apparent g is",
+   "opts":["g &#8722; &#969;<sup>2</sup>R","g + &#969;<sup>2</sup>R","g","&#969;<sup>2</sup>R"],"ans":0,
+   "sol":"&#955; = 0 &#8594; <strong>g&#8242; = g &#8722; &#969;<sup>2</sup>R</strong>"},
+  {"q":"Apparent weight at the equator is",
+   "opts":["m(g &#8722; &#969;<sup>2</sup>R)","mg","m&#969;<sup>2</sup>R","m(g + &#969;<sup>2</sup>R)"],"ans":0,
+   "sol":"W&#8242; = mg&#8242; = <strong>m(g &#8722; &#969;<sup>2</sup>R)</strong>. Weight goes down as &#969; goes up."},
+  {"q":"<strong>Model 1.</strong> For a body at the equator to feel <strong>weightless</strong>, &#969; must be",
+   "opts":["&#8730;(g/R)","&#8730;(gR)","g/R","&#8730;(2g/R)"],"ans":0,
+   "sol":"0 = g &#8722; &#969;<sup>2</sup>R &#8594; <strong>&#969; = &#8730;(g/R)</strong> (about 1/17 of a day&#8217;s length per turn)."},
+  {"q":"<strong>Model 2.</strong> For weight at the equator to become <strong>half</strong>, &#969; must be",
+   "opts":["&#8730;(g/2R)","&#8730;(2g/R)","&#8730;(g/R)","g/2R"],"ans":0,
+   "sol":"g/2 = g &#8722; &#969;<sup>2</sup>R &#8594; &#969;<sup>2</sup>R = g/2 &#8594; <strong>&#969; = &#8730;(g/2R)</strong>"},
+  {"tag":"DPP-09 &#183; Q2","fixed":true,
+   "q":"&#9733; What should be the angular velocity of Earth so that the weight of a man at the equator becomes 3/5 of its present value? (Answer in terms of g and R.)",
+   "opts":["&#8730;(5gR/2)","&#8730;(5g/2R)","&#8730;(2g/5R)","&#8730;(5gR)"],"ans":2,
+   "sol":"(3/5)g = g &#8722; &#969;<sup>2</sup>R &#8594; &#969;<sup>2</sup>R = 2g/5 &#8594; <strong>&#969; = &#8730;(2g/5R)</strong> &#8594; option (3)"}
+ ]
+},
+{
+ "pill":"DPP-09","name":"Q3 &#183; If Earth suddenly stops rotating",
+ "questions":[
+  {"q":"Rotation reduces apparent g by",
+   "opts":["&#969;<sup>2</sup>R cos<sup>2</sup>&#955;","&#969;R","&#969;<sup>2</sup>R sin<sup>2</sup>&#955;","nothing"],"ans":0,
+   "sol":"Reduction = <strong>&#969;<sup>2</sup>R cos<sup>2</sup>&#955;</strong>."},
+  {"q":"If &#969; becomes zero, this reduction becomes",
+   "opts":["zero, so g&#8242; = g everywhere","larger","negative","&#969;<sup>2</sup>R"],"ans":0,
+   "sol":"&#969; = 0 &#8594; reduction 0 &#8594; <strong>g&#8242; = g</strong> everywhere."},
+  {"q":"<strong>Model 1.</strong> At the equator, if Earth stops rotating, a body&#8217;s weight",
+   "opts":["increases by m&#969;<sup>2</sup>R","decreases","stays the same","becomes zero"],"ans":0,
+   "sol":"Was m(g &#8722; &#969;<sup>2</sup>R), becomes mg &#8594; <strong>increases by m&#969;<sup>2</sup>R</strong>."},
+  {"q":"<strong>Model 2.</strong> At the poles, if Earth stops rotating, weight",
+   "opts":["does not change","increases","decreases","becomes zero"],"ans":0,
+   "sol":"At the pole the reduction was already zero (cos 90&#176; = 0). <strong>No change</strong>."},
+  {"tag":"DPP-09 &#183; Q3","fixed":true,
+   "q":"&#9733; If the Earth suddenly stops rotating about its own axis, then the apparent weight of bodies will",
+   "opts":["Increase at all the places","Decrease at all the places","Increase at all places except poles","None of these"],"ans":2,
+   "sol":"Increases where cos &#955; &#8800; 0, unchanged at the poles &#8594; <strong>option (3)</strong>."}
+ ]
+},
+{
+ "pill":"DPP-09","name":"Q4 &#183; Shape of Earth &#8212; g at poles vs equator",
+ "questions":[
+  {"q":"The Earth is not a perfect sphere. It is",
+   "opts":["flattened at the poles, bulging at the equator","bulging at the poles","a perfect sphere","longer along the poles"],"ans":0,
+   "sol":"<strong>R<sub>pole</sub> &lt; R<sub>equator</sub></strong> (by about 21 km)."},
+  {"q":"g = GM/R<sup>2</sup>. A smaller R gives",
+   "opts":["bigger g","smaller g","same g","zero g"],"ans":0,
+   "sol":"R in the denominator &#8594; smaller R, <strong>bigger g</strong>."},
+  {"q":"<strong>Model 1.</strong> Considering shape alone, where is g bigger?",
+   "opts":["at the poles","at the equator","same everywhere","at 45&#176; latitude"],"ans":0,
+   "sol":"Poles are closer to the centre &#8594; <strong>g bigger at the poles</strong>."},
+  {"q":"<strong>Model 2.</strong> Rotation also changes g. Do shape and rotation push g in the same direction?",
+   "opts":["Yes &#8212; both make g larger at the poles than at the equator","No, they cancel","Rotation makes it larger at the equator","Rotation has no effect"],"ans":0,
+   "sol":"Rotation reduces g most at the equator; shape also gives less g at the equator. <strong>Both</strong> favour the poles."},
+  {"tag":"DPP-09 &#183; Q4","fixed":true,
+   "q":"&#9733; Choose the correct option for acceleration due to gravity at the poles and the equator.",
+   "opts":["g<sub>p</sub> &gt; g<sub>eq</sub>","g<sub>p</sub> &lt; g<sub>eq</sub>","g<sub>p</sub> = g<sub>e</sub>","None of these"],"ans":0,
+   "sol":"<strong>g<sub>p</sub> &gt; g<sub>eq</sub></strong> &#8594; option (1)"}
+ ]
+},
+{
+ "pill":"DPP-09","name":"Q5 &#183; g from equator to pole",
+ "questions":[
+  {"q":"Moving from the equator to a pole, the latitude &#955; goes",
+   "opts":["from 0&#176; up to 90&#176;","from 90&#176; down to 0&#176;","stays 0&#176;","from 0&#176; to 180&#176;"],"ans":0,
+   "sol":"Equator &#955; = 0&#176;, pole &#955; = 90&#176;. So <strong>&#955; increases</strong>."},
+  {"q":"As &#955; increases from 0&#176; to 90&#176;, cos<sup>2</sup>&#955;",
+   "opts":["decreases from 1 to 0","increases from 0 to 1","stays 1","first rises then falls"],"ans":0,
+   "sol":"cos 0&#176; = 1, cos 90&#176; = 0 &#8594; <strong>decreases</strong>. So the reduction &#969;<sup>2</sup>R cos<sup>2</sup>&#955; shrinks."},
+  {"q":"<strong>Model 1.</strong> Compare g&#8242; at &#955; = 30&#176; and &#955; = 60&#176;.",
+   "opts":["more at 60&#176;","more at 30&#176;","equal","zero at both"],"ans":0,
+   "sol":"cos<sup>2</sup>30&#176; = 3/4, cos<sup>2</sup>60&#176; = 1/4. Smaller reduction at 60&#176; &#8594; <strong>more at 60&#176;</strong>."},
+  {"q":"<strong>Model 2.</strong> Is there any stretch on the way to the pole where g decreases?",
+   "opts":["No &#8212; it keeps increasing all the way","Yes, up to 45&#176;","Yes, after 45&#176;","It stays constant"],"ans":0,
+   "sol":"cos<sup>2</sup>&#955; falls steadily from 0&#176; to 90&#176;, so g&#8242; <strong>keeps increasing</strong>."},
+  {"tag":"DPP-09 &#183; Q5","fixed":true,
+   "q":"&#9733; As we move from the equator to the poles, the value of g",
+   "opts":["Remains the same","Decreases","Increases","Decreases up to a latitude of 45&#176;"],"ans":2,
+   "sol":"<strong>Increases</strong> &#8594; option (3)"}
+ ]
+},
+{
+ "pill":"DPP-09","name":"Q6 &#183; Effective g at latitude 60&#176;",
+ "questions":[
+  {"q":"A point at latitude &#955; moves round the Earth&#8217;s axis in a circle of radius",
+   "diagram":DIAGRAMS.latitude({lam:60}),
+   "opts":["R cos &#955;","R sin &#955;","R","R tan &#955;"],"ans":0,
+   "sol":"Distance from the axis = <strong>R cos &#955;</strong> (see the figure). At the equator it is R; at the pole it is 0."},
+  {"q":"The effective g at latitude &#955; (with g<sub>p</sub> = g at the pole) is",
+   "opts":["g<sub>p</sub> &#8722; &#969;<sup>2</sup>R cos<sup>2</sup>&#955;","g<sub>p</sub> &#8722; &#969;<sup>2</sup>R cos &#955;","g<sub>p</sub> + &#969;<sup>2</sup>R cos<sup>2</sup>&#955;","g<sub>p</sub> &#8722; &#969;<sup>2</sup>R sin<sup>2</sup>&#955;"],"ans":0,
+   "sol":"Centrifugal effect m&#969;<sup>2</sup>(R cos &#955;); its part along the vertical brings one more cos &#955;.<br><strong>g&#8242; = g<sub>p</sub> &#8722; &#969;<sup>2</sup>R cos<sup>2</sup>&#955;</strong>"},
+  {"q":"<strong>Model 1.</strong> At the equator, g&#8242; =",
+   "opts":["g<sub>p</sub> &#8722; &#969;<sup>2</sup>R","g<sub>p</sub>","g<sub>p</sub> &#8722; &#969;<sup>2</sup>R/2","g<sub>p</sub> + &#969;<sup>2</sup>R"],"ans":0,
+   "sol":"cos<sup>2</sup>0&#176; = 1 &#8594; <strong>g<sub>p</sub> &#8722; &#969;<sup>2</sup>R</strong>"},
+  {"q":"<strong>Model 2.</strong> At &#955; = 45&#176;, g&#8242; =",
+   "opts":["g<sub>p</sub> &#8722; &#969;<sup>2</sup>R/2","g<sub>p</sub> &#8722; &#969;<sup>2</sup>R/&#8730;2","g<sub>p</sub> &#8722; &#969;<sup>2</sup>R/4","g<sub>p</sub>"],"ans":0,
+   "sol":"cos<sup>2</sup>45&#176; = 1/2 &#8594; <strong>g<sub>p</sub> &#8722; &#969;<sup>2</sup>R/2</strong>. Note: cos<sup>2</sup>, not cos."},
+  {"q":"<strong>Model 3.</strong> At which latitude is the drop 3/4 of the drop at the equator?",
+   "opts":["30&#176;","60&#176;","45&#176;","75&#176;"],"ans":0,
+   "sol":"cos<sup>2</sup>&#955; = 3/4 &#8594; cos &#955; = &#8730;3/2 &#8594; <strong>&#955; = 30&#176;</strong>."},
+  {"tag":"DPP-09 &#183; Q6","fixed":true,
+   "q":"&#9733; R is the radius of the Earth and &#969; its angular velocity; g<sub>p</sub> is g at the poles. The effective value of g at latitude &#955; = 60&#176; will be",
+   "opts":["g<sub>p</sub> &#8722; (3/4)&#969;<sup>2</sup>R","g<sub>p</sub> &#8722; 4&#969;<sup>2</sup>R","g<sub>p</sub> + (1/4)&#969;<sup>2</sup>R","g<sub>p</sub> &#8722; (1/4)&#969;<sup>2</sup>R"],"ans":3,
+   "sol":"cos<sup>2</sup>60&#176; = 1/4 &#8594; <strong>g<sub>p</sub> &#8722; &#969;<sup>2</sup>R/4</strong> &#8594; option (4)<br><br>(3/4)&#969;<sup>2</sup>R is the 30&#176; answer (Model 3) &#8212; sin<sup>2</sup> used by mistake."}
+ ]
+}
+
+];
+
+
+const STORAGE_KEY = 'padipucast_gravitation_partB_ladder_v1';
+
+function loadAnswers(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed) && parsed.length === TOPICS.length) return parsed;
+    }
+  }catch(e){}
+  return TOPICS.map(t=>Array(t.questions.length).fill(null));
+}
+function saveAnswers(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); }catch(e){} }
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+const TOPICS_SHUFFLED = TOPICS.map((t,ti)=>({
+  ...t, topicIdx:ti,
+  questions:t.questions.map((raw)=>{
+    const indexed = raw.opts.map((o,i)=>({text:o, isCorrect:i===raw.ans}));
+    if(!raw.fixed) shuffle(indexed);
+    return{fixed:!!raw.fixed, q:raw.q, diagram:raw.diagram||null, opts:indexed.map(o=>o.text), ans:indexed.findIndex(o=>o.isCorrect), sol:raw.sol, tag:raw.tag||'', note:raw.note||'', yt:raw.yt||''};
+  })
+}));
+
+let answers = loadAnswers();
+let curTopic = null, curQ = 0;
+
+const homeScreen=document.getElementById('home-screen');
+const qScreen=document.getElementById('q-screen');
+const backBtn=document.getElementById('back-btn');
+const topicGrid=document.getElementById('topic-grid');
+const qsTopicLbl=document.getElementById('qs-topic-label');
+const qsTitle=document.getElementById('qs-title');
+const qSelector=document.getElementById('q-selector');
+const qLabel=document.getElementById('q-label');
+const qText=document.getElementById('q-text');
+const qDiagram=document.getElementById('q-diagram');
+const optionsDiv=document.getElementById('options');
+const solWrap=document.getElementById('sol-wrap');
+const solBox=document.getElementById('sol-box');
+const feedbackEl=document.getElementById('feedback');
+const showAnsBtn=document.getElementById('show-ans-btn');
+const prevBtn=document.getElementById('prev-btn');
+const nextBtn=document.getElementById('next-btn');
+const scScore=document.getElementById('sc-score');
+const scTotal=document.getElementById('sc-total');
+const scAtt=document.getElementById('sc-att');
+const ytTrigger=document.getElementById('yt-trigger');
+const ytCorner=document.getElementById('yt-corner');
+const ytInput=document.getElementById('yt-input');
+const ytEmbed=document.getElementById('yt-embed');
+const clearModal=document.getElementById('clear-modal');
+const homeProgress=document.getElementById('home-progress');
+const toastEl=document.getElementById('toast');
+
+function totalQuestions(){ return TOPICS.reduce((s,t)=>s+t.questions.length,0); }
+
+function buildHome(){
+  topicGrid.innerHTML='';
+  let totalCorrect=0;
+  TOPICS_SHUFFLED.forEach((topic,ti)=>{
+    const ans=answers[ti]; const n=topic.questions.length;
+    const done=ans.filter(a=>a!==null&&a.correct).length;
+    const att=ans.filter(a=>a!==null).length;
+    totalCorrect+=done;
+    const card=document.createElement('button');
+    card.className='topic-card'+(att===n&&done===n?' all-done':'');
+    const dots=Array(n).fill(0).map((_,i)=>{
+      const d=answers[ti][i];
+      return `<span class="tc-dot${d===null?'':d.correct?' done':' wrong'}"></span>`;
+    }).join('');
+    card.innerHTML=`<div class="tc-num">Ladder ${String(ti+1).padStart(2,'0')} <span class="modepill mp-class">${topic.pill}</span></div>
+      <div class="tc-name">${topic.name}</div>
+      <div class="tc-bar"><div class="tc-dots">${dots}</div><span class="tc-count">${att}/${n} climbed</span></div>
+      <svg class="tc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+    card.onclick=()=>openTopic(ti);
+    topicGrid.appendChild(card);
+  });
+  homeProgress.innerHTML=`<span>${totalCorrect}</span> / ${totalQuestions()} correct`;
+}
+
+function openTopic(ti){
+  curTopic=TOPICS_SHUFFLED[ti]; curQ=0;
+  homeScreen.classList.remove('active');
+  qScreen.classList.add('active');
+  backBtn.style.display='flex';
+  const first=answers[ti].findIndex(a=>a===null);
+  if(first!==-1) curQ=first;
+  renderQScreen();
+}
+
+function goHome(){
+  qScreen.classList.remove('active');
+  homeScreen.classList.add('active');
+  backBtn.style.display='none';
+  hideYT(); buildHome();
+}
+
+function renderQScreen(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const n=curTopic.questions.length;
+  qsTopicLbl.innerHTML=`Ladder ${String(ti+1).padStart(2,'0')} <span class="modepill mp-class">${curTopic.pill}</span>`;
+  qsTitle.innerHTML=curTopic.name;
+  const topicAns=answers[ti];
+  scScore.textContent=topicAns.filter(a=>a&&a.correct).length;
+  scTotal.textContent=n;
+  scAtt.textContent=topicAns.filter(a=>a!==null).length;
+  qSelector.innerHTML='';
+  curTopic.questions.forEach((_,i)=>{
+    const a=answers[ti][i];
+    const pill=document.createElement('button');
+    pill.className='q-pill'+(i===curQ?' active':'')+(a?a.correct?' answered-c':' answered-w':'');
+    pill.innerHTML=(i===n-1)?'&#9733;':(i+1);
+    pill.onclick=()=>{curQ=i;renderQScreen();};
+    qSelector.appendChild(pill);
+  });
+  renderQuestion();
+  updateYTVisibility();
+}
+
+function renderQuestion(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const n=curTopic.questions.length;
+  const q=curTopic.questions[curQ];
+  const a=answers[ti][curQ];
+  const kind = curQ<2 ? 'Core concept' : 'Model '+(curQ-1);
+  qLabel.innerHTML=(curQ===n-1)
+    ? `Rung ${n} of ${n} &#183; <span class="orig">&#9733; DPP question</span>`+(q.tag?`<span class="srctag">${q.tag}</span>`:'')
+    : `Rung ${curQ+1} of ${n} &#183; <span class="kind">${kind}</span>`;
+  qText.innerHTML=q.q+(q.note?`<div class="notebox">${q.note}</div>`:'');
+  if(q.diagram){
+    qDiagram.style.display='flex';
+    qDiagram.innerHTML=q.diagram;
+  } else { qDiagram.style.display='none'; qDiagram.innerHTML=''; }
+  solWrap.classList.remove('open');
+  solBox.innerHTML='';
+  feedbackEl.className=''; feedbackEl.textContent='';
+  const card=document.getElementById('q-card');
+  card.style.animation='none'; card.offsetHeight; card.style.animation='';
+  optionsDiv.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(a?' locked':'');
+    btn.innerHTML=`<span class="opt-letter">${q.fixed?(i+1):['A','B','C','D','E'][i]}</span><span>${opt}</span>`;
+    if(a!==null){
+      if(i===q.ans) btn.classList.add('is-correct');
+      else if(i===a.chosen&&!a.correct) btn.classList.add('is-wrong');
+      else btn.classList.add('reveal-correct');
+    } else { btn.onclick=()=>choose(i); }
+    optionsDiv.appendChild(btn);
+  });
+  if(a!==null){
+    solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+    solWrap.classList.add('open');
+    showFeedback(a.correct);
+    showAnsBtn.style.display='none';
+  } else { showAnsBtn.style.display='inline-block'; }
+  prevBtn.disabled=curQ===0;
+  nextBtn.disabled=false;
+  if(curQ===n-1){
+    nextBtn.innerHTML=`Done <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+  } else {
+    nextBtn.innerHTML=`Next <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  }
+  updateYTVisibility();
+}
+
+function choose(chosen){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const q=curTopic.questions[curQ];
+  const correct=chosen===q.ans;
+  answers[ti][curQ]={chosen,correct};
+  saveAnswers();
+  const opts=optionsDiv.querySelectorAll('.opt');
+  opts.forEach((btn,i)=>{
+    btn.classList.add('locked'); btn.onclick=null;
+    if(i===q.ans) btn.classList.add('is-correct');
+    else if(i===chosen&&!correct) btn.classList.add('is-wrong');
+    else btn.classList.add('reveal-correct');
+  });
+  solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+  solWrap.classList.add('open');
+  showFeedback(correct);
+  showAnsBtn.style.display='none';
+  const pills=qSelector.querySelectorAll('.q-pill');
+  pills[curQ].classList.remove('active');
+  pills[curQ].classList.add(correct?'answered-c':'answered-w');
+  pills[curQ].classList.add('active');
+  const topicAns=answers[ti];
+  scScore.textContent=topicAns.filter(a=>a&&a.correct).length;
+  scAtt.textContent=topicAns.filter(a=>a!==null).length;
+}
+
+function showFeedback(correct){
+  feedbackEl.className=''; feedbackEl.offsetHeight;
+  feedbackEl.textContent=correct?'Correct \u2713':'Incorrect \u2717';
+  feedbackEl.className=(correct?'fb-c':'fb-w')+' show';
+}
+
+function showAnswer(){
+  const ti=TOPICS_SHUFFLED.indexOf(curTopic);
+  const q=curTopic.questions[curQ];
+  answers[ti][curQ]={chosen:-1,correct:false};
+  saveAnswers();
+  const opts=optionsDiv.querySelectorAll('.opt');
+  opts.forEach((btn,i)=>{
+    btn.classList.add('locked'); btn.onclick=null;
+    if(i===q.ans) btn.classList.add('is-correct');
+    else btn.classList.add('reveal-correct');
+  });
+  solBox.innerHTML=`<strong>Solution &#8212;</strong> ${q.sol}`;
+  solWrap.classList.add('open');
+  feedbackEl.className='fb-w show';
+  feedbackEl.textContent='Answer shown';
+  showAnsBtn.style.display='none';
+  const pills=qSelector.querySelectorAll('.q-pill');
+  pills[curQ].classList.add('answered-w');
+  scAtt.textContent=answers[ti].filter(a=>a!==null).length;
+}
+
+function moveQ(dir){
+  const n=curTopic.questions.length;
+  const newQ=curQ+dir;
+  if(newQ<0) return;
+  if(newQ>n-1){ goHome(); return; }
+  curQ=newQ; renderQScreen();
+}
+
+function confirmClear(){ clearModal.classList.add('show'); }
+function cancelClear(){ clearModal.classList.remove('show'); }
+function executeClear(){
+  answers=TOPICS.map(t=>Array(t.questions.length).fill(null));
+  saveAnswers();
+  clearModal.classList.remove('show');
+  buildHome();
+  showToast('All progress cleared');
+}
+function showToast(msg){
+  toastEl.textContent=msg; toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'), 2400);
+}
+
+function updateYTVisibility(){
+  if(qScreen.classList.contains('active')){ ytTrigger.classList.add('visible'); }
+  else { ytTrigger.classList.remove('visible'); hideYT(); }
+}
+ytTrigger.onclick=()=>{ ytCorner.classList.add('visible'); ytTrigger.classList.remove('visible'); };
+function closeYT(){
+  ytCorner.classList.remove('visible');
+  if(qScreen.classList.contains('active')) ytTrigger.classList.add('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function hideYT(){
+  ytCorner.classList.remove('visible'); ytTrigger.classList.remove('visible');
+  ytEmbed.style.display='none'; ytEmbed.innerHTML=''; ytInput.value='';
+}
+function parseYTTime(s){
+  if(!s)return 0; if(/^\d+$/.test(s))return parseInt(s);
+  let t=0;
+  const h=s.match(/(\d+)h/);if(h)t+=parseInt(h[1])*3600;
+  const m=s.match(/(\d+)m/);if(m)t+=parseInt(m[1])*60;
+  const sc=s.match(/(\d+)s/);if(sc)t+=parseInt(sc[1]);
+  return t;
+}
+function extractYTData(url){
+  if(!url)return null;
+  let id='',start=0;
+  const idM=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+  if(idM)id=idM[1];else{const bM=url.match(/^([a-zA-Z0-9_-]{11})$/);if(bM)id=bM[1];}
+  if(!id)return null;
+  const tM=url.match(/[?&]t=([^&\s]+)/);if(tM)start=parseYTTime(tM[1]);
+  return{id,start};
+}
+function loadYT(){
+  const val=ytInput.value.trim();if(!val)return;
+  const ytd=extractYTData(val);
+  if(!ytd){ytEmbed.style.display='block';ytEmbed.innerHTML=`<p style="font-size:12px;color:var(--wrong);padding:6px 0;">Couldn't find a valid YouTube URL.</p>`;return;}
+  const embedUrl='https://www.youtube.com/embed/'+ytd.id+'?autoplay=0&rel=0'+(ytd.start?'&start='+ytd.start:'');
+  ytEmbed.style.display='block';
+  ytEmbed.innerHTML=`<iframe src="${embedUrl}" allowfullscreen></iframe>`;
+}
+ytInput.addEventListener('keydown',e=>{if(e.key==='Enter')loadYT();});
+clearModal.addEventListener('click',e=>{if(e.target===clearModal)cancelClear();});
+
+function paintThemeBtn(){var d=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('theme-btn').textContent=d?'\u2600 Light':'\u263E Dark';}
+function toggleTheme(){var d=document.documentElement.getAttribute('data-theme')==='dark';var t=d?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('padipucast_theme',t);}catch(e){}paintThemeBtn();}
+paintThemeBtn();
+buildHome();
+</script>
+</body>
+</html>
